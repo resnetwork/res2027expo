@@ -4,8 +4,9 @@ import './Sections.css';
 import CountUp from './CountUp';
 import { useLanguage } from '../contexts/LanguageContext';
 
-// Key figures of RES 2026 EXPO (Dec 2026, from the user's mockup): centred headline,
-// "RES 2026 EXPO results" caption, five light cards — number + label on the left, outline icon on the right.
+// Key figures of RES 2026 EXPO (Dec 2026, after the user's mockup, in the site's own style):
+// section title + subtitle like the other sections, five white cards like "Thematic zones"
+// (icon on top, number, label — centred).
 // Numbers count up every time the row scrolls into view.
 const STATS = [
   { num: 'about.stat1_num', desc: 'about.stat1_desc', Icon: Users },
@@ -42,19 +43,20 @@ const StatsSection = () => {
   }, []);
 
   return (
-    <section className="stats-section">
+    <section className="stats-section section-padding">
       <div className="container">
-        <h2 className="stats-heading">{t('about.stats_heading')}</h2>
-        <p className="stats-caption">{t('about.stats_caption')}</p>
+        {/* same heading/subtitle classes as the other sections (index.css) */}
+        <h2 className="section-title stats-heading">{t('about.stats_heading')}</h2>
+        <p className="section-subtitle stats-caption">{t('about.stats_caption')}</p>
 
         <dl className="stats-row" ref={rowRef}>
           {STATS.map(({ num, desc, Icon }) => (
             <div className="stats-card" key={num}>
+              <Icon className="stats-icon" aria-hidden="true" strokeWidth={1.5} />
               <dt className="stats-label">{t(desc)}</dt>
               <dd className="stats-number">
                 <CountUp key={run} value={t(num)} start={inView} />
               </dd>
-              <Icon className="stats-icon" aria-hidden="true" strokeWidth={1.3} />
             </div>
           ))}
         </dl>
