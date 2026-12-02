@@ -1,26 +1,44 @@
+/* Header — GITEX-style (branch design-gitex).
+   Base = solid full-width bar. On the home page at the top of the hero (.header--top, desktop only)
+   it is fully transparent: no background, no logo, no CTA — only the menu on the right. */
 .header {
   position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 95%;
-  max-width: 1440px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  transition: all 0.3s ease;
-  padding: 1.05rem 2.25rem; /* taller island (v6.2) */
-  background: rgba(11, 59, 50, 0.78); /* semi-transparent emerald */
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 0.7rem clamp(1.25rem, 3vw, 3rem);
+  background: rgba(10, 52, 43, 0.97);
   color: white;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-sizing: border-box;
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
 }
 
-.header.scrolled {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  background: rgba(11, 59, 50, 0.9);
+.header .logo,
+.header .header-btn {
+  transition: opacity 0.3s ease, visibility 0.3s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 993px) {
+  .header--top {
+    background: transparent;
+    box-shadow: none;
+    border-bottom-color: transparent;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .header--top .logo {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* removed from the layout (not just hidden) so the menu sits flush right, like GITEX */
+  .header.header--top .header-btn {
+    display: none;
+  }
 }
 
 .header-content {
@@ -28,6 +46,8 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
   gap: 1.5rem;
 }
 
@@ -45,7 +65,7 @@
 }
 
 .header-logo-img {
-  height: 56px;
+  height: 46px;
   width: auto;
   display: block;
 }
@@ -53,21 +73,106 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
-.desktop-nav a {
+.nav-trigger,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  padding: 0.4rem 0;
+  font-family: inherit;
   font-weight: 600;
-  font-size: 1.05rem;
-  text-transform: none;
-  color: white;
+  font-size: 1rem;
+  color: #ffffff;
   text-decoration: none;
-  white-space: nowrap; /* Never breaks into 2 lines */
+  white-space: nowrap;
+  cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.desktop-nav a:hover {
+.nav-trigger svg {
+  transition: transform 0.2s ease;
+}
+
+.nav-trigger:hover,
+.nav-link:hover,
+.nav-group:hover .nav-trigger,
+.nav-group:focus-within .nav-trigger {
   color: var(--text-yellow, #3ddc97);
+}
+
+.nav-group:hover .nav-trigger svg,
+.nav-group:focus-within .nav-trigger svg {
+  transform: rotate(180deg);
+}
+
+/* Dropdowns open on hover / keyboard focus */
+.nav-group {
+  position: relative;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -0.85rem;
+  min-width: 250px;
+  padding: 0.45rem;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 110;
+}
+
+/* invisible bridge so the menu doesn't close while the pointer moves down to it */
+.nav-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav-group:hover .nav-dropdown,
+.nav-group:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0b3b32;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item:focus-visible {
+  background: #ecfdf5;
+  color: #0f4a3e;
+  outline: none;
 }
 
 .header-right {
@@ -152,10 +257,10 @@
 }
 
 .btn-sm.header-btn {
-  height: 50px;
-  padding: 0 1.85rem;
-  font-size: 0.9rem;
-  border-radius: 30px;
+  height: 44px;
+  padding: 0 1.4rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
   background: var(--text-yellow, #3ddc97);
   color: #0b3b32;
   font-weight: 800;
@@ -241,26 +346,50 @@
 
 /* Social icons moved to the right-edge rail and "RES Network" to the mobile menu only (v6.2),
    so the header pill holds just logo + nav + "book a stand" + language. Tighten on small laptops. */
-@media (max-width: 1400px) {
-  .header {
-    padding: 0.9rem 1.5rem;
-  }
-  .header-left {
-    gap: 1.75rem;
-  }
+@media (max-width: 1280px) {
   .desktop-nav {
-    gap: 1.4rem;
+    gap: 1.35rem;
   }
-  .desktop-nav a {
-    font-size: 0.95rem;
+  .nav-trigger,
+  .nav-link {
+    font-size: 0.92rem;
   }
-  .header-logo-img {
-    height: 50px;
+  .header-right {
+    gap: 1.5rem;
   }
   .btn-sm.header-btn {
-    height: 46px;
-    padding: 0 1.25rem;
-    font-size: 0.82rem;
+    height: 42px;
+    padding: 0 1.1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Small laptops (993–1150px): tighter still, long Kazakh labels must fit */
+@media (max-width: 1150px) {
+  .desktop-nav {
+    gap: 1rem;
+  }
+  .nav-trigger,
+  .nav-link {
+    font-size: 0.86rem;
+    gap: 0.15rem;
+  }
+  .header-right {
+    gap: 1rem;
+  }
+  .header-actions {
+    gap: 0.6rem;
+  }
+  .header-logo-img {
+    height: 38px;
+  }
+  .btn-sm.header-btn {
+    padding: 0 0.85rem;
+    font-size: 0.74rem;
+  }
+  .language-selector {
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 
@@ -269,6 +398,10 @@
     border-radius: 50px;
     padding: 0.55rem 1.15rem;
     top: 0.6rem;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     width: 92%;
     max-width: calc(100vw - 2rem);
     background: rgba(18, 70, 59, 0.92);
@@ -568,18 +701,4 @@
   background: rgba(255, 255, 255, 0.25);
   color: var(--text-yellow, #3ddc97);
   transform: translateY(-2px);
-}
-
-
-
-/* Home page, top of the hero: the hero shows the big logo, so the header one fades in on scroll (desktop) */
-.header .logo {
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-@media (min-width: 993px) {
-  .header.logo-at-top-hidden .logo {
-    opacity: 0;
-    visibility: hidden;
-  }
 }

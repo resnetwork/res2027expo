@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, ChevronDown } from 'lucide-react';
 import './Header.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -55,8 +55,10 @@ const SocialLinks = ({ className, iconSize, linkClassName = 'social-circle', ari
   </div>
 );
 
-// hideLogoAtTop: on the home page the hero already shows a big logo, so the header logo appears only after scrolling (like GITEX).
-const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, hideLogoAtTop = false }) => {
+// transparentAtTop (home page only): GITEX-style — at the top of the hero the header has no background,
+// no logo and no CTA (the hero shows them big); after scrolling it turns into a solid full-width bar.
+// Other pages (gallery, policy…) keep the solid bar all the time.
+const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = false }) => {
   const { language, setLanguage, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -76,7 +78,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, hideLogoAtTop = false
     } else if (onOpenModal) {
       onOpenModal('Забронировать стенд');
     } else {
-      window.location.hash = '#bookstand';
+      window.location.assign('#bookstand');
     }
   };
 
@@ -84,13 +86,43 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, hideLogoAtTop = false
     if (onOpenVisitor) {
       onOpenVisitor();
     } else {
-      window.location.hash = '#registration';
+      window.location.assign('#registration');
     }
   };
 
+  const navGroups = [
+    {
+      label: t('nav.about'),
+      items: [
+        { label: t('nav.about'), href: '/#about' },
+        { label: t('nav.pastEvent'), href: '/#past-event' },
+        { label: t('nav.zones'), href: '/#zones' },
+        { label: t('nav.speakers'), href: '/#speakers' },
+        { label: t('nav.news'), href: '/#news' },
+      ],
+    },
+    {
+      label: t('nav.exhibitors'),
+      items: [
+        { label: t('nav.bookStand'), action: 'stand' },
+        { label: t('nav.participate'), href: '/#participate' },
+        { label: t('nav.startup'), href: '/#startup-competition' },
+        { label: t('nav.partnersList'), href: '/#logos' },
+        { label: t('nav.reviews'), href: '/#reviews' },
+      ],
+    },
+    {
+      label: t('nav.visitors'),
+      items: [
+        { label: t('nav.register'), action: 'visitor' },
+        { label: t('nav.location'), href: '/#location' },
+      ],
+    },
+  ];
+
   return (
     <>
-      <header className={`header ${scrolled ? 'scrolled' : ''} ${hideLogoAtTop && !scrolled ? 'logo-at-top-hidden' : ''}`}>
+      <header className={`header ${transparentAtTop && !scrolled ? 'header--top' : 'header--solid'}`}>
       <div className="header-content">
         <div className="header-left">
           <a 
@@ -108,14 +140,39 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, hideLogoAtTop = false
             <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" />
           </a>
 
-          <nav className="desktop-nav">
-            <a href="/#about">{t('nav.about')}</a>
-            <a href="/#reviews">{t('nav.partners')}</a>
-            <a href="/#footer">{t('nav.contacts')}</a>
-          </nav>
         </div>
 
         <div className="header-right">
+          <nav className="desktop-nav" aria-label="Main">
+            {navGroups.map((group) => (
+              <div className="nav-group" key={group.label}>
+                <button type="button" className="nav-trigger" aria-haspopup="true">
+                  {group.label}
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+                <div className="nav-dropdown">
+                  {group.items.map((item) =>
+                    item.action ? (
+                      <button
+                        type="button"
+                        key={item.label}
+                        className="nav-dropdown-item"
+                        onClick={() => (item.action === 'stand' ? handleStandClick() : handleVisitorClick())}
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <a key={item.label} className="nav-dropdown-item" href={item.href}>
+                        {item.label}
+                      </a>
+                    )
+                  )}
+                </div>
+              </div>
+            ))}
+            <a className="nav-link" href="/#footer">{t('nav.contacts')}</a>
+          </nav>
+
           <div className="header-actions">
             <button
               className="btn btn-primary btn-sm header-btn"
