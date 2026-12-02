@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, Volume2, VolumeX, FileText, ExternalLink, Images, ArrowRight } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, FileText, ExternalLink, ArrowRight } from 'lucide-react';
 import './PastEventSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import allPhotos from '../data/galleryData.json';
@@ -198,19 +198,24 @@ const PastEventSection = ({ onOpenGallery }) => {
     <section className="past-event-section" id="past-event">
       <div className="container past-event-container">
         
-        {/* Header: left-aligned eyebrow + two-tone title (same style as the stats block), link to all photos on the right */}
+        {/* Header: left-aligned two-tone title (same style as the stats block);
+            on the right a small "Open report" link + the "All N photos" button */}
         <div className="past-event-head">
-          <div>
-            <p className="stats-eyebrow">{t('pastEvent.eyebrow')}</p>
-            <h2 className="stats-heading past-event-title">
-              <span>{t('pastEvent.titleMain')}</span>{' '}
-              <span className="stats-heading-accent">{t('pastEvent.titleAccent')}</span>
-            </h2>
+          <h2 className="stats-heading past-event-title">
+            <span>{t('pastEvent.titleMain')}</span>{' '}
+            <span className="stats-heading-accent">{t('pastEvent.titleAccent')}</span>
+          </h2>
+          <div className="past-event-head-actions">
+            <a href={reportUrl} target="_blank" rel="noopener noreferrer" className="past-event-report-link">
+              <FileText size={17} aria-hidden="true" />
+              {t('pastEvent.button')}
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+            <button type="button" className="deals-btn deals-btn-secondary past-event-all" onClick={handleGalleryClick}>
+              {t('pastEvent.allPhotos').replace('{n}', allPhotos.length)}
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
           </div>
-          <button type="button" className="deals-btn deals-btn-secondary past-event-all" onClick={handleGalleryClick}>
-            {t('pastEvent.allPhotos').replace('{n}', allPhotos.length)}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
         </div>
 
         {/* 1. Gallery Grid Showcase with Auto-sliding */}
@@ -265,31 +270,6 @@ const PastEventSection = ({ onOpenGallery }) => {
               ))}
             </div>
           )}
-        </div>
-
-        {/* 2. Action Buttons Under Gallery */}
-        <div className="past-event-buttons-row">
-          {/* Left: View All Photos Button */}
-          <button 
-            type="button"
-            onClick={handleGalleryClick}
-            className="past-event-btn past-event-btn-gallery"
-          >
-            <Images size={22} />
-            <span>{t('pastEvent.seeAll')}</span>
-          </button>
-
-          {/* Right: Open Report Button */}
-          <a 
-            href={reportUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="past-event-btn past-event-btn-report"
-          >
-            <FileText size={22} />
-            <span>{t('pastEvent.button')}</span>
-            <ExternalLink size={18} className="btn-external-icon" />
-          </a>
         </div>
 
         {/* 3. Video Player Card (Clean video player, zero YouTube UI, 1080p) */}

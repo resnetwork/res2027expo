@@ -270,7 +270,7 @@
 
 .stats-heading {
   color: var(--accent-primary, #0f4a3e);
-  font-size: clamp(1.25rem, 1.95vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.25vw, 2.1rem);
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
