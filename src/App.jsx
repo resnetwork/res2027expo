@@ -261,6 +261,7 @@ function App() {
         onOpenModal={handleOpenStand}
         onOpenStand={handleOpenStand}
         onOpenVisitor={handleOpenVisitor}
+        hideLogoAtTop
       />
       <main>
         <HeroSection

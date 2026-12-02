@@ -4,7 +4,7 @@
    ============================================= */
 .startup-competition-section {
   padding: 4.5rem 0 3.5rem 0;
-  background-color: var(--bg-primary); /* design A: cream */
+  background-color: var(--bg-primary);
   position: relative;
   font-family: var(--font-sans);
 }
@@ -203,7 +203,7 @@
 }
 
 .slots-icon {
-  color: #d4a72c;
+  color: #3ddc97;
 }
 
 /* =========================================

@@ -22,20 +22,6 @@
     margin-bottom: 2rem !important;
   }
 
-  /* ---- Hero ---- */
-  .hero-title-slush {
-    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
-  }
-
-  .hero-subtitle-slush {
-    font-size: 1rem;
-    text-wrap: balance;
-  }
-
-  .count-num-slush {
-    font-size: 2rem;
-  }
-
   /* ---- Heads of State photo ---- */
   .leaders-section {
     padding: 3rem 0 3rem;

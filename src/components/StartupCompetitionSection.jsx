@@ -80,7 +80,7 @@ const StartupCompetitionSection = ({ onOpenStand }) => {
                 />
                 
                 {/* Sun / Energy rings */}
-                <circle cx="185" cy="45" r="14" stroke="#d4a72c" strokeWidth="2" strokeDasharray="4 3" opacity="0.5" />
+                <circle cx="185" cy="45" r="14" stroke="#3ddc97" strokeWidth="2" strokeDasharray="4 3" opacity="0.5" />
                 <circle cx="185" cy="45" r="6" fill="#facc15" opacity="0.7" />
               </svg>
             </div>

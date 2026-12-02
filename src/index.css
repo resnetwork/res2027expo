@@ -2,11 +2,11 @@
 
 :root {
   /* Color Palette based on RES 2026 */
-  --bg-primary: #f7f4ec; /* design A: cream */
+  --bg-primary: #ffffff;
   --bg-dark-green: #0f4a3e;
   --text-main: #333333;
   --text-inverse: #ffffff;
-  --text-yellow: #d4a72c; /* Yellow text for emphasis on green bg */
+  --text-yellow: #3ddc97; /* accent (was yellow/gold): mint for emphasis on green bg */
   
   /* Accents */
   --accent-primary: #0f4a3e;

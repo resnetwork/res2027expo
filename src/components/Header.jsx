@@ -55,7 +55,8 @@ const SocialLinks = ({ className, iconSize, linkClassName = 'social-circle', ari
   </div>
 );
 
-const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
+// hideLogoAtTop: on the home page the hero already shows a big logo, so the header logo appears only after scrolling (like GITEX).
+const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, hideLogoAtTop = false }) => {
   const { language, setLanguage, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -89,7 +90,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`header ${scrolled ? 'scrolled' : ''} ${hideLogoAtTop && !scrolled ? 'logo-at-top-hidden' : ''}`}>
       <div className="header-content">
         <div className="header-left">
           <a 
@@ -106,11 +107,6 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
           >
             <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" />
           </a>
-
-          <div className="header-date">
-            <span className="header-date-main">{t('hero.date')}</span>
-            <span className="header-date-venue">{t('hero.venue')}</span>
-          </div>
 
           <nav className="desktop-nav">
             <a href="/#about">{t('nav.about')}</a>

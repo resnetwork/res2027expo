@@ -105,12 +105,12 @@
 }
 
 .about-stat--featured .about-stat-number {
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .about-stat--featured .about-stat-icon {
   background: rgba(234, 179, 8, 0.16);
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .about-stat--featured .about-stat-label {

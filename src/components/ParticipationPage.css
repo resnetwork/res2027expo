@@ -71,9 +71,9 @@
 }
 
 .part-back-btn:hover {
-  background: var(--text-yellow, #d4a72c);
+  background: var(--text-yellow, #3ddc97);
   color: #0b3b32;
-  border-color: var(--text-yellow, #d4a72c);
+  border-color: var(--text-yellow, #3ddc97);
   transform: translateX(-2px);
 }
 
@@ -96,7 +96,7 @@
 }
 
 .part-network-link:hover {
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .part-lang-dropdown {

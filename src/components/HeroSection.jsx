@@ -1,7 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, Volume2, VolumeX, Globe } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, MapPin } from 'lucide-react';
 import './HeroSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
+
+const OPENING_TIME = new Date('2027-05-05T00:00:00').getTime();
+
+const getTimeLeft = () => {
+  const difference = Math.max(OPENING_TIME - Date.now(), 0);
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+    minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+    seconds: Math.floor((difference % (1000 * 60)) / 1000),
+  };
+};
 
 const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
   const { t } = useLanguage();
@@ -42,24 +54,14 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
     setMuted(nextMute);
     sendCommand(nextMute ? 'mute' : 'unMute');
   };
-  const targetDate = new Date('2027-05-05T00:00:00').getTime();
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  // Countdown to the opening; computed on first render too, so it never flashes "00".
+  const [timeLeft, setTimeLeft] = useState(() => getTimeLeft());
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000)
-        });
-      } else {
-        clearInterval(interval);
-      }
+      const next = getTimeLeft();
+      setTimeLeft(next);
+      if (!next.days && !next.hours && !next.minutes && !next.seconds) clearInterval(interval);
     }, 1000);
 
     return () => clearInterval(interval);
@@ -166,76 +168,79 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
         {/* Dark overlay for readability */}
         <div className="hero-overlay"></div>
 
-        {/* Foreground Content */}
-        <div className="hero-content-slush">
-          <div className="hero-text-wrapper">
-            <h1 className="hero-title-slush">
-              <span className="hero-highlight" style={{ display: 'block', marginBottom: '0.2em' }}>«RES+&nbsp;EXPO&nbsp;2027»</span>
-              <span dangerouslySetInnerHTML={{ __html: t('hero.title') }} style={{ display: 'block', lineHeight: '1.2', textWrap: 'balance' }} />
+        {/* Foreground Content — GITEX-style layout: logo + big date, accent line, headline, square CTAs */}
+        <div className="hero-content-slush hero-gx">
+          <div className="gx-main">
+            <div className="gx-lockup">
+              <img src="/white-logo.png" alt="RES+ EXPO" className="gx-logo" />
+              <span className="gx-divider" aria-hidden="true" />
+              <time className="gx-date" dateTime="2027-05-05">
+                <span className="gx-date-days">{t('hero.dateDays')}</span>
+                <span className="gx-date-month">
+                  <span>{t('hero.dateMonth')}</span>
+                  <span>2027</span>
+                </span>
+              </time>
+            </div>
+
+            <p className="gx-eyebrow">{t('hero.eyebrow')}</p>
+
+            <h1 className="gx-title">
+              <span className="gx-title-main">{t('hero.titleMain')}</span>{' '}
+              <span className="gx-title-accent">{t('hero.titleAccent')}</span>
             </h1>
-            
-            <p className="hero-subtitle-slush">
-              {t('hero.subtitle')}
+
+            <p className="gx-subtitle">{t('hero.subtitle')}</p>
+            <p className="gx-venue">
+              <MapPin size={18} aria-hidden="true" />
+              {t('hero.venue')}
             </p>
 
-            <div className="hero-event-info">
-              <time className="hero-event-date" dateTime="2027-05-05">{t('hero.date')}</time>
-              <span className="hero-event-venue">{t('hero.venue')}</span>
+            <div className="gx-actions">
+              <button
+                className="gx-btn gx-btn-primary"
+                onClick={() => {
+                  if (onOpenStand) onOpenStand();
+                  else if (onOpenModal) onOpenModal('Забронировать стенд');
+                  else window.location.hash = '#bookstand';
+                }}
+              >
+                {t('hero.bookStand')}
+              </button>
+              <button
+                className="gx-btn gx-btn-secondary"
+                onClick={() => {
+                  if (onOpenVisitor) onOpenVisitor();
+                  else window.location.hash = '#registration';
+                }}
+              >
+                {t('hero.registerVisitor') || 'РЕГИСТРАЦИЯ ПОСЕТИТЕЛЕЙ'}
+              </button>
             </div>
           </div>
-          
-          <div className="hero-bottom-bar">
-            <div className="countdown-slush">
-              <div className="count-item-slush">
-                <span className="count-num-slush">{String(timeLeft.days).padStart(2, '0')}</span>
-                <span className="count-label-slush">{t('hero.days')}</span>
-              </div>
-              <div className="count-item-slush">
-                <span className="count-num-slush">{String(timeLeft.hours).padStart(2, '0')}</span>
-                <span className="count-label-slush">{t('hero.hours')}</span>
-              </div>
-              <div className="count-item-slush">
-                <span className="count-num-slush">{String(timeLeft.minutes).padStart(2, '0')}</span>
-                <span className="count-label-slush">{t('hero.minutes')}</span>
-              </div>
-              <div className="count-item-slush">
-                <span className="count-num-slush">{String(timeLeft.seconds).padStart(2, '0')}</span>
-                <span className="count-label-slush">{t('hero.seconds')}</span>
-              </div>
+
+          <div className="gx-bottom">
+            <div className="gx-countdown">
+              {[
+                [timeLeft.days, 'hero.days'],
+                [timeLeft.hours, 'hero.hours'],
+                [timeLeft.minutes, 'hero.minutes'],
+                [timeLeft.seconds, 'hero.seconds'],
+              ].map(([value, label]) => (
+                <div className="gx-count" key={label}>
+                  <span className="gx-count-num">{String(value).padStart(2, '0')}</span>
+                  <span className="gx-count-label">{t(label)}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="hero-bottom-right-group">
-              <div className="hero-video-controls">
-                <button className="control-btn" onClick={togglePlay} aria-label="Воспроизвести / Пауза">
-                  {playing ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
-                </button>
-                <button className="control-btn" onClick={toggleMute} aria-label="Звук">
-                  {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-                </button>
-              </div>
-
-              <div className="hero-actions-slush">
-                <button 
-                  className="btn-ws-primary"
-                  onClick={() => {
-                    if (onOpenStand) onOpenStand();
-                    else if (onOpenModal) onOpenModal('Забронировать стенд');
-                    else window.location.hash = '#bookstand';
-                  }}
-                >
-                  {t('hero.bookStand')}
-                </button>
-
-                <button 
-                  className="btn-ws-secondary"
-                  onClick={() => {
-                    if (onOpenVisitor) onOpenVisitor();
-                    else window.location.hash = '#registration';
-                  }}
-                >
-                  {t('hero.registerVisitor') || 'РЕГИСТРАЦИЯ ПОСЕТИТЕЛЕЙ'}
-                </button>
-              </div>
+            <div className="hero-video-controls">
+              <button className="control-btn" onClick={togglePlay} aria-label="Воспроизвести / Пауза">
+                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+              </button>
+              <button className="control-btn" onClick={toggleMute} aria-label="Звук">
+                {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+              </button>
             </div>
           </div>
         </div>

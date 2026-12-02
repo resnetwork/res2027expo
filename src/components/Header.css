@@ -14,7 +14,7 @@
   color: white;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   border-radius: 20px;
-  border: 1px solid rgba(212, 167, 44, 0.35); /* design A: gold hairline */
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-sizing: border-box;
 }
 
@@ -50,38 +50,6 @@
   display: block;
 }
 
-/* Event date next to the logo (design A) */
-.header-date {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-left: 1.1rem;
-  margin-left: -1rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.header-date-main {
-  color: var(--text-yellow, #d4a72c);
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.header-date-venue {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
-@media (max-width: 1400px) {
-  .header-date-venue {
-    display: none;
-  }
-}
-
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -99,7 +67,7 @@
 }
 
 .desktop-nav a:hover {
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .header-right {
@@ -145,7 +113,7 @@
 
 .social-rail-link:hover,
 .social-rail-link:focus-visible {
-  background: var(--text-yellow, #d4a72c);
+  background: var(--text-yellow, #3ddc97);
   color: var(--bg-dark-green, #0b3b32);
   outline: none;
 }
@@ -172,7 +140,7 @@
 }
 
 .social-circle:hover {
-  background: var(--text-yellow, #d4a72c);
+  background: var(--text-yellow, #3ddc97);
   transform: translateY(-2px);
   color: var(--bg-dark-green, #0b3b32);
 }
@@ -188,7 +156,7 @@
   padding: 0 1.85rem;
   font-size: 0.9rem;
   border-radius: 30px;
-  background: var(--text-yellow, #d4a72c);
+  background: var(--text-yellow, #3ddc97);
   color: #0b3b32;
   font-weight: 800;
   border: none;
@@ -214,7 +182,7 @@
   padding: 0 1.35rem;
   font-size: 0.85rem;
   border-radius: 30px;
-  background: var(--text-yellow, #d4a72c);
+  background: var(--text-yellow, #3ddc97);
   color: var(--bg-dark-green, #0b3b32);
   font-weight: 800;
   border: none;
@@ -234,7 +202,7 @@
   background: #ffffff;
   color: var(--bg-dark-green, #0b3b32);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(212, 167, 44, 0.4);
+  box-shadow: 0 6px 18px rgba(61, 220, 151, 0.4);
 }
 
 .language-selector {
@@ -258,7 +226,7 @@
 }
 
 .lang-switch:hover {
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -430,7 +398,7 @@
 
 .mobile-nav-close-btn:hover {
   background: rgba(255, 255, 255, 0.25);
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .mobile-nav-links {
@@ -453,7 +421,7 @@
 
 .mobile-nav-links a:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .mobile-menu-actions {
@@ -493,7 +461,7 @@
   letter-spacing: 0.04em;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d4a72c 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #3ddc97 100%);
   color: #0b3b32;
   box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
   transition: all 0.2s ease;
@@ -521,7 +489,7 @@
 
 .mobile-btn-network:hover {
   background: rgba(255, 255, 255, 0.16);
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
 }
 
 .mobile-lang-row {
@@ -598,20 +566,20 @@
 
 .mobile-menu-socials .social-circle:hover {
   background: rgba(255, 255, 255, 0.25);
-  color: var(--text-yellow, #d4a72c);
+  color: var(--text-yellow, #3ddc97);
   transform: translateY(-2px);
 }
 
-/* Design A: date next to the logo is desktop-only */
-@media (max-width: 992px) {
-  .header-date {
-    display: none;
-  }
+
+
+/* Home page, top of the hero: the hero shows the big logo, so the header one fades in on scroll (desktop) */
+.header .logo {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-/* Not enough room for the date on small laptops */
-@media (max-width: 1150px) {
-  .header-date {
-    display: none;
+@media (min-width: 993px) {
+  .header.logo-at-top-hidden .logo {
+    opacity: 0;
+    visibility: hidden;
   }
 }

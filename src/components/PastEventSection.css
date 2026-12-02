@@ -1,7 +1,7 @@
 /* Past Event Section ("Как это было") */
 .past-event-section {
   padding: 5rem 0 5.5rem 0;
-  background: var(--bg-primary); /* design A: cream */
+  background: var(--bg-primary);
   position: relative;
 }
 
