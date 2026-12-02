@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import './Sections.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
-// "About" block, editorial layout (variant A, Dec 2026):
-// headline + text, the Heads of State photo with a photo credit, then a full-width band of key
-// figures that count up when scrolled into view.
+// "About" block (Dec 2026, from the user's mockup): dark title band (place/date, two-tone headline,
+// short text), full-bleed Heads of State photo, then a full-width band of key figures that count up
+// every time it scrolls into view.
 
 // Splits a stat string like "20 000+", "$3 млрд+", "12 000 м²", "30亿美元+"
 // into prefix / number / suffix so only the number is animated.
@@ -94,28 +94,34 @@ const QuoteSection = () => {
 
   return (
     <section className="leaders-section" id="about">
-      <div className="container">
-        <div className="leaders-intro">
-          <h2 className="leaders-heading">{t('about.leaders_heading')}</h2>
+      {/* Dark title band: place/date line, two-tone headline on the left, short text on the right */}
+      <div className="leaders-band">
+        <div className="container leaders-intro">
+          <div>
+            <p className="leaders-eyebrow">{t('about.leaders_eyebrow')}</p>
+            <h2 className="leaders-heading">
+              <span>{t('about.leaders_heading_main')}</span>{' '}
+              <span className="leaders-heading-accent">{t('about.leaders_heading_accent')}</span>
+            </h2>
+          </div>
           <p className="leaders-text">{t('about.leaders_text')}</p>
         </div>
-
-        <figure className="leaders-figure">
-          <div className="leaders-photo">
-            <img
-              src="/heads-of-state-2026.webp"
-              srcSet="/heads-of-state-2026-sm.webp 1200w, /heads-of-state-2026.webp 2400w"
-              sizes="(max-width: 1300px) 100vw, 1240px"
-              width="2400"
-              height="1545"
-              alt={t('about.leaders_alt')}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption className="leaders-credit">{t('about.leaders_credit')}</figcaption>
-        </figure>
       </div>
+
+      {/* Full-bleed photo, edge to edge */}
+      <figure className="leaders-figure">
+        <img
+          className="leaders-photo"
+          src="/heads-of-state-2026.webp"
+          srcSet="/heads-of-state-2026-sm.webp 1200w, /heads-of-state-2026.webp 2400w"
+          sizes="100vw"
+          width="2400"
+          height="1545"
+          alt={t('about.leaders_alt')}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
 
       {/* Key figures: their own full-width darker band so they don't get lost under the photo */}
       <div className="leaders-stats-band">

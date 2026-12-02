@@ -138,73 +138,81 @@
   }
 }
 
-/* "About" block — editorial layout (variant A, Dec 2026).
-   Headline + text, the Heads of State photo with a small photo credit, one row of figures.
-   Deliberately no cards, icons or count-up animation. */
+/* "About" block (Dec 2026, from the user's mockup):
+   dark title band → full-bleed Heads of State photo → dark band of key figures. */
 .leaders-section {
-  background-color: var(--bg-dark-green);
+  background-color: #082f27;
   color: #ffffff;
-  padding: 5rem 0 0;
+  padding: 0;
   margin: 0;
+}
+
+.leaders-band {
+  background: #082f27;
+  padding: 3rem 0 2.75rem;
 }
 
 .leaders-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
   gap: 3rem;
-  align-items: end;
-  margin-bottom: 2.5rem;
+  align-items: center;
+}
+
+.leaders-eyebrow {
+  color: var(--text-yellow, #3ddc97);
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
 }
 
 .leaders-heading {
   color: #ffffff;
-  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-transform: none;
+  font-size: clamp(1.6rem, 3vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.08;
+  text-transform: uppercase;
   text-align: left;
   margin: 0;
-  text-wrap: balance;
+}
+
+.leaders-heading span {
+  display: block;
+}
+
+.leaders-heading-accent {
+  color: var(--text-yellow, #3ddc97);
 }
 
 .leaders-text {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.5;
   margin: 0;
 }
 
+/* Full-bleed photo: wide crop like the mockup (backdrop logo + all the leaders, less floor) */
 .leaders-figure {
   margin: 0;
 }
 
 .leaders-photo {
-  overflow: hidden;
-  border-radius: 4px;
-  background: #1f4a42;
-}
-
-/* wide crop: keeps the RES+ EXPO backdrop and all the leaders, trims the empty floor */
-.leaders-photo img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2.1 / 1;
+  aspect-ratio: 1.9 / 1;
   object-fit: cover;
-  object-position: 50% 28%;
-}
-
-.leaders-credit {
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.85rem;
-  margin-top: 0.75rem;
+  object-position: 50% 20%;
+  background: #1f4a42;
 }
 
 /* Key figures: a separate full-width darker band at the bottom of the block */
 .leaders-stats-band {
   background: #082f27;
-  margin-top: 3.5rem;
+  margin-top: 0;
   padding: 3rem 0;
 }
 
@@ -251,19 +259,14 @@
 }
 
 @media (max-width: 900px) {
-  .leaders-section {
-    padding: 3.5rem 0 3rem;
+  .leaders-band {
+    padding: 2.25rem 0 2rem;
   }
   .leaders-intro {
     grid-template-columns: 1fr;
     gap: 1rem;
-    margin-bottom: 1.75rem;
-  }
-  .leaders-section {
-    padding-bottom: 0;
   }
   .leaders-stats-band {
-    margin-top: 2.5rem;
     padding: 2.25rem 0;
   }
   .leaders-stats {
@@ -277,7 +280,7 @@
 }
 
 @media (max-width: 560px) {
-  .leaders-photo img {
+  .leaders-photo {
     aspect-ratio: 16 / 10;
   }
   .leaders-text {
