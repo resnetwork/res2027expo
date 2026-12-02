@@ -7,7 +7,7 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 0.7rem clamp(1.25rem, 3vw, 3rem);
+  padding: 1.15rem clamp(1.25rem, 3vw, 3rem); /* taller solid bar, like GITEX (~90px) */
   background: rgba(10, 52, 43, 0.97);
   color: white;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
@@ -417,7 +417,7 @@
 
   .nav-trigger,
   .nav-link {
-    font-size: clamp(0.84rem, 0.4rem + 0.6vw, 1rem);
+    font-size: clamp(0.8rem, 0.4rem + 0.6vw, 1rem);
   }
 
   .header-right {
@@ -440,7 +440,15 @@
   }
 
   .header-logo-img {
-    height: clamp(36px, 3vw, 42px);
+    height: clamp(38px, 3.6vw, 52px);
+  }
+
+  .header-lockup-days {
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  }
+
+  .header-lockup-month {
+    font-size: clamp(0.72rem, 0.9vw, 0.95rem);
   }
 
   .header--top .header-logo-img {
