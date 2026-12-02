@@ -3,7 +3,6 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import BadgeSection from './components/BadgeSection';
 import QuoteSection from './components/QuoteSection';
-import AboutSection from './components/AboutSection';
 import ThematicZones from './components/ThematicZones';
 import PastEventSection from './components/PastEventSection';
 import SpeakersSection from './components/SpeakersSection';
@@ -270,7 +269,6 @@ function App() {
           onOpenVisitor={handleOpenVisitor}
         />
         <QuoteSection />
-        <AboutSection />
         <PastEventSection onOpenGallery={handleOpenGallery} />
         <ThematicZones />
         <SpeakersSection />

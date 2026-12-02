@@ -4,139 +4,6 @@
   overflow: hidden;
 }
 
-/* About Section — GITEX-style stats strip (variant 4): light band, 5 white cards in one row,
-   number + label on the left, outline icon on the right. Numbers count up on scroll. */
-.about-section {
-  background: #f1f5f3;
-}
-
-.about-section.section-padding {
-  padding: 3rem 0;
-}
-
-/* Heading kept for screen readers / SEO only (visual title removed on request) */
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.25rem;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.about-stat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'num icon'
-    'label label';
-  align-items: center;
-  column-gap: 0.6rem;
-  row-gap: 0.5rem;
-  background: #ffffff;
-  border: 1px solid #e2ebe7;
-  border-radius: 14px;
-  padding: 1.5rem 1.35rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.about-stat:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(11, 59, 50, 0.1);
-}
-
-/* number + icon wrapper takes no box of its own, so its children join the card grid */
-.about-stat-top {
-  display: contents;
-}
-
-.about-stat-number {
-  grid-area: num;
-  align-self: end;
-  color: #0b3b32;
-  font-size: clamp(1.3rem, 1.75vw, 2rem);
-  font-weight: 900;
-  line-height: 1.05;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.about-stat-icon {
-  grid-area: icon;
-  display: flex;
-  color: #1d9e75;
-}
-
-.about-stat-icon svg {
-  width: 32px;
-  height: 32px;
-  stroke-width: 1.4;
-}
-
-.about-stat-label {
-  grid-area: label;
-  align-self: start;
-  color: #1d9e75;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-@media (max-width: 1199px) {
-  .about-stats {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .about-stat {
-    grid-column: span 2;
-  }
-  .about-stat:nth-child(4),
-  .about-stat:nth-child(5) {
-    grid-column: span 3;
-  }
-}
-
-@media (max-width: 700px) {
-  .about-section.section-padding {
-    padding: 2rem 0;
-  }
-  .about-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .about-stat,
-  .about-stat:nth-child(4) {
-    grid-column: span 1;
-  }
-  .about-stat:nth-child(5) {
-    grid-column: span 2;
-  }
-  .about-stat {
-    padding: 1.1rem 1rem;
-  }
-  .about-stat-number {
-    font-size: 1.45rem;
-  }
-  .about-stat-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-  .about-stat-label {
-    font-size: 0.7rem;
-  }
-}
-
 /* Thematic Zones */
 .thematic-zones {
   position: relative;
@@ -271,13 +138,41 @@
   }
 }
 
-/* Heads of State block (replaced the President's quote in v6.2) */
+/* "About" block — editorial layout (variant A, Dec 2026).
+   Headline + text, the Heads of State photo with a small photo credit, one row of figures.
+   Deliberately no cards, icons or count-up animation. */
 .leaders-section {
   background-color: var(--bg-dark-green);
-  padding: 4rem 0 4.5rem;
+  color: #ffffff;
+  padding: 5rem 0 4.5rem;
   margin: 0;
-  position: relative;
-  overflow: hidden;
+}
+
+.leaders-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.leaders-heading {
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: left;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.leaders-text {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0;
 }
 
 .leaders-figure {
@@ -285,47 +180,95 @@
 }
 
 .leaders-photo {
-  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
   background: #1f4a42;
 }
 
-/* Full photo, no cropping */
+/* wide crop: keeps the RES+ EXPO backdrop and all the leaders, trims the empty floor */
 .leaders-photo img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.8s ease;
+  aspect-ratio: 2.1 / 1;
+  object-fit: cover;
+  object-position: 50% 28%;
 }
 
-.leaders-photo:hover img {
-  transform: scale(1.02);
+.leaders-credit {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
 }
 
-.leaders-caption {
+.leaders-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 3rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.leaders-stat {
+  display: flex;
+  flex-direction: column-reverse; /* <dt> label first in the markup, shown under the number */
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 0 0;
+}
+
+.leaders-stat-number {
+  margin: 0;
   color: #ffffff;
-  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
-  font-weight: 700;
-  line-height: 1.45;
-  text-align: center;
-  max-width: 1000px;
-  margin: 2rem auto 0;
-  padding: 0 1rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  font-size: clamp(1.45rem, 2.7vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+.leaders-stat-label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.leaders-stat--accent .leaders-stat-number {
+  color: var(--text-yellow, #3ddc97);
+}
+
+@media (max-width: 900px) {
   .leaders-section {
-    padding: 3rem 0;
+    padding: 3.5rem 0 3rem;
   }
-  .leaders-photo {
-    border-radius: 16px;
+  .leaders-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
   }
-  .leaders-caption {
-    font-size: 1.1rem;
-    margin-top: 1.25rem;
-    padding: 0;
+  .leaders-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.5rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .leaders-photo img {
+    aspect-ratio: 16 / 10;
+  }
+  .leaders-text {
+    font-size: 0.98rem;
+  }
+  .leaders-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .leaders-stat:last-child {
+    grid-column: span 2;
+  }
+  .leaders-stat-number {
+    font-size: 1.75rem;
+  }
+  .leaders-stat-label {
+    font-size: 0.85rem;
   }
 }
