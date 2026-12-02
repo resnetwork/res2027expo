@@ -231,8 +231,9 @@
 /* Key figures of RES 2026 EXPO (StatsSection.jsx) — in the site's own style:
    .section-title / .section-subtitle like the other sections, white rounded cards with the same
    soft shadow as the "Thematic zones" cards, icon on top, centred text. */
+/* white → mint at the bottom, so it flows into the "$2.1 bn" band below without a hard edge */
 .stats-section {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #eaf6ef 100%);
 }
 
 .stats-section.section-padding {
@@ -269,7 +270,7 @@
 
 .stats-heading {
   color: var(--accent-primary, #0f4a3e);
-  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  font-size: clamp(1.25rem, 1.95vw, 1.85rem);
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
@@ -393,9 +394,10 @@
 
 /* "$2.1 bn in agreements" feature card (DealsSection.jsx), modelled on gitexcac.com:
    light mint band, white rounded card, text + CTAs left, photo right. */
+/* continues the mint from the stats block above and fades back to white for "How it was" below */
 .deals-section {
-  background: linear-gradient(135deg, #e8f6ee 0%, #d6efe2 100%);
-  padding: 3.5rem 0;
+  background: linear-gradient(180deg, #eaf6ef 0%, #e2f3e9 45%, #eef8f2 80%, #ffffff 100%);
+  padding: 1rem 0 4rem;
 }
 
 .deals-card {
@@ -526,7 +528,7 @@
 
 @media (max-width: 900px) {
   .deals-section {
-    padding: 2.5rem 0;
+    padding: 0.5rem 0 2.5rem;
   }
   .deals-card {
     grid-template-columns: 1fr;
