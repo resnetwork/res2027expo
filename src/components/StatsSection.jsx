@@ -45,9 +45,15 @@ const StatsSection = () => {
   return (
     <section className="stats-section section-padding">
       <div className="container">
-        {/* same heading/subtitle classes as the other sections (index.css) */}
-        <h2 className="section-title stats-heading">{t('about.stats_heading')}</h2>
-        <p className="section-subtitle stats-caption">{t('about.stats_caption')}</p>
+        {/* Left-aligned two-tone heading with a small "— RES 2026 EXPO results" eyebrow,
+            echoing the dark Heads-of-State block right above */}
+        <div className="stats-head">
+          <p className="stats-eyebrow">{t('about.stats_caption')}</p>
+          <h2 className="stats-heading">
+            <span>{t('about.stats_heading_main')}</span>{' '}
+            <span className="stats-heading-accent">{t('about.stats_heading_accent')}</span>
+          </h2>
+        </div>
 
         <dl className="stats-row" ref={rowRef}>
           {STATS.map(({ num, desc, Icon }) => (
