@@ -144,7 +144,7 @@
 .leaders-section {
   background-color: var(--bg-dark-green);
   color: #ffffff;
-  padding: 5rem 0 4.5rem;
+  padding: 5rem 0 0;
   margin: 0;
 }
 
@@ -201,34 +201,48 @@
   margin-top: 0.75rem;
 }
 
+/* Key figures: a separate full-width darker band at the bottom of the block */
+.leaders-stats-band {
+  background: #082f27;
+  margin-top: 3.5rem;
+  padding: 3rem 0;
+}
+
 .leaders-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 3rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 0;
 }
 
 .leaders-stat {
   display: flex;
   flex-direction: column-reverse; /* <dt> label first in the markup, shown under the number */
   justify-content: flex-end;
-  gap: 0.35rem;
-  padding: 1.25rem 1.25rem 0 0;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.leaders-stat:first-child {
+  border-left: none;
+  padding-left: 0;
 }
 
 .leaders-stat-number {
   margin: 0;
   color: #ffffff;
-  font-size: clamp(1.45rem, 2.7vw, 2.6rem);
-  font-weight: 300;
-  line-height: 1.1;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem); /* the container caps at ~1200px, so cap the size too */
+  font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  white-space: nowrap;
+  /* digits are joined with a no-break space, so only the unit ("м²", "млрд+", "平方米") can wrap */
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
 }
 
 .leaders-stat-label {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.98rem;
   line-height: 1.35;
 }
 
@@ -245,10 +259,20 @@
     gap: 1rem;
     margin-bottom: 1.75rem;
   }
+  .leaders-section {
+    padding-bottom: 0;
+  }
+  .leaders-stats-band {
+    margin-top: 2.5rem;
+    padding: 2.25rem 0;
+  }
   .leaders-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 0.5rem;
-    margin-top: 2rem;
+    row-gap: 1.75rem;
+  }
+  .leaders-stat:nth-child(4) {
+    border-left: none;
+    padding-left: 0;
   }
 }
 
@@ -262,11 +286,19 @@
   .leaders-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .leaders-stat:nth-child(odd) {
+    border-left: none;
+    padding-left: 0;
+  }
+  .leaders-stat:nth-child(4) {
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    padding-left: 1.25rem;
+  }
   .leaders-stat:last-child {
     grid-column: span 2;
   }
   .leaders-stat-number {
-    font-size: 1.75rem;
+    font-size: 1.55rem;
   }
   .leaders-stat-label {
     font-size: 0.85rem;
