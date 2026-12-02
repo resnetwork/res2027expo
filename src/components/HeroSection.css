@@ -836,3 +836,55 @@
     padding-top: 1.5rem;
   }
 }
+
+/* Tweaks (Dec 2026): smaller headline; bigger countdown placed right under the buttons;
+   video play/mute buttons stay pinned to the bottom-right corner. */
+.gx-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+}
+
+.hero-gx .gx-bottom {
+  margin-top: 2.5rem;
+}
+
+.gx-countdown {
+  gap: 2.25rem;
+}
+
+.gx-count-num {
+  font-size: 2.4rem;
+}
+
+.gx-count-label {
+  font-size: 0.72rem;
+  margin-top: 0.45rem;
+}
+
+.hero-gx .hero-video-controls {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 2rem;
+}
+
+@media (max-width: 992px) {
+  .hero-gx .gx-bottom {
+    margin-top: 2rem;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .gx-title {
+    font-size: 1.4rem;
+  }
+  .gx-countdown {
+    gap: 1.4rem;
+  }
+  .gx-count-num {
+    font-size: 1.9rem;
+  }
+  .hero-gx .hero-video-controls {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+}
