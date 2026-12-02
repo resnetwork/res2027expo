@@ -18,7 +18,7 @@ const ThematicZones = () => {
   ];
 
   return (
-    <section className="thematic-zones bg-green" id="zones" style={{ padding: '3rem 0 4rem 0', background: "linear-gradient(180deg, #12453a 0%, #18584b 100%)" }}>
+    <section className="thematic-zones bg-green" id="zones" style={{ padding: '3rem 0 4rem 0', background: "linear-gradient(180deg, #0b3b32 0%, #0f4a3e 100%)" }}>
       <div className="container">
         <h2 className="section-title" style={{ color: 'var(--text-yellow)', marginBottom: '0.5rem', fontSize: '2.5rem' }}>{t('thematic.title')}</h2>
         <p className="section-subtitle" style={{ color: 'white', marginBottom: '2rem', fontWeight: 400, fontSize: '1.2rem' }}>

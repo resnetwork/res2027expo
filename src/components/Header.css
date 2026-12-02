@@ -8,19 +8,19 @@
   z-index: 100;
   transition: all 0.3s ease;
   padding: 1.05rem 2.25rem; /* taller island (v6.2) */
-  background: rgba(4, 120, 87, 0.78); /* semi-transparent emerald */
+  background: rgba(11, 59, 50, 0.78); /* semi-transparent emerald */
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: white;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(212, 167, 44, 0.35); /* design A: gold hairline */
   box-sizing: border-box;
 }
 
 .header.scrolled {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  background: rgba(4, 120, 87, 0.9);
+  background: rgba(11, 59, 50, 0.9);
 }
 
 .header-content {
@@ -50,6 +50,38 @@
   display: block;
 }
 
+/* Event date next to the logo (design A) */
+.header-date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1.1rem;
+  margin-left: -1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.header-date-main {
+  color: var(--text-yellow, #d4a72c);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header-date-venue {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+@media (max-width: 1400px) {
+  .header-date-venue {
+    display: none;
+  }
+}
+
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -67,7 +99,7 @@
 }
 
 .desktop-nav a:hover {
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .header-right {
@@ -113,8 +145,8 @@
 
 .social-rail-link:hover,
 .social-rail-link:focus-visible {
-  background: var(--text-yellow, #fcd34d);
-  color: var(--bg-dark-green, #064e3b);
+  background: var(--text-yellow, #d4a72c);
+  color: var(--bg-dark-green, #0b3b32);
   outline: none;
 }
 
@@ -140,9 +172,9 @@
 }
 
 .social-circle:hover {
-  background: var(--text-yellow, #fcd34d);
+  background: var(--text-yellow, #d4a72c);
   transform: translateY(-2px);
-  color: var(--bg-dark-green, #064e3b);
+  color: var(--bg-dark-green, #0b3b32);
 }
 
 .header-actions {
@@ -156,8 +188,8 @@
   padding: 0 1.85rem;
   font-size: 0.9rem;
   border-radius: 30px;
-  background: white;
-  color: var(--bg-dark-green, #064e3b);
+  background: var(--text-yellow, #d4a72c);
+  color: #0b3b32;
   font-weight: 800;
   border: none;
   cursor: pointer;
@@ -173,7 +205,7 @@
 }
 
 .btn-sm.header-btn:hover {
-  background: var(--text-yellow, #fcd34d);
+  background: #ffffff;
   transform: translateY(-2px);
 }
 
@@ -182,8 +214,8 @@
   padding: 0 1.35rem;
   font-size: 0.85rem;
   border-radius: 30px;
-  background: var(--text-yellow, #fcd34d);
-  color: var(--bg-dark-green, #064e3b);
+  background: var(--text-yellow, #d4a72c);
+  color: var(--bg-dark-green, #0b3b32);
   font-weight: 800;
   border: none;
   cursor: pointer;
@@ -200,9 +232,9 @@
 
 .btn-register-header:hover {
   background: #ffffff;
-  color: var(--bg-dark-green, #064e3b);
+  color: var(--bg-dark-green, #0b3b32);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(252, 211, 77, 0.4);
+  box-shadow: 0 6px 18px rgba(212, 167, 44, 0.4);
 }
 
 .language-selector {
@@ -226,7 +258,7 @@
 }
 
 .lang-switch:hover {
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -241,7 +273,7 @@
 
 /* Social icons moved to the right-edge rail and "RES Network" to the mobile menu only (v6.2),
    so the header pill holds just logo + nav + "book a stand" + language. Tighten on small laptops. */
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .header {
     padding: 0.9rem 1.5rem;
   }
@@ -398,7 +430,7 @@
 
 .mobile-nav-close-btn:hover {
   background: rgba(255, 255, 255, 0.25);
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .mobile-nav-links {
@@ -421,7 +453,7 @@
 
 .mobile-nav-links a:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .mobile-menu-actions {
@@ -461,8 +493,8 @@
   letter-spacing: 0.04em;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
-  color: #064e3b;
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d4a72c 100%);
+  color: #0b3b32;
   box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
   transition: all 0.2s ease;
 }
@@ -489,7 +521,7 @@
 
 .mobile-btn-network:hover {
   background: rgba(255, 255, 255, 0.16);
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .mobile-lang-row {
@@ -566,6 +598,20 @@
 
 .mobile-menu-socials .social-circle:hover {
   background: rgba(255, 255, 255, 0.25);
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
   transform: translateY(-2px);
+}
+
+/* Design A: date next to the logo is desktop-only */
+@media (max-width: 992px) {
+  .header-date {
+    display: none;
+  }
+}
+
+/* Not enough room for the date on small laptops */
+@media (max-width: 1150px) {
+  .header-date {
+    display: none;
+  }
 }

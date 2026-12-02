@@ -107,6 +107,11 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
             <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" />
           </a>
 
+          <div className="header-date">
+            <span className="header-date-main">{t('hero.date')}</span>
+            <span className="header-date-venue">{t('hero.venue')}</span>
+          </div>
+
           <nav className="desktop-nav">
             <a href="/#about">{t('nav.about')}</a>
             <a href="/#reviews">{t('nav.partners')}</a>

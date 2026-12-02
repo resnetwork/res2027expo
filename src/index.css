@@ -2,16 +2,16 @@
 
 :root {
   /* Color Palette based on RES 2026 */
-  --bg-primary: #ffffff;
-  --bg-dark-green: #18584b;
+  --bg-primary: #f7f4ec; /* design A: cream */
+  --bg-dark-green: #0f4a3e;
   --text-main: #333333;
   --text-inverse: #ffffff;
-  --text-yellow: #eab308; /* Yellow text for emphasis on green bg */
+  --text-yellow: #d4a72c; /* Yellow text for emphasis on green bg */
   
   /* Accents */
-  --accent-primary: #18584b;
+  --accent-primary: #0f4a3e;
   --accent-light: #2b7a69;
-  --accent-hover: #12453a;
+  --accent-hover: #0b3b32;
   
   /* Typography */
   --font-sans: 'Montserrat', sans-serif;
@@ -23,7 +23,7 @@
   /* Compatibility vars */
   --text-muted: #666666;
   --bg-card: #ffffff;
-  --bg-dark: #18584b;
+  --bg-dark: #0f4a3e;
   
   /* Transitions */
   --transition-fast: 0.2s ease-in-out;

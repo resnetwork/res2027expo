@@ -80,15 +80,15 @@
   font-size: 1rem;
   border-radius: 30px;
   background: transparent;
-  color: var(--bg-dark-green, #064e3b);
+  color: var(--bg-dark-green, #0b3b32);
   font-weight: 700;
-  border: 2px solid var(--bg-dark-green, #064e3b);
+  border: 2px solid var(--bg-dark-green, #0b3b32);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .btn-outline:hover {
-  background: var(--bg-dark-green, #064e3b);
+  background: var(--bg-dark-green, #0b3b32);
   color: white;
 }
 

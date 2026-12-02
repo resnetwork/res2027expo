@@ -71,9 +71,9 @@
 }
 
 .part-back-btn:hover {
-  background: var(--text-yellow, #fcd34d);
-  color: #064e3b;
-  border-color: var(--text-yellow, #fcd34d);
+  background: var(--text-yellow, #d4a72c);
+  color: #0b3b32;
+  border-color: var(--text-yellow, #d4a72c);
   transform: translateX(-2px);
 }
 
@@ -96,7 +96,7 @@
 }
 
 .part-network-link:hover {
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .part-lang-dropdown {
@@ -126,12 +126,12 @@
 
 .part-lang-item:hover {
   background-color: #f1f5f9;
-  color: #047857;
+  color: #0f4a3e;
 }
 
 .part-lang-item.active {
   background-color: #ecfdf5;
-  color: #047857;
+  color: #0f4a3e;
 }
 
 /* Banner Image at top (as requested in point 5, like Screenshot 2) */
@@ -162,7 +162,7 @@
 .part-page-title {
   font-size: clamp(1.75rem, 3.8vw, 2.5rem);
   font-weight: 900;
-  color: #064e3b;
+  color: #0b3b32;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin: 0 0 0.75rem;
@@ -216,7 +216,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  background: #047857;
+  background: #0f4a3e;
   color: white;
   border-radius: 10px;
   font-weight: 800;
@@ -227,7 +227,7 @@
 .part-card-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #064e3b;
+  color: #0b3b32;
   margin: 0;
   line-height: 1.25;
 }
@@ -293,8 +293,8 @@
 .part-textarea:focus,
 .part-select:focus {
   outline: none;
-  border-color: #047857;
-  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.12);
+  border-color: #0f4a3e;
+  box-shadow: 0 0 0 4px rgba(11, 59, 50, 0.12);
 }
 
 .part-textarea {
@@ -329,8 +329,8 @@
 
 .part-opt-card.selected {
   background: #ecfdf5;
-  border-color: #047857;
-  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.1);
+  border-color: #0f4a3e;
+  box-shadow: 0 4px 12px rgba(11, 59, 50, 0.1);
 }
 
 .part-opt-checkbox {
@@ -349,8 +349,8 @@
 }
 
 .part-opt-checkbox:checked {
-  background: #047857;
-  border-color: #047857;
+  background: #0f4a3e;
+  border-color: #0f4a3e;
 }
 
 .part-opt-checkbox:checked::after {
@@ -401,7 +401,7 @@
 .part-subblock-title {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #064e3b;
+  color: #0b3b32;
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -432,10 +432,10 @@
 }
 
 .part-pill-btn.active {
-  background: #047857;
+  background: #0f4a3e;
   color: white;
-  border-color: #047857;
-  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.2);
+  border-color: #0f4a3e;
+  box-shadow: 0 4px 12px rgba(11, 59, 50, 0.2);
 }
 
 /* Checkbox confirmation row */
@@ -454,7 +454,7 @@
 }
 
 .part-consent-text a {
-  color: #047857;
+  color: #0f4a3e;
   text-decoration: underline;
   font-weight: 600;
 }
@@ -466,7 +466,7 @@
 }
 
 .part-submit-btn {
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  background: linear-gradient(135deg, #0f4a3e 0%, #059669 100%);
   color: white;
   font-size: 1.1rem;
   font-weight: 800;
@@ -476,7 +476,7 @@
   border: none;
   border-radius: 40px;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(4, 120, 87, 0.35);
+  box-shadow: 0 10px 25px rgba(11, 59, 50, 0.35);
   transition: all 0.25s ease;
   display: inline-flex;
   align-items: center;
@@ -485,9 +485,9 @@
 }
 
 .part-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+  background: linear-gradient(135deg, #0b3b32 0%, #0f4a3e 100%);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(4, 120, 87, 0.45);
+  box-shadow: 0 14px 30px rgba(11, 59, 50, 0.45);
 }
 
 .part-submit-btn:disabled {
@@ -517,8 +517,8 @@
   width: 72px;
   height: 72px;
   background: #ecfdf5;
-  color: #047857;
-  border: 3px solid #047857;
+  color: #0f4a3e;
+  border: 3px solid #0f4a3e;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -526,13 +526,13 @@
   font-size: 2.5rem;
   font-weight: 800;
   margin: 0 auto 1.5rem;
-  box-shadow: 0 10px 30px rgba(4, 120, 87, 0.2);
+  box-shadow: 0 10px 30px rgba(11, 59, 50, 0.2);
 }
 
 .part-success-title {
   font-size: 2rem;
   font-weight: 900;
-  color: #064e3b;
+  color: #0b3b32;
   margin-bottom: 0.75rem;
 }
 

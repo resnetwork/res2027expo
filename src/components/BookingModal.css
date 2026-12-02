@@ -75,7 +75,7 @@
 
 /* Header Banner */
 .bm-header {
-  background-color: #12453a;
+  background-color: #0b3b32;
   background: linear-gradient(180deg, #103d33 0%, #175246 100%);
   padding: 22px 24px 20px;
   display: flex;
@@ -99,7 +99,7 @@
 .bm-title {
   font-size: 1.85rem;
   font-weight: 700;
-  color: #12453a;
+  color: #0b3b32;
   text-align: center;
   margin: 0 0 6px 0;
   letter-spacing: -0.3px;
@@ -160,7 +160,7 @@
 }
 
 .bm-select:focus {
-  border-color: #12453a;
+  border-color: #0b3b32;
   box-shadow: 0 0 0 3px rgba(18, 69, 58, 0.12);
 }
 
@@ -187,7 +187,7 @@
 
 .bm-input:focus,
 .bm-textarea:focus {
-  border-color: #12453a;
+  border-color: #0b3b32;
   box-shadow: 0 0 0 3px rgba(18, 69, 58, 0.12);
 }
 
@@ -234,7 +234,7 @@
   right: 12px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #12453a;
+  color: #0b3b32;
   background: rgba(18, 69, 58, 0.08);
   padding: 4px 8px;
   border-radius: 4px;
@@ -264,7 +264,7 @@
 }
 
 .bm-phone-box:focus-within {
-  border-color: #12453a;
+  border-color: #0b3b32;
   box-shadow: 0 0 0 3px rgba(18, 69, 58, 0.12);
 }
 
@@ -355,7 +355,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: #12453a;
+  background-color: #0b3b32;
   color: #ffffff;
   font-size: 32px;
   display: flex;

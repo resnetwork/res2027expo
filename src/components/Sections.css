@@ -6,7 +6,7 @@
 
 /* About Section — animated stat cards (v6.2) */
 .about-section {
-  background: linear-gradient(180deg, #18584b 0%, #12453a 100%);
+  background: linear-gradient(180deg, #0f4a3e 0%, #0b3b32 100%);
 }
 
 /* No visible title any more — cards follow the photo caption directly */
@@ -105,12 +105,12 @@
 }
 
 .about-stat--featured .about-stat-number {
-  color: var(--text-yellow, #eab308);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .about-stat--featured .about-stat-icon {
   background: rgba(234, 179, 8, 0.16);
-  color: var(--text-yellow, #eab308);
+  color: var(--text-yellow, #d4a72c);
 }
 
 .about-stat--featured .about-stat-label {
@@ -217,7 +217,7 @@
 }
 
 .badge-pill {
-  background-color: #18584b;
+  background-color: #0f4a3e;
   border-radius: 50px;
   padding: 1.5rem 3rem 1.5rem 7.5rem;
   width: 100%;

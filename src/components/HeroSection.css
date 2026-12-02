@@ -123,7 +123,7 @@
 .control-btn:hover {
   background: rgba(255, 255, 255, 0.25);
   transform: scale(1.05);
-  color: var(--text-yellow, #fcd34d);
+  color: var(--text-yellow, #d4a72c);
 }
 
 /* Foreground Content */
@@ -163,7 +163,7 @@
 }
 
 .hero-highlight {
-  background: linear-gradient(135deg, #10b981 0%, var(--text-yellow, #fcd34d) 100%);
+  background: linear-gradient(135deg, #10b981 0%, var(--text-yellow, #d4a72c) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -189,7 +189,7 @@
   gap: 0.3rem;
   margin-top: 1.5rem;
   padding-left: 1rem;
-  border-left: 4px solid #34d399;
+  border-left: 4px solid #d4a72c;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
@@ -270,8 +270,8 @@
 }
 
 .btn-ws-primary {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-  color: white;
+  background: #d4a72c; /* design A: gold CTA */
+  color: #0b3b32;
   border: none;
   border-radius: 30px;
   padding: 0.95rem 2.25rem;
@@ -280,7 +280,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.5), 0 0 30px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 24px rgba(212, 167, 44, 0.35);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -288,14 +288,13 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
-  animation: glowing-btn 2.5s infinite;
   box-sizing: border-box;
 }
 
 .btn-ws-primary:hover {
-  background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #34d399 100%);
+  background: #e6bd45;
   transform: translateY(-3px);
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.8), 0 0 50px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 12px 30px rgba(212, 167, 44, 0.5);
 }
 
 .btn-ws-secondary {
@@ -323,11 +322,11 @@
 }
 
 .btn-ws-secondary:hover {
-  background: var(--text-yellow, #fcd34d);
-  color: var(--bg-dark-green, #064e3b);
-  border-color: var(--text-yellow, #fcd34d);
+  background: #ffffff;
+  color: #0b3b32;
+  border-color: #ffffff;
   transform: translateY(-3px);
-  box-shadow: 0 0 25px rgba(252, 211, 77, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 @keyframes glowing-btn {

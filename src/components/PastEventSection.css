@@ -1,7 +1,7 @@
 /* Past Event Section ("Как это было") */
 .past-event-section {
   padding: 5rem 0 5.5rem 0;
-  background: #ffffff;
+  background: var(--bg-primary); /* design A: cream */
   position: relative;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .past-event-heading {
-  color: var(--bg-dark-green, #18584b);
+  color: var(--bg-dark-green, #0f4a3e);
   font-size: clamp(2.2rem, 4vw, 3rem);
   font-weight: 900;
   text-align: center;
@@ -129,7 +129,7 @@
 .showcase-dot.active {
   width: 28px;
   border-radius: 12px;
-  background: #18584b;
+  background: #0f4a3e;
 }
 
 /* =========================================
@@ -164,9 +164,9 @@
 
 /* Left Button: "Смотреть все" (Rich Dark Green with Glow) */
 .past-event-btn-gallery {
-  background: linear-gradient(135deg, #18584b 0%, #0d3830 100%);
+  background: linear-gradient(135deg, #0f4a3e 0%, #0d3830 100%);
   color: #ffffff;
-  border: 2px solid #18584b;
+  border: 2px solid #0f4a3e;
   box-shadow: 0 10px 30px rgba(24, 88, 75, 0.38);
 }
 
@@ -179,13 +179,13 @@
 /* Right Button: "Открыть отчёт" (Prominent White with 2px Border) */
 .past-event-btn-report {
   background: #ffffff;
-  color: var(--bg-dark-green, #18584b);
-  border: 2px solid #18584b;
+  color: var(--bg-dark-green, #0f4a3e);
+  border: 2px solid #0f4a3e;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .past-event-btn-report:hover {
-  background: #18584b;
+  background: #0f4a3e;
   color: #ffffff;
   box-shadow: 0 16px 36px rgba(24, 88, 75, 0.35);
   transform: translateY(-3px);

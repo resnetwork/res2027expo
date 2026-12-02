@@ -4,7 +4,7 @@
    Zero-block artboards are 210-250px high
 ============================================= */
 .logos-section {
-  background-color: #ffffff;
+  background-color: var(--bg-primary); /* design A: cream */
   padding: 60px 0 80px;
 }
 
@@ -268,10 +268,10 @@
 }
 
 .show-more-btn:hover {
-  background: linear-gradient(135deg, #02493f, #047857);
+  background: linear-gradient(135deg, #02493f, #0f4a3e);
   color: #ffffff;
-  border-color: #047857;
-  box-shadow: 0 4px 16px rgba(4, 120, 87, 0.3);
+  border-color: #0f4a3e;
+  box-shadow: 0 4px 16px rgba(11, 59, 50, 0.3);
 }
 
 /* =============================================
