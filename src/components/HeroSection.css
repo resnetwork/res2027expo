@@ -985,3 +985,23 @@
       linear-gradient(to bottom, rgba(3, 26, 21, 0.45) 0%, rgba(3, 26, 21, 0.38) 70%, var(--bg-dark-green) 100%);
   }
 }
+
+/* "By the initiative of the President of the Republic of Kazakhstan" — above the headline,
+   smaller, like the patronage line on gitexcac.com */
+.gx-initiative {
+  color: var(--text-yellow, #3ddc97);
+  font-size: clamp(0.85rem, 1.15vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  margin: 0 0 1.1rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+  .gx-initiative {
+    font-size: 0.78rem;
+    margin-bottom: 0.75rem;
+  }
+}

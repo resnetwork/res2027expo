@@ -183,6 +183,8 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
               </time>
             </div>
 
+            <p className="gx-initiative">{t('hero.initiative')}</p>
+
             <h1 className="gx-title">
               <span className="gx-title-main">{t('hero.titleMain')}</span>{' '}
               <span className="gx-title-accent">{t('hero.titleAccent')}</span>
