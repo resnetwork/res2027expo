@@ -209,55 +209,6 @@
   background: #1f4a42;
 }
 
-/* Key figures: a separate full-width darker band at the bottom of the block */
-.leaders-stats-band {
-  background: #082f27;
-  margin-top: 0;
-  padding: 3rem 0;
-}
-
-.leaders-stats {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-}
-
-.leaders-stat {
-  display: flex;
-  flex-direction: column-reverse; /* <dt> label first in the markup, shown under the number */
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 0.25rem 0.75rem 0.25rem 1.5rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.leaders-stat:first-child {
-  border-left: none;
-  padding-left: 0;
-}
-
-.leaders-stat-number {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem); /* the container caps at ~1200px, so cap the size too */
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  /* digits are joined with a no-break space, so only the unit ("м²", "млрд+", "平方米") can wrap */
-  white-space: normal;
-  font-variant-numeric: tabular-nums;
-}
-
-.leaders-stat-label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.98rem;
-  line-height: 1.35;
-}
-
-.leaders-stat--accent .leaders-stat-number {
-  color: var(--text-yellow, #3ddc97);
-}
-
 @media (max-width: 900px) {
   .leaders-band {
     padding: 2.25rem 0 2rem;
@@ -265,17 +216,6 @@
   .leaders-intro {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-  .leaders-stats-band {
-    padding: 2.25rem 0;
-  }
-  .leaders-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 1.75rem;
-  }
-  .leaders-stat:nth-child(4) {
-    border-left: none;
-    padding-left: 0;
   }
 }
 
@@ -286,24 +226,130 @@
   .leaders-text {
     font-size: 0.98rem;
   }
-  .leaders-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Key figures of RES 2026 EXPO (StatsSection.jsx, from the user's mockup):
+   white section, centred headline, small caption, five light cards in a row. */
+.stats-section {
+  background: #ffffff;
+  padding: 4.5rem 0 4.5rem;
+}
+
+/* a bit wider than the default container, like the mockup */
+.stats-section .container {
+  max-width: 1340px;
+}
+
+.stats-heading {
+  color: #111111;
+  font-size: clamp(1.35rem, 2.3vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 1240px;
+  margin: 0 auto 2.75rem;
+  text-wrap: balance;
+}
+
+.stats-caption {
+  color: #1f2a26;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.stats-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'num icon'
+    'label icon';
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  background: #f3f4f3;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.stats-number {
+  grid-area: num;
+  margin: 0;
+  color: #17542f;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-label {
+  grid-area: label;
+  color: #17542f;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.stats-icon {
+  grid-area: icon;
+  color: #17542f;
+  width: clamp(34px, 3.4vw, 50px);
+  height: clamp(34px, 3.4vw, 50px);
+}
+
+@media (max-width: 1100px) {
+  .stats-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .leaders-stat:nth-child(odd) {
-    border-left: none;
-    padding-left: 0;
-  }
-  .leaders-stat:nth-child(4) {
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-    padding-left: 1.25rem;
-  }
-  .leaders-stat:last-child {
+  .stats-card {
     grid-column: span 2;
   }
-  .leaders-stat-number {
-    font-size: 1.55rem;
+  .stats-card:nth-child(4),
+  .stats-card:nth-child(5) {
+    grid-column: span 3;
   }
-  .leaders-stat-label {
-    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .stats-section {
+    padding: 3rem 0;
+  }
+  .stats-heading {
+    margin-bottom: 1.75rem;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .stats-card,
+  .stats-card:nth-child(4) {
+    grid-column: span 1;
+  }
+  .stats-card:nth-child(5) {
+    grid-column: span 2;
+  }
+  .stats-card {
+    padding: 0.9rem 0.9rem;
+  }
+  .stats-number {
+    font-size: 1.35rem;
+  }
+  .stats-label {
+    font-size: 0.68rem;
+  }
+  .stats-icon {
+    width: 28px;
+    height: 28px;
   }
 }
