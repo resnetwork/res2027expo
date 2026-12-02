@@ -30,9 +30,30 @@
     padding-bottom: 1.6rem;
   }
 
-  .header--top .logo {
-    opacity: 0;
-    visibility: hidden;
+  /* big lockup over the hero; the menu stays on the top line, like GITEX */
+  .header--top .header-content {
+    align-items: flex-start;
+  }
+
+  .header--top .header-right {
+    padding-top: 0.35rem;
+  }
+
+  .header--top .header-logo-img {
+    height: 78px;
+  }
+
+  .header--top .header-lockup {
+    gap: 1.5rem;
+  }
+
+  .header--top .header-lockup-days {
+    font-size: 4.4rem;
+  }
+
+  .header--top .header-lockup-month {
+    font-size: 1.55rem;
+    gap: 0.3rem;
   }
 
   /* removed from the layout (not just hidden) so the menu sits flush right, like GITEX */
@@ -65,9 +86,50 @@
 }
 
 .header-logo-img {
-  height: 46px;
+  height: 42px;
   width: auto;
   display: block;
+  transition: height 0.35s ease;
+}
+
+/* Logo + date lockup — every size transitions so it "flows" from the hero into the bar */
+.header-lockup {
+  gap: 0.9rem;
+  text-decoration: none;
+  color: #ffffff;
+  transition: gap 0.35s ease;
+}
+
+.header-lockup-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.header-lockup-date {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.header-lockup-days {
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  transition: font-size 0.35s ease;
+}
+
+.header-lockup-month {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: font-size 0.35s ease, gap 0.35s ease;
 }
 
 .desktop-nav {
@@ -346,50 +408,55 @@
 
 /* Social icons moved to the right-edge rail and "RES Network" to the mobile menu only (v6.2),
    so the header pill holds just logo + nav + "book a stand" + language. Tighten on small laptops. */
-@media (max-width: 1280px) {
+/* Desktop sizes scale fluidly with the window (993px → 1600px+), so the menu and the
+   logo/date lockup fit at any laptop width and in every language (Kazakh labels are the longest). */
+@media (min-width: 993px) {
   .desktop-nav {
-    gap: 1.35rem;
+    gap: clamp(0.85rem, 1.45vw, 2rem);
   }
-  .nav-trigger,
-  .nav-link {
-    font-size: 0.92rem;
-  }
-  .header-right {
-    gap: 1.5rem;
-  }
-  .btn-sm.header-btn {
-    height: 42px;
-    padding: 0 1.1rem;
-    font-size: 0.8rem;
-  }
-}
 
-/* Small laptops (993–1150px): tighter still, long Kazakh labels must fit */
-@media (max-width: 1150px) {
-  .desktop-nav {
-    gap: 1rem;
-  }
   .nav-trigger,
   .nav-link {
-    font-size: 0.86rem;
-    gap: 0.15rem;
+    font-size: clamp(0.84rem, 0.4rem + 0.6vw, 1rem);
   }
+
   .header-right {
-    gap: 1rem;
+    gap: clamp(0.9rem, 1.5vw, 2rem);
   }
+
   .header-actions {
-    gap: 0.6rem;
+    gap: clamp(0.5rem, 0.9vw, 1rem);
   }
-  .header-logo-img {
-    height: 38px;
-  }
-  .btn-sm.header-btn {
-    padding: 0 0.85rem;
-    font-size: 0.74rem;
-  }
+
   .language-selector {
     margin-left: 0;
     margin-right: 0;
+  }
+
+  .btn-sm.header-btn {
+    height: 42px;
+    padding: 0 clamp(0.8rem, 1.1vw, 1.4rem);
+    font-size: clamp(0.72rem, 0.35rem + 0.38vw, 0.85rem);
+  }
+
+  .header-logo-img {
+    height: clamp(36px, 3vw, 42px);
+  }
+
+  .header--top .header-logo-img {
+    height: clamp(56px, 5vw, 78px);
+  }
+
+  .header--top .header-lockup {
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+
+  .header--top .header-lockup-days {
+    font-size: clamp(2.8rem, 4.4vw, 4.4rem);
+  }
+
+  .header--top .header-lockup-month {
+    font-size: clamp(1.05rem, 1.55vw, 1.55rem);
   }
 }
 
@@ -701,4 +768,19 @@
   background: rgba(255, 255, 255, 0.25);
   color: var(--text-yellow, #3ddc97);
   transform: translateY(-2px);
+}
+
+/* Up to 1150px (small laptops, tablets, phones) the header keeps just the logo —
+   the big date is shown in the hero instead (see HeroSection.css) */
+@media (max-width: 1150px) {
+  .header-lockup-divider,
+  .header-lockup-date {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1150px) {
+  .header--top .header-logo-img {
+    height: 60px;
+  }
 }

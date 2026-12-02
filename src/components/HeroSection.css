@@ -785,8 +785,8 @@
   }
 }
 
-/* Phones: the header island already shows the logo — keep only the big date in the hero */
-@media (max-width: 992px) {
+/* ≤1150px: the header shows the logo (without the date) — keep only the big date in the hero */
+@media (max-width: 1150px) {
   .gx-logo,
   .gx-divider {
     display: none;
@@ -796,5 +796,43 @@
 @media (max-width: 768px) {
   .gx-title {
     font-size: 1.55rem;
+  }
+}
+
+/* Desktop: logo + date live in the header (they shrink into the bar on scroll), so the hero
+   text starts right under it — top-aligned instead of vertically centred. */
+@media (min-width: 1151px) {
+  .hero-gx .gx-lockup {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) {
+  .hero-gx {
+    justify-content: flex-start;
+    padding-top: clamp(8.5rem, 17vh, 10.5rem);
+  }
+
+  .hero-gx .gx-main {
+    margin: 0;
+  }
+
+  .hero-gx .gx-bottom {
+    margin-top: auto;
+  }
+}
+
+/* Phones/tablets: also start the hero right under the header island */
+@media (max-width: 992px) {
+  .hero-gx {
+    justify-content: flex-start;
+    padding-top: 5.75rem;
+  }
+  .hero-gx .gx-main {
+    margin: 0;
+  }
+  .hero-gx .gx-bottom {
+    margin-top: auto;
+    padding-top: 1.5rem;
   }
 }

@@ -127,7 +127,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
         <div className="header-left">
           <a 
             href="/" 
-            className="logo" 
+            className="logo header-lockup" 
             onClick={(e) => {
               if (window.location.pathname === '/' && !window.location.hash) {
                 e.preventDefault();
@@ -138,6 +138,15 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
             title="RES+ EXPO 2027"
           >
             <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" />
+            {/* Logo + date lockup (GITEX-style): large over the hero, shrinks smoothly into the bar on scroll */}
+            <span className="header-lockup-divider" aria-hidden="true" />
+            <span className="header-lockup-date">
+              <span className="header-lockup-days">{t('hero.dateDays')}</span>
+              <span className="header-lockup-month">
+                <span>{t('hero.dateMonth')}</span>
+                <span>2027</span>
+              </span>
+            </span>
           </a>
 
         </div>
