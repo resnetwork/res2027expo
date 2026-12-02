@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, Volume2, VolumeX, FileText, ExternalLink, Images } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, FileText, ExternalLink, Images, ArrowRight } from 'lucide-react';
 import './PastEventSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import allPhotos from '../data/galleryData.json';
@@ -15,12 +15,13 @@ const PastEventSection = ({ onOpenGallery }) => {
   const hasStartedPlaying = useRef(false);
 
   // Curated 18 photos for "Как это было" showcase grid:
-  // Photo 1 is the ONLY photo with the President (Official VIP group photo of heads of state).
+  // Photo 2 (heads of state touring the pavilions) is the only one with the President — the official
+  // group photo (photo 1) is shown large in the Heads-of-State block above, so it isn't repeated here.
   // All other 17 photos are pure exhibition stands, booths, pavilions, and expo atmosphere (without presidents).
   // Order set by the client (19.11.2026). Desktop shows 6 per slide in a 3x2 grid, read left-to-right.
   const SHOWCASE_PHOTO_IDS = [
     // --- Slide 1 ---
-    1,   // Официальное общее фото глав государств (Единственное фото с Президентом)
+    2,   // Главы государств на обходе павильонов (общее фото глав государств уже крупно в блоке выше)
     85,  // Панорама пленарного саммита с водным зеркалом и залом
     84,  // Общее фото участников на сцене RES+ EXPO
     12,  // Павильон Republic of Kazakhstan / Казгидромет
@@ -197,10 +198,20 @@ const PastEventSection = ({ onOpenGallery }) => {
     <section className="past-event-section" id="past-event">
       <div className="container past-event-container">
         
-        {/* Title */}
-        <h2 className="section-title past-event-heading">
-          {t('pastEvent.title')}
-        </h2>
+        {/* Header: left-aligned eyebrow + two-tone title (same style as the stats block), link to all photos on the right */}
+        <div className="past-event-head">
+          <div>
+            <p className="stats-eyebrow">{t('pastEvent.eyebrow')}</p>
+            <h2 className="stats-heading past-event-title">
+              <span>{t('pastEvent.titleMain')}</span>{' '}
+              <span className="stats-heading-accent">{t('pastEvent.titleAccent')}</span>
+            </h2>
+          </div>
+          <button type="button" className="deals-btn deals-btn-secondary past-event-all" onClick={handleGalleryClick}>
+            {t('pastEvent.allPhotos').replace('{n}', allPhotos.length)}
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </div>
 
         {/* 1. Gallery Grid Showcase with Auto-sliding */}
         <div 

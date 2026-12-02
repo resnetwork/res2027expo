@@ -378,3 +378,43 @@
     font-size: 0.95rem;
   }
 }
+
+/* Header (Dec 2026): left-aligned eyebrow + two-tone title like the stats block, "All N photos" on the right.
+   Replaces the big centred "КАК ЭТО БЫЛО" heading; less empty space above. */
+.past-event-section {
+  padding-top: 2.5rem;
+}
+
+.past-event-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.past-event-head .past-event-title span {
+  display: inline;
+}
+
+.past-event-all {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .past-event-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .past-event-all {
+    width: 100%;
+  }
+}
+
+/* Desktop: keep the "All photos" button clear of the fixed social rail on the right edge */
+@media (min-width: 993px) {
+  .past-event-head {
+    padding-right: 3.75rem;
+  }
+}
