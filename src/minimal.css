@@ -1,0 +1,202 @@
+/* ==========================================================================
+   "Minimal" layer (design A, Dec 2026)
+   Smaller headings, icons and spacing; denser logo/speaker/gallery blocks.
+   Loaded LAST (see main.jsx), so it overrides component styles.
+   To switch it off: remove the `import './minimal.css'` line in src/main.jsx.
+   Phones (≤992px) already have their own compact styles — mostly untouched.
+   ========================================================================== */
+
+@media (min-width: 993px) {
+  /* ---- Global rhythm ---- */
+  .section-padding {
+    padding: 3.5rem 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem) !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .section-subtitle {
+    font-size: 1rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* ---- Hero ---- */
+  .hero-title-slush {
+    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  }
+
+  .hero-subtitle-slush {
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+
+  .count-num-slush {
+    font-size: 2rem;
+  }
+
+  /* ---- Heads of State photo ---- */
+  .leaders-section {
+    padding: 3rem 0 3rem;
+  }
+
+  .leaders-figure {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .leaders-caption {
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    margin-top: 1.25rem;
+  }
+
+  /* ---- About: stat cards ---- */
+  .about-stats {
+    max-width: 1000px;
+    gap: 1rem;
+  }
+
+  .about-stat {
+    min-height: 0;
+    padding: 1.25rem 1.4rem;
+    gap: 0.5rem;
+    border-radius: 18px;
+  }
+
+  .about-stat-number {
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  }
+
+  .about-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .about-stat-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .about-stat-label {
+    font-size: 0.8rem;
+  }
+
+  /* ---- "How it was": smaller photo tiles and video ---- */
+  .past-event-showcase-container,
+  .past-event-buttons-row {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .showcase-photo-grid.grid-6 {
+    gap: 14px;
+  }
+
+  .showcase-photo-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .past-event-player-wrapper {
+    max-width: 860px;
+  }
+
+  /* ---- Thematic zones: smaller icons and cards ---- */
+  .thematic-zones {
+    padding: 3rem 0 !important;
+  }
+
+  .zone-card-light {
+    padding: 1.1rem !important;
+  }
+
+  .zone-icon-green {
+    height: 72px !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .zone-icon-green img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .zone-title-light {
+    font-size: 0.85rem !important;
+  }
+
+  /* ---- Speakers: square photos, narrower grid ---- */
+  .speakers-grid {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 1rem;
+  }
+
+  .speaker-image-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* ---- Partner logos: the longest block on the page ---- */
+  .logos-section {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .logos-category {
+    margin-bottom: 2.25rem;
+  }
+
+  .category-title {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.1rem;
+    opacity: 0.75;
+  }
+
+  .logos-row-organizers,
+  .logos-row-bronze {
+    gap: 32px;
+  }
+
+  .logos-row-golden {
+    gap: 24px 28px;
+  }
+
+  .logos-grid-official,
+  .logos-grid-multi {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 22px 14px;
+  }
+
+  .logos-grid-5col {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px 16px;
+  }
+
+  .logos-row-organizers .logo-card,
+  .logos-row-golden .logo-card,
+  .logos-row-vip .logo-card,
+  .logos-row-single .logo-card,
+  .logos-grid-official .logo-card,
+  .logos-grid-multi .logo-card,
+  .logos-grid-5col .logo-card {
+    height: 56px;
+  }
+
+  .logos-row-organizers .logo-card img,
+  .logos-row-golden .logo-card img,
+  .logos-row-vip .logo-card img,
+  .logos-row-single .logo-card img,
+  .logos-grid-official .logo-card img,
+  .logos-grid-multi .logo-card img,
+  .logos-grid-5col .logo-card img {
+    max-height: 46px;
+    max-width: 118px;
+  }
+
+  .logos-row-bronze .logo-card img {
+    max-height: 70px;
+    max-width: 130px;
+  }
+}
