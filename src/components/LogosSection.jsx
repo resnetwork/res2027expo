@@ -18,9 +18,8 @@ const LogosCategory = ({ category, t }) => {
   else if (name === 'ECO-SYSTEM ПАРТНЕРЫ' || name === 'Участники' || name.includes('Медиа')) layoutClass = 'logos-grid-5col';
 
   const isGrid = layoutClass.startsWith('logos-grid');
-  // 2 rows initially: desktop has 6 columns (5-col grid) / 8 (others) — see minimal.css; phones have 3.
-  const isDesktop = typeof window !== 'undefined' && window.innerWidth > 992;
-  const initialCount = isDesktop ? (layoutClass === 'logos-grid-5col' ? 12 : 16) : 9;
+  // 2 rows initially: 10 logos for 5-col grid, 12 logos for 6-col grid
+  const initialCount = layoutClass === 'logos-grid-5col' ? 10 : 12;
   const visibleLogos = (isGrid && logos.length > initialCount && !showAll)
     ? logos.slice(0, initialCount)
     : logos;
@@ -67,33 +66,14 @@ const LogosCategory = ({ category, t }) => {
   );
 };
 
-// Categories with 1–2 logos (e.g. single sponsors) sit side by side in one row instead of one row each.
-const isSmallCategory = (category) => category.name !== 'ОРГАНИЗАТОРЫ' && category.logos.length <= 2;
-
-const groupCategories = (categories) =>
-  categories.reduce((groups, category, i) => {
-    const last = groups[groups.length - 1];
-    if (isSmallCategory(category) && last?.small) last.items.push({ category, i });
-    else groups.push({ small: isSmallCategory(category), items: [{ category, i }] });
-    return groups;
-  }, []);
-
 const LogosSection = () => {
   const { t } = useLanguage();
   return (
     <section className="logos-section section-padding" id="logos">
       <div className="logos-container">
-        {groupCategories(partnerData).map((group) =>
-          group.small && group.items.length > 1 ? (
-            <div key={group.items[0].i} className="logos-small-row">
-              {group.items.map(({ category, i }) => (
-                <LogosCategory key={i} category={category} t={t} />
-              ))}
-            </div>
-          ) : (
-            group.items.map(({ category, i }) => <LogosCategory key={i} category={category} t={t} />)
-          )
-        )}
+        {partnerData.map((category, i) => (
+          <LogosCategory key={i} category={category} t={t} />
+        ))}
       </div>
     </section>
   );
