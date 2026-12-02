@@ -71,6 +71,8 @@ const QuoteSection = () => {
   const statsRef = useRef(null);
   // Without IntersectionObserver (very old browsers) show the final numbers right away.
   const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
+  // Bumped every time the band scrolls into view: remounts the counters so they count up from 0 again.
+  const [run, setRun] = useState(0);
 
   useEffect(() => {
     const node = statsRef.current;
@@ -79,7 +81,9 @@ const QuoteSection = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-          observer.disconnect();
+          setRun((r) => r + 1);
+        } else {
+          setInView(false);
         }
       },
       { threshold: 0.4 }
@@ -121,7 +125,7 @@ const QuoteSection = () => {
               <div className={`leaders-stat ${i === STATS.length - 1 ? 'leaders-stat--accent' : ''}`} key={num}>
                 <dt className="leaders-stat-label">{t(desc)}</dt>
                 <dd className="leaders-stat-number">
-                  <CountUp value={t(num)} start={inView} />
+                  <CountUp key={run} value={t(num)} start={inView} />
                 </dd>
               </div>
             ))}
