@@ -889,6 +889,72 @@
 /* GITEX layout (≥1151px): the hero text starts below the big header lockup (~230px from the top) */
 @media (min-width: 1151px) {
   .hero-gx {
-    padding-top: clamp(12rem, 29.5vh, 15rem);
+    /* = header top padding + lockup margin + logo height (see Header.css) + gap */
+    padding-top: calc(1.6rem + clamp(3rem, 8.5vh, 4.4rem) + clamp(66px, 6.4vw, 92px) + 3rem);
+  }
+}
+
+/* Partner logos row (IGTIC, Kazakhstan emblem, UN) between the venue line and the buttons */
+.gx-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin: -0.5rem 0 2rem;
+}
+
+.gx-logos img {
+  display: block;
+  width: auto;
+}
+
+.gx-logo-igtic {
+  height: clamp(30px, 2.9vw, 42px);
+}
+
+.gx-logo-emblem {
+  height: clamp(44px, 4.3vw, 62px);
+}
+
+.gx-logo-un {
+  height: clamp(40px, 3.9vw, 56px);
+}
+
+@media (max-width: 768px) {
+  .gx-logos {
+    gap: 1.25rem;
+    margin: -0.25rem 0 1.5rem;
+  }
+  .gx-logo-igtic {
+    height: 26px;
+  }
+  .gx-logo-emblem {
+    height: 40px;
+  }
+  .gx-logo-un {
+    height: 36px;
+  }
+}
+
+/* Short laptop screens (≤780px tall, e.g. 1366×768): less air at the top */
+@media (min-width: 1151px) and (max-height: 780px) {
+  .hero-gx {
+    padding-top: calc(1.6rem + clamp(2rem, 6vh, 3rem) + clamp(66px, 6.4vw, 92px) + 1.75rem);
+  }
+  .gx-logos {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Desktop: the hero content is in normal flow (not absolutely positioned), so on very short
+   windows the hero simply grows a little taller than the screen instead of cutting off the countdown. */
+@media (min-width: 993px) {
+  .hero-content-slush.hero-gx {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    height: auto;
+    min-height: 100vh;
+    margin: 0 auto;
   }
 }
