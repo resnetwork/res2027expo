@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import BadgeSection from './components/BadgeSection';
 import QuoteSection from './components/QuoteSection';
 import StatsSection from './components/StatsSection';
+import DealsSection from './components/DealsSection';
 import ThematicZones from './components/ThematicZones';
 import PastEventSection from './components/PastEventSection';
 import SpeakersSection from './components/SpeakersSection';
@@ -271,6 +272,7 @@ function App() {
         />
         <QuoteSection />
         <StatsSection />
+        <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />
         <ThematicZones />
         <SpeakersSection />
