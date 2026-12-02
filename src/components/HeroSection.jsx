@@ -171,7 +171,7 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
           <div className="hero-text-wrapper">
             <h1 className="hero-title-slush">
               <span className="hero-highlight" style={{ display: 'block', marginBottom: '0.2em' }}>«RES+&nbsp;EXPO&nbsp;2027»</span>
-              <span dangerouslySetInnerHTML={{ __html: t('hero.title') }} style={{ display: 'block', lineHeight: '1.2' }} />
+              <span dangerouslySetInnerHTML={{ __html: t('hero.title') }} style={{ display: 'block', lineHeight: '1.2', textWrap: 'balance' }} />
             </h1>
             
             <p className="hero-subtitle-slush">

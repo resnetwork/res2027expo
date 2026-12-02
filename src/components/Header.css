@@ -7,7 +7,7 @@
   max-width: 1440px;
   z-index: 100;
   transition: all 0.3s ease;
-  padding: 0.65rem 1.75rem;
+  padding: 1.05rem 2.25rem; /* taller island (v6.2) */
   background: rgba(4, 120, 87, 0.78); /* semi-transparent emerald */
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -45,7 +45,7 @@
 }
 
 .header-logo-img {
-  height: 46px;
+  height: 56px;
   width: auto;
   display: block;
 }
@@ -53,12 +53,12 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 2.25rem;
 }
 
 .desktop-nav a {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   text-transform: none;
   color: white;
   text-decoration: none;
@@ -77,10 +77,51 @@
   flex-shrink: 0;
 }
 
-.social-mini-links {
+/* Vertical social rail pinned to the right edge of the screen (desktop only) */
+.social-rail {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  background: rgba(6, 50, 40, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: none;
+  border-radius: 14px 0 0 14px;
+  box-shadow: -6px 10px 28px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.social-rail-link {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: white;
+  transition: background 0.2s ease, color 0.2s ease, padding 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-rail-link:last-child {
+  border-bottom: none;
+}
+
+.social-rail-link:hover,
+.social-rail-link:focus-visible {
+  background: var(--text-yellow, #fcd34d);
+  color: var(--bg-dark-green, #064e3b);
+  outline: none;
+}
+
+@media (max-width: 992px) {
+  .social-rail {
+    display: none;
+  }
 }
 
 .social-circle {
@@ -111,9 +152,9 @@
 }
 
 .btn-sm.header-btn {
-  height: 44px;
-  padding: 0 1.5rem;
-  font-size: 0.85rem;
+  height: 50px;
+  padding: 0 1.85rem;
+  font-size: 0.9rem;
   border-radius: 30px;
   background: white;
   color: var(--bg-dark-green, #064e3b);
@@ -164,34 +205,6 @@
   box-shadow: 0 6px 18px rgba(252, 211, 77, 0.4);
 }
 
-.btn-network-header {
-  height: 44px;
-  padding: 0 1.5rem;
-  font-size: 0.85rem;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.16);
-  color: white;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  letter-spacing: 0.5px;
-  transition: all 0.2s ease;
-  box-sizing: border-box;
-}
-
-.btn-network-header:hover {
-  background: var(--text-yellow, #fcd34d);
-  color: var(--bg-dark-green, #064e3b);
-  border-color: var(--text-yellow, #fcd34d);
-  transform: translateY(-2px);
-}
-
 .language-selector {
   margin-right: 0.85rem;
   margin-left: 0.5rem;
@@ -226,57 +239,28 @@
   padding: 0.25rem;
 }
 
-/* 7 social icons + nav + 2 buttons + language: tighten spacing so it all fits inside the header pill */
-@media (max-width: 1500px) {
+/* Social icons moved to the right-edge rail and "RES Network" to the mobile menu only (v6.2),
+   so the header pill holds just logo + nav + "book a stand" + language. Tighten on small laptops. */
+@media (max-width: 1200px) {
+  .header {
+    padding: 0.9rem 1.5rem;
+  }
   .header-left {
     gap: 1.75rem;
   }
   .desktop-nav {
-    gap: 1.25rem;
+    gap: 1.4rem;
   }
-  .header-right {
-    gap: 1.25rem;
+  .desktop-nav a {
+    font-size: 0.95rem;
   }
-  .social-mini-links {
-    gap: 0.35rem;
+  .header-logo-img {
+    height: 50px;
   }
-  .social-mini-links .social-circle {
-    width: 31px;
-    height: 31px;
-  }
-}
-
-@media (max-width: 1300px) {
-  .header-left {
-    gap: 1.75rem;
-  }
-  .header-right {
-    gap: 1.5rem;
-  }
-  .desktop-nav {
-    gap: 1.25rem;
-  }
-  .btn-sm.header-btn,
-  .btn-network-header {
-    padding: 0 1.15rem;
-    font-size: 0.8rem;
-  }
-  .lang-switch {
-    margin-left: 0.75rem;
-  }
-}
-
-/* Not everything fits below 1440px: hide "RES Network" first, then the social icons.
-   Both stay available in the mobile menu (≤992px). */
-@media (max-width: 1439px) {
-  .header-right .btn-network-header {
-    display: none;
-  }
-}
-
-@media (max-width: 1250px) {
-  .social-mini-links {
-    display: none;
+  .btn-sm.header-btn {
+    height: 46px;
+    padding: 0 1.25rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -313,8 +297,6 @@
   }
 
   /* Hide buttons, network link & lang selector from the mobile header island */
-  .header-right .social-mini-links,
-  .header-right .btn-network-header,
   .header-right .header-btn,
   .header-right .language-selector {
     display: none !important;

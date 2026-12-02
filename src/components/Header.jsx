@@ -43,10 +43,10 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const SocialLinks = ({ className, iconSize }) => (
-  <div className={className}>
+const SocialLinks = ({ className, iconSize, linkClassName = 'social-circle', ariaLabel }) => (
+  <div className={className} aria-label={ariaLabel}>
     {SOCIAL_LINKS.map(({ label, href, path, scale = 1 }) => (
-      <a key={label} href={href} target="_blank" rel="noreferrer" className="social-circle" aria-label={label}>
+      <a key={label} href={href} target="_blank" rel="noreferrer" className={linkClassName} aria-label={label} title={label}>
         <svg width={Math.round(iconSize * scale)} height={Math.round(iconSize * scale)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d={path} />
         </svg>
@@ -104,7 +104,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
             style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
             title="RES+ EXPO 2027"
           >
-            <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" style={{ height: '46px' }} />
+            <img src="/white-logo.png" alt="RES+ EXPO 2027" className="header-logo-img" />
           </a>
 
           <nav className="desktop-nav">
@@ -115,25 +115,14 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
         </div>
 
         <div className="header-right">
-          <SocialLinks className="social-mini-links" iconSize={15} />
-
           <div className="header-actions">
-            <button 
+            <button
               className="btn btn-primary btn-sm header-btn"
               onClick={handleStandClick}
             >
               {t('header.bookStand')}
             </button>
-            <a 
-              href="https://resnetwork.org/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="btn-network-header"
-            >
-              <Globe size={16} />
-              <span>RES Network</span>
-            </a>
-            
+
             <div className="language-selector" style={{ position: 'relative' }} 
                  onMouseEnter={() => setLangDropdownOpen(true)}
                  onMouseLeave={() => setLangDropdownOpen(false)}>
@@ -196,6 +185,9 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
         </div>
       </div>
     </header>
+
+      {/* Desktop: vertical social rail pinned to the right edge (hidden ≤992px — icons live in the mobile menu) */}
+      <SocialLinks className="social-rail" linkClassName="social-rail-link" iconSize={18} ariaLabel="Social media" />
 
       {/* Mobile Menu Overlay / Drawer - outside <header> to escape transform stacking context */}
       {mobileMenuOpen && (

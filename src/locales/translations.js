@@ -10,7 +10,7 @@ export const translations = {
       register: 'РЕГИСТРАЦИЯ',
     },
     hero: {
-      title: 'Международная выставка<br/>зеленых технологий и устойчивых решений',
+      title: 'Крупнейшая международная выставка зелёных технологий и устойчивых решений в Центральной Азии',
       subtitle: 'От видения к реализации: будущее устойчивого развития начинается здесь',
       date: '5–7 мая 2027',
       venue: 'Астана, МВЦ «EXPO»',
@@ -35,6 +35,10 @@ export const translations = {
       stat4_desc: 'участников',
       stat_countries_num: '30+',
       stat_countries_desc: 'стран',
+      stat_deals_num: '$3 млрд+',
+      stat_deals_desc: 'сумма подписанных соглашений',
+      leaders_caption: 'В 2026 году выставку RES+ EXPO в рамках Регионального экологического саммита в Астане посетили президенты государств Центральной Азии и лидеры стран региона.',
+      leaders_alt: 'Главы государств на RES+ EXPO 2026',
       badge_plus: '+',
       badge_iz: 'ИЗ',
       badge_na: 'НА'
@@ -293,7 +297,7 @@ export const translations = {
       register: 'ТІРКЕЛУ',
     },
     hero: {
-      title: 'Жасыл технологиялар<br/>мен тұрақты шешімдердің<br/>халықаралық көрмесі',
+      title: 'Орталық Азиядағы жасыл технологиялар мен тұрақты шешімдердің ең ірі халықаралық көрмесі',
       subtitle: 'Көзқарастан – жүзеге асыруға: тұрақты дамудың болашағы осы жерден басталады',
       date: '5–7 мамыр 2027',
       venue: 'Астана, «EXPO» ХКО',
@@ -318,6 +322,10 @@ export const translations = {
       stat4_desc: 'қатысушылар',
       stat_countries_num: '30+',
       stat_countries_desc: 'ел',
+      stat_deals_num: '$3 млрд+',
+      stat_deals_desc: 'қол қойылған келісімдер сомасы',
+      leaders_caption: '2026 жылы Астанада өткен Өңірлік экологиялық саммит аясында RES+ EXPO көрмесіне Орталық Азия мемлекеттерінің президенттері мен өңір елдерінің көшбасшылары келді.',
+      leaders_alt: 'RES+ EXPO 2026 көрмесіндегі мемлекет басшылары',
       badge_plus: ' ',
       badge_iz: ' ',
       badge_na: ' '
@@ -576,7 +584,7 @@ export const translations = {
       register: 'REGISTRATION',
     },
     hero: {
-      title: 'International Exhibition of<br/>Green Technologies and Sustainable Solutions',
+      title: 'Central Asia’s Largest International Exhibition of Green Technologies and Sustainable Solutions',
       subtitle: 'From vision to reality: the future of sustainable development starts here',
       date: 'May 5–7, 2027',
       venue: 'Astana, IEC “EXPO”',
@@ -601,6 +609,10 @@ export const translations = {
       stat4_desc: 'participants',
       stat_countries_num: '30+',
       stat_countries_desc: 'countries',
+      stat_deals_num: '$3 bn+',
+      stat_deals_desc: 'in agreements signed',
+      leaders_caption: 'In 2026, the presidents of Central Asian states and leaders of the region visited RES+ EXPO during the Regional Ecological Summit in Astana.',
+      leaders_alt: 'Heads of State at RES+ EXPO 2026',
       badge_plus: '+',
       badge_iz: 'FROM',
       badge_na: 'IN'
@@ -859,7 +871,7 @@ export const translations = {
       register: '参观注册',
     },
     hero: {
-      title: '绿色技术与可持续解决方案<br/>国际展览会',
+      title: '中亚最大的<br/>绿色技术与可持续解决方案<br/>国际展览会',
       subtitle: '从愿景到实践：可持续发展的未来从这里启航',
       date: '2027年5月5日至7日',
       venue: '阿斯塔纳 · EXPO 国际会展中心',
@@ -884,6 +896,10 @@ export const translations = {
       stat4_desc: '参展企业',
       stat_countries_num: '30+',
       stat_countries_desc: '参展国家',
+      stat_deals_num: '30亿美元+',
+      stat_deals_desc: '签约协议总额',
+      leaders_caption: '2026年，在阿斯塔纳举行的区域生态峰会期间，中亚各国总统及地区国家领导人参观了 RES+ EXPO 展会。',
+      leaders_alt: '国家元首出席 RES+ EXPO 2026',
       badge_plus: '+',
       badge_iz: '来自',
       badge_na: '在'

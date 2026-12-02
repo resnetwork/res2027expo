@@ -4,41 +4,159 @@
   overflow: hidden;
 }
 
-/* About Section */
-.stats-grid-about {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-top: 3rem;
-  flex-wrap: wrap;
+/* About Section — animated stat cards (v6.2) */
+.about-section {
+  background: linear-gradient(180deg, #18584b 0%, #12453a 100%);
 }
 
-.stat-card-about {
-  background: white;
+/* No visible title any more — cards follow the photo caption directly */
+.about-section.section-padding {
+  padding-top: 0.5rem;
+}
+
+/* Heading kept for screen readers / SEO only (visual title removed on request) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.about-stat {
+  grid-column: span 2;
+  background: #ffffff;
   color: var(--text-main);
-  padding: 1.5rem 2.5rem;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  border-radius: 22px;
+  padding: 1.75rem 1.85rem 1.6rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-width: 250px;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-height: 150px;
+  /* Always visible — no reveal-on-scroll hiding, only the numbers count up */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.stat-number-about {
+/* Bottom row: exhibition area + deals, wider cards */
+.about-stat:nth-child(4),
+.about-stat:nth-child(5) {
+  grid-column: span 3;
+}
+
+.about-stat:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.24);
+}
+
+.about-stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-stat-number {
   color: var(--accent-primary);
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
   font-weight: 900;
   line-height: 1;
-  margin-bottom: 0.5rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.stat-label-about {
-  font-weight: 600;
+.about-stat-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 88, 75, 0.09);
+  color: var(--accent-primary);
+}
+
+.about-stat-label {
+  font-weight: 700;
   text-transform: uppercase;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+  color: #4b5563;
+}
+
+/* Featured card: $3 bn+ in signed agreements */
+.about-stat--featured {
+  background: linear-gradient(135deg, #0f3d33 0%, #1d6b5a 100%);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+}
+
+.about-stat--featured .about-stat-number {
+  color: var(--text-yellow, #eab308);
+}
+
+.about-stat--featured .about-stat-icon {
+  background: rgba(234, 179, 8, 0.16);
+  color: var(--text-yellow, #eab308);
+}
+
+.about-stat--featured .about-stat-label {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .about-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .about-stat,
+  .about-stat:nth-child(4) {
+    grid-column: span 1;
+  }
+  .about-stat:nth-child(5) {
+    grid-column: span 2;
+  }
+  .about-stat {
+    padding: 1.35rem 1.25rem;
+    min-height: 0;
+  }
+  .about-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .about-stat-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+  .about-stat,
+  .about-stat:nth-child(4),
+  .about-stat:nth-child(5) {
+    grid-column: span 1;
+  }
+  .about-stat-number {
+    font-size: 2.1rem;
+  }
 }
 
 /* Thematic Zones */
@@ -170,111 +288,66 @@
 }
 
 @media (max-width: 480px) {
-  .stats-grid-about {
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-  
-  .stat-badge {
-    display: none !important;
-  }
-  
-  .stat-card-about {
-    min-width: 100%;
-    padding: 1.5rem;
-  }
-  
   .zone-card-light {
     padding: 1.5rem;
   }
 }
 
-/* Quote Section specific styles */
-.quote-section {
+/* Heads of State block (replaced the President's quote in v6.2) */
+.leaders-section {
   background-color: var(--bg-dark-green);
-  padding: 4rem 0;
+  padding: 4rem 0 4.5rem;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.leaders-figure {
   margin: 0;
 }
 
-.quote-container {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: stretch;
-  background-color: rgba(255, 255, 255, 0.05); /* Slight glassmorphism to lift it */
+.leaders-photo {
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1f4a42;
 }
 
-.quote-image-wrapper {
-  flex: 0 0 50%;
-  position: relative;
-}
-
-.quote-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* Full photo, no cropping */
+.leaders-photo img {
   display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.8s ease;
 }
 
-.quote-content {
-  flex: 0 0 50%;
-  padding: 4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.leaders-photo:hover img {
+  transform: scale(1.02);
 }
 
-.quote-title {
-  color: var(--text-yellow);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.quote-text {
+.leaders-caption {
   color: #ffffff;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 2.5rem;
-  text-align: justify;
-}
-
-.quote-author {
-  color: var(--text-yellow);
-  font-size: 0.8rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
   font-weight: 700;
-  line-height: 1.5;
-  text-transform: uppercase;
+  line-height: 1.45;
+  text-align: center;
+  max-width: 1000px;
+  margin: 2rem auto 0;
+  padding: 0 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-@media (max-width: 992px) {
-  .quote-container {
-    flex-direction: column;
+@media (max-width: 768px) {
+  .leaders-section {
+    padding: 3rem 0;
   }
-  .quote-content {
-    padding: 3rem 1.5rem;
+  .leaders-photo {
+    border-radius: 16px;
   }
-}
-
-@media (max-width: 480px) {
-  .quote-content {
-    padding: 2rem 1.5rem;
-  }
-  .quote-title {
-    text-align: center;
-  }
-  .quote-text {
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-    text-align: left;
-  }
-  .quote-author {
-    font-size: 0.75rem;
-    text-align: left;
+  .leaders-caption {
+    font-size: 1.1rem;
+    margin-top: 1.25rem;
+    padding: 0;
   }
 }
