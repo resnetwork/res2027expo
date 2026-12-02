@@ -800,21 +800,49 @@
   transition: gap 0.35s ease, margin-top 0.35s ease;
 }
 
+/* Shared with HeroSection.css: the hero text starts right under the big lockup */
+:root {
+  --hero-lockup-mt: clamp(1.25rem, 3.5vh, 2.25rem);
+  --hero-lockup-logo: clamp(74px, 7.2vw, 108px);
+}
+
+@media (max-height: 780px) {
+  :root {
+    --hero-lockup-mt: clamp(0.75rem, 2.5vh, 1.5rem);
+  }
+}
+
+/* Small laptops: the big lockup + long (Kazakh) menu must fit on one line */
+@media (max-width: 1300px) {
+  :root {
+    --hero-lockup-logo: clamp(66px, 6vw, 80px);
+  }
+}
+
+@media (min-width: 1151px) and (max-width: 1300px) {
+  .header--top .header-lockup-days {
+    font-size: clamp(3.1rem, 4.7vw, 4rem) !important;
+  }
+  .header--top .header-lockup-month {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem) !important;
+  }
+}
+
 @media (min-width: 1151px) {
   .header--top .header-lockup {
-    margin-top: clamp(3rem, 8.5vh, 4.4rem);
+    margin-top: var(--hero-lockup-mt);
   }
 
   .header--top .header-logo-img {
-    height: clamp(66px, 6.4vw, 92px);
+    height: var(--hero-lockup-logo);
   }
 
   .header--top .header-lockup-days {
-    font-size: clamp(3.2rem, 5vw, 5.2rem);
+    font-size: clamp(3.6rem, 5.7vw, 6rem);
   }
 
   .header--top .header-lockup-month {
-    font-size: clamp(1.15rem, 1.75vw, 1.8rem);
+    font-size: clamp(1.3rem, 2vw, 2.05rem);
   }
 }
 
@@ -832,8 +860,4 @@
   }
 }
 
-@media (min-width: 1151px) and (max-height: 780px) {
-  .header--top .header-lockup {
-    margin-top: clamp(2rem, 6vh, 3rem);
-  }
-}
+

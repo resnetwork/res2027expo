@@ -890,7 +890,7 @@
 @media (min-width: 1151px) {
   .hero-gx {
     /* = header top padding + lockup margin + logo height (see Header.css) + gap */
-    padding-top: calc(1.6rem + clamp(3rem, 8.5vh, 4.4rem) + clamp(66px, 6.4vw, 92px) + 3rem);
+    padding-top: calc(1.6rem + var(--hero-lockup-mt) + var(--hero-lockup-logo) + 2.25rem);
   }
 }
 
@@ -938,7 +938,7 @@
 /* Short laptop screens (≤780px tall, e.g. 1366×768): less air at the top */
 @media (min-width: 1151px) and (max-height: 780px) {
   .hero-gx {
-    padding-top: calc(1.6rem + clamp(2rem, 6vh, 3rem) + clamp(66px, 6.4vw, 92px) + 1.75rem);
+    padding-top: calc(1.6rem + var(--hero-lockup-mt) + var(--hero-lockup-logo) + 1.5rem);
   }
   .gx-logos {
     margin-bottom: 1.5rem;
