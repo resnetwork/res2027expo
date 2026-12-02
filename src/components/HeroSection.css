@@ -888,3 +888,49 @@
     bottom: 1.25rem;
   }
 }
+
+/* GITEX layout (≥1151px): the hero text starts below the big header lockup (~230px from the top) */
+@media (min-width: 1151px) {
+  .hero-gx {
+    padding-top: clamp(12rem, 29.5vh, 15rem);
+  }
+
+  .hero-gx .gx-eyebrow {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Countdown sits in the same row as the CTA buttons (saves height on short laptop screens);
+   on phones the row is a column, so it drops under the buttons. */
+.gx-actions {
+  align-items: center;
+}
+
+.gx-actions .gx-countdown {
+  margin-left: clamp(1rem, 3vw, 3rem);
+}
+
+@media (max-width: 768px) {
+  .gx-actions {
+    align-items: stretch;
+  }
+
+  .gx-actions .gx-countdown {
+    margin: 1.25rem 0 0;
+  }
+}
+
+/* Buttons + countdown row may be wider than the 980px text column (Russian button labels are long) */
+@media (min-width: 769px) {
+  .gx-actions {
+    width: max-content;
+    max-width: calc(95vw - 3rem);
+  }
+}
+
+/* ≤1150px the countdown wraps under the buttons — keep it on the same left edge */
+@media (max-width: 1150px) {
+  .gx-actions .gx-countdown {
+    margin-left: 0;
+  }
+}

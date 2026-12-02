@@ -216,24 +216,24 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
               >
                 {t('hero.registerVisitor') || 'РЕГИСТРАЦИЯ ПОСЕТИТЕЛЕЙ'}
               </button>
+
+              <div className="gx-countdown">
+                {[
+                  [timeLeft.days, 'hero.days'],
+                  [timeLeft.hours, 'hero.hours'],
+                  [timeLeft.minutes, 'hero.minutes'],
+                  [timeLeft.seconds, 'hero.seconds'],
+                ].map(([value, label]) => (
+                  <div className="gx-count" key={label}>
+                    <span className="gx-count-num">{String(value).padStart(2, '0')}</span>
+                    <span className="gx-count-label">{t(label)}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="gx-bottom">
-            <div className="gx-countdown">
-              {[
-                [timeLeft.days, 'hero.days'],
-                [timeLeft.hours, 'hero.hours'],
-                [timeLeft.minutes, 'hero.minutes'],
-                [timeLeft.seconds, 'hero.seconds'],
-              ].map(([value, label]) => (
-                <div className="gx-count" key={label}>
-                  <span className="gx-count-num">{String(value).padStart(2, '0')}</span>
-                  <span className="gx-count-label">{t(label)}</span>
-                </div>
-              ))}
-            </div>
-
             <div className="hero-video-controls">
               <button className="control-btn" onClick={togglePlay} aria-label="Воспроизвести / Пауза">
                 {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}

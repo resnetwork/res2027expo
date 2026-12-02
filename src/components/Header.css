@@ -784,3 +784,42 @@
     height: 60px;
   }
 }
+
+/* GITEX layout (≥1151px): at the top of the home page the menu sits on the top line and the
+   big logo + date lockup sits BELOW it (~90px from the top), exactly like gitexcac.com.
+   On scroll the margin collapses and the lockup shrinks into the bar. */
+.header-lockup {
+  transition: gap 0.35s ease, margin-top 0.35s ease;
+}
+
+@media (min-width: 1151px) {
+  .header--top .header-lockup {
+    margin-top: clamp(3rem, 8.5vh, 4.4rem);
+  }
+
+  .header--top .header-logo-img {
+    height: clamp(66px, 6.4vw, 92px);
+  }
+
+  .header--top .header-lockup-days {
+    font-size: clamp(3.2rem, 5vw, 5.2rem);
+  }
+
+  .header--top .header-lockup-month {
+    font-size: clamp(1.15rem, 1.75vw, 1.8rem);
+  }
+}
+
+/* Desktop: the header content box matches the hero content box (95% wide, max 1440px,
+   1.5rem inner padding), so the logo and the hero text share one left edge, like GITEX. */
+@media (min-width: 993px) {
+  .header {
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
+  }
+
+  .header-content {
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+  }
+}
