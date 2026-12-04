@@ -16,7 +16,7 @@ const getTimeLeft = () => {
 };
 
 const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const [scale, setScale] = useState(1.35);
@@ -169,7 +169,7 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
         <div className="hero-overlay"></div>
 
         {/* Foreground Content — GITEX-style layout: logo + big date, accent line, headline, square CTAs */}
-        <div className="hero-content-slush hero-gx">
+        <div className={`hero-content-slush hero-gx hero-gx--${language}`}>
           <div className="gx-main">
             <div className="gx-lockup">
               <img src="/white-logo.png" alt="RES+ EXPO" className="gx-logo" />
