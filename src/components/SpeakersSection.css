@@ -202,3 +202,217 @@
     width: 100%;
   }
 }
+
+/* ── Reviews (Dec 2026): white quote cards on a light mint band, same head/arrows as Speakers ── */
+.rv-section {
+  background: #f3f8f6;
+  padding: 4.5rem 0;
+}
+
+.rv-track,
+.pi-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
+  margin: 0 -2px;
+}
+
+.rv-track::-webkit-scrollbar,
+.pi-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rv-card {
+  flex: 0 0 calc((100% - 2 * 20px) / 3);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e3ece8;
+  border-radius: 18px;
+  padding: 1.6rem 1.6rem 1.4rem;
+  box-shadow: 0 10px 24px rgba(11, 59, 50, 0.06);
+}
+
+.rv-quote-icon {
+  color: #3ddc97;
+  fill: rgba(61, 220, 151, 0.18);
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.rv-text {
+  flex-grow: 1;
+  margin: 0 0 1.4rem;
+  color: #2f4a43;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.rv-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #edf3f0;
+}
+
+.rv-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  flex-shrink: 0;
+  background: #dfe8e4;
+  box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.35);
+}
+
+.rv-name {
+  margin: 0 0 0.2rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.rv-role {
+  margin: 0;
+  color: #6b7c77;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+/* ── Partners invite you (Dec 2026): dark band, video cards in the Speakers style ── */
+.pi-section {
+  background: linear-gradient(180deg, #0f4a3e 0%, #0b3b32 100%);
+  padding: 4.5rem 0;
+  color: #ffffff;
+}
+
+.pi-heading {
+  margin-bottom: 0;
+}
+
+.pi-arrows .spk-arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pi-arrows .spk-arrow:hover:not(:disabled) {
+  background: #3ddc97;
+  border-color: #3ddc97;
+  color: #0b3b32;
+}
+
+.pi-track .pi-card {
+  flex: 0 0 calc((100% - 3 * 20px) / 4);
+  scroll-snap-align: start;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pi-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.pi-open:hover .spk-photo {
+  transform: scale(1.04);
+}
+
+.pi-play {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  background: #3ddc97;
+  color: #0b3b32;
+  box-shadow: 0 0 0 8px rgba(61, 220, 151, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pi-open:hover .pi-play {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 12px rgba(61, 220, 151, 0.2);
+}
+
+.pi-card .spk-name,
+.pi-card .spk-role {
+  display: block;
+}
+
+.pi-card .spk-role {
+  display: -webkit-box;
+  text-transform: none;
+}
+
+.pi-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+@media (max-width: 1100px) {
+  .pi-track .pi-card {
+    flex-basis: calc((100% - 2 * 20px) / 3);
+  }
+  .rv-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .rv-section,
+  .pi-section {
+    padding: 3rem 0;
+  }
+  .rv-track,
+  .pi-track {
+    gap: 14px;
+  }
+  .rv-card {
+    flex-basis: 86%;
+    padding: 1.3rem 1.25rem 1.2rem;
+  }
+  .pi-track .pi-card {
+    flex-basis: 72%;
+  }
+}
+
+.pi-track .pi-card {
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
+@media (max-width: 760px) {
+  .rv-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  .rv-quote-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 0.6rem;
+  }
+}

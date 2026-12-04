@@ -186,6 +186,9 @@ export const translations = {
       partner: 'Партнерство'
     },
     reviews: {
+      eyebrow: 'Отзывы',
+      headingMain: 'Что говорят участники',
+      headingAccent: 'и партнёры RES+ EXPO',
       title: 'Отзывы участников и партнеров',
       list: [
         {
@@ -251,6 +254,7 @@ export const translations = {
       special: 'Спонсоры и партнёры спецпроектов'
     },
     partnersInvite: {
+      play: 'Смотреть видео',
       title: 'Наши партнеры приглашают вас',
       subtitle: 'Послания от экспонентов и партнеров',
       list: [
@@ -307,6 +311,9 @@ export const translations = {
       submittingBtn: 'Отправка...'
     },
     news: {
+      eyebrow: 'Новости',
+      headingMain: 'Последние события',
+      headingAccent: 'вокруг RES+ EXPO',
       title: 'НОВОСТИ',
       readMore: 'Подробнее',
       list: [
@@ -528,6 +535,9 @@ export const translations = {
       partner: 'Серіктестік'
     },
     reviews: {
+      eyebrow: 'Пікірлер',
+      headingMain: 'RES+ EXPO қатысушылары',
+      headingAccent: 'мен серіктестері не дейді',
       title: 'Қатысушылар мен серіктестердің пікірлері',
       list: [
         {
@@ -593,6 +603,7 @@ export const translations = {
       special: 'Арнайы жобалардың демеушілері мен серіктестері'
     },
     partnersInvite: {
+      play: 'Бейнені көру',
       title: 'Біздің серіктестер сізді шақырады',
       subtitle: 'Экспоненттер мен серіктестердің хабарламалары',
       list: [
@@ -649,6 +660,9 @@ export const translations = {
       submittingBtn: 'Жіберілуде...'
     },
     news: {
+      eyebrow: 'Жаңалықтар',
+      headingMain: 'RES+ EXPO',
+      headingAccent: 'төңірегіндегі соңғы оқиғалар',
       title: 'ЖАҢАЛЫҚТАР',
       readMore: 'Толығырақ',
       list: [
@@ -870,6 +884,9 @@ export const translations = {
       partner: 'Partnership'
     },
     reviews: {
+      eyebrow: 'Testimonials',
+      headingMain: 'What participants and partners',
+      headingAccent: 'say about RES+ EXPO',
       title: 'Participant & Partner Testimonials',
       list: [
         {
@@ -935,6 +952,7 @@ export const translations = {
       special: 'Special project sponsors & partners'
     },
     partnersInvite: {
+      play: 'Watch video',
       title: 'Our Partners Invite You',
       subtitle: 'Messages from Exhibitors and Partners',
       list: [
@@ -991,6 +1009,9 @@ export const translations = {
       submittingBtn: 'Submitting...'
     },
     news: {
+      eyebrow: 'News',
+      headingMain: 'Latest stories',
+      headingAccent: 'from RES+ EXPO',
       title: 'NEWS',
       readMore: 'Read more',
       list: [
@@ -1212,6 +1233,9 @@ export const translations = {
       partner: '战略合作伙伴'
     },
     reviews: {
+      eyebrow: '嘉宾评价',
+      headingMain: '参会嘉宾与合作伙伴',
+      headingAccent: '如何评价 RES+ EXPO',
       title: '参会嘉宾与合作伙伴评价',
       list: [
         {
@@ -1277,6 +1301,7 @@ export const translations = {
       special: '专项活动赞助商与合作伙伴'
     },
     partnersInvite: {
+      play: '观看视频',
       title: '合作伙伴诚挚邀请您',
       subtitle: '来自参展商与合作伙伴的诚挚寄语',
       list: [
@@ -1333,6 +1358,9 @@ export const translations = {
       submittingBtn: '正在提交...'
     },
     news: {
+      eyebrow: '新闻动态',
+      headingMain: 'RES+ EXPO',
+      headingAccent: '最新动态',
       title: '新闻动态',
       readMore: '了解详情',
       list: [

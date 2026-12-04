@@ -1,80 +1,64 @@
-import React, { useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import './Participate.css';
+import React from 'react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import './Sections.css';
+import './SpeakersSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
+import useCardCarousel from '../hooks/useCardCarousel';
+
+// Reviews (Dec 2026): same language as the rest of the redesigned page —
+// left two-tone heading + round arrows (as in Speakers), white quote cards on a light mint band.
+const IMAGES = [
+  '/reviews/torebekov.jpg',
+  '/reviews/bekmaganbetov.jpg',
+  '/reviews/kaliev.png',
+  '/reviews/duisekeev.png',
+  '/reviews/kabdoldanov.png',
+  '/reviews/yakupbaeva.png',
+  '/reviews/zhang.png',
+];
 
 const ReviewsSection = () => {
-  const scrollRef = useRef(null);
   const { t } = useLanguage();
+  const { ref, edges, scrollByCards } = useCardCarousel();
 
-  const translatedReviews = t('reviews.list') || [];
-  const images = [
-    '/reviews/torebekov.jpg',
-    '/reviews/bekmaganbetov.jpg',
-    '/reviews/kaliev.png',
-    '/reviews/duisekeev.png',
-    '/reviews/kabdoldanov.png',
-    '/reviews/yakupbaeva.png',
-    '/reviews/zhang.png'
-  ];
-  
-  const reviews = Array.isArray(translatedReviews) 
-    ? translatedReviews.map((rev, index) => ({
-        ...rev,
-        image: images[index]
-      }))
-    : [];
-
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      const scrollAmount = 400; 
-      scrollRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
+  const list = t('reviews.list');
+  const reviews = Array.isArray(list) ? list.map((rev, i) => ({ ...rev, image: IMAGES[i] })) : [];
 
   return (
-    <section className="reviews-section bg-green" id="reviews" style={{ padding: '5rem 0' }}>
-      <div className="container" style={{ position: 'relative' }}>
-        <h2 className="section-title text-inverse" style={{textAlign: 'center', marginBottom: '3rem'}}>{t('reviews.title')}</h2>
-        
-        <div className="carousel-wrapper">
-          <button className="carousel-arrow carousel-arrow-left" onClick={() => scroll('left')}>
-            <ChevronLeft size={28} />
-          </button>
-          
-          <div className="reviews-carousel" ref={scrollRef}>
-            {reviews.map((rev, i) => (
-              <div key={i} className="review-card-carousel">
-                <div className="review-author" style={{ display: 'flex', marginBottom: '1rem', alignItems: 'flex-start', gap: '1rem', minHeight: '110px' }}>
-                  <div style={{ width: '85px', height: '85px', borderRadius: '50%', background: '#eee', flexShrink: 0, overflow: 'hidden' }}>
-                    {rev.image ? (
-                      <img src={rev.image} alt={rev.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (
-                      <div style={{ width: '100%', height: '100%', background: '#ddd' }}></div>
-                    )}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--bg-dark-green)', fontSize: '1rem', marginBottom: '0.3rem', lineHeight: 1.2 }}>
-                      {rev.name}
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: '#888', lineHeight: 1.4, fontWeight: 500 }}>
-                      {rev.title}
-                    </div>
-                  </div>
-                </div>
-                <p className="review-quote" style={{ color: '#1a594f', fontSize: '0.85rem', fontWeight: 600, lineHeight: 1.5, flexGrow: 1 }}>
-                  {rev.text}
-                </p>
-              </div>
-            ))}
+    <section className="rv-section" id="reviews">
+      <div className="container">
+        <div className="spk-head">
+          <div className="spk-heading">
+            <p className="stats-eyebrow">{t('reviews.eyebrow')}</p>
+            <h2 className="stats-heading">
+              <span>{t('reviews.headingMain')}</span>
+              <span className="stats-heading-accent">{t('reviews.headingAccent')}</span>
+            </h2>
           </div>
-          
-          <button className="carousel-arrow carousel-arrow-right" onClick={() => scroll('right')}>
-            <ChevronRight size={28} />
-          </button>
+          <div className="spk-arrows">
+            <button type="button" className="spk-arrow" onClick={() => scrollByCards(-1)} disabled={edges.start} aria-label={t('speakers.prev')}>
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+            <button type="button" className="spk-arrow" onClick={() => scrollByCards(1)} disabled={edges.end} aria-label={t('speakers.next')}>
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="rv-track" ref={ref}>
+          {reviews.map((rev, i) => (
+            <article className="rv-card" key={i}>
+              <Quote className="rv-quote-icon" size={34} aria-hidden="true" />
+              <p className="rv-text">{rev.text}</p>
+              <div className="rv-author">
+                {rev.image && <img className="rv-photo" src={rev.image} alt={rev.name} loading="lazy" decoding="async" />}
+                <div>
+                  <p className="rv-name">{rev.name}</p>
+                  <p className="rv-role">{rev.title}</p>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

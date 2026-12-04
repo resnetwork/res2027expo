@@ -1,109 +1,49 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import './Sections.css';
 import './NewsSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
+// News (Dec 2026): white band, left two-tone heading, three white cards (photo + title + text + link).
+// On phones the cards become a swipeable row. Links intentionally point to the 2026 site pages.
+const MEDIA = [
+  { image: '/news/news1.png', url: 'https://res2026expo.kz/page221633103.html' },
+  { image: '/news/news2.png', url: 'https://res2026expo.kz/page139192823.html' },
+  { image: '/news/news3.png', url: 'https://res2026expo.kz/page139165293.html' },
+];
+
 const NewsSection = () => {
   const { t } = useLanguage();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const translatedNews = t('news.list') || [];
-  const urlsAndImages = [
-    { image: '/news/news1.png', url: 'https://res2026expo.kz/page221633103.html' },
-    { image: '/news/news2.png', url: 'https://res2026expo.kz/page139192823.html' },
-    { image: '/news/news3.png', url: 'https://res2026expo.kz/page139165293.html' }
-  ];
-
-  const news = Array.isArray(translatedNews) 
-    ? translatedNews.map((item, index) => ({
-        ...item,
-        ...urlsAndImages[index]
-      }))
-    : [];
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % news.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev === 0 ? news.length - 1 : prev - 1));
-  };
+  const list = t('news.list');
+  const news = Array.isArray(list) ? list.map((item, i) => ({ ...item, ...MEDIA[i] })) : [];
 
   return (
-    <section className="news-section section-padding bg-green" id="news">
+    <section className="nw-section" id="news">
       <div className="container">
-        <h2 className="section-title text-inverse" style={{marginBottom: '3rem', textAlign: 'center'}}>{t('news.title')}</h2>
+        <div className="stats-head">
+          <p className="stats-eyebrow">{t('news.eyebrow')}</p>
+          <h2 className="stats-heading">
+            <span>{t('news.headingMain')}</span>
+            <span className="stats-heading-accent">{t('news.headingAccent')}</span>
+          </h2>
+        </div>
 
-        <div className="news-carousel-container" style={{ position: 'relative' }}>
-          {isMobile && (
-            <button onClick={prevSlide} style={{
-              position: 'absolute', left: '-10px', top: '50%', transform: 'translateY(-50%)', zIndex: 10,
-              background: 'rgba(0,0,0,0.8)', color: 'white', border: 'none', borderRadius: '50%', width: '30px', height: '30px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-            }}>
-              <ChevronLeft size={20} />
-            </button>
-          )}
-
-          <div className={isMobile ? "news-mobile-view" : "grid-3"}>
-            {news.map((item, i) => (
-              <div 
-                key={i} 
-                className="news-card" 
-                style={{
-                  background: 'white', color: 'var(--text-main)', display: (isMobile && i !== currentIndex) ? 'none' : 'flex', 
-                  flexDirection: 'column', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-                  margin: isMobile ? '0 15px' : '0'
-                }}
-              >
-                {item.image ? (
-                  <img src={item.image} alt={item.title} style={{width: '100%', height: '250px', objectFit: 'cover'}} />
-                ) : (
-                  <div className="news-img-placeholder" style={{height: '250px', background: '#eee'}}></div>
-                )}
-                <div className="news-content" style={{padding: '2rem', flexGrow: 1, display: 'flex', flexDirection: 'column'}}>
-                  <h3 className="news-title" style={{color: 'var(--bg-dark-green)', fontSize: '1.2rem', fontWeight: 700, margin: '0 0 1rem 0'}}>
-                    {item.title}
-                  </h3>
-                  <p style={{color: '#666', fontSize: '0.95rem', lineHeight: 1.5, marginBottom: '1.5rem', flexGrow: 1}}>
-                    {item.desc}
-                  </p>
-                  <a href={item.url} target="_blank" rel="noreferrer" style={{
-                    display: 'inline-block',
-                    backgroundColor: 'var(--accent-primary)',
-                    color: 'white',
-                    padding: '0.8rem 1.5rem',
-                    borderRadius: '6px',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                    fontSize: '0.9rem',
-                    textAlign: 'center',
-                    alignSelf: 'flex-start',
-                    transition: 'background-color 0.2s'
-                  }}>
-                    {t('news.readMore')}
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {isMobile && (
-            <button onClick={nextSlide} style={{
-              position: 'absolute', right: '-10px', top: '50%', transform: 'translateY(-50%)', zIndex: 10,
-              background: 'rgba(0,0,0,0.8)', color: 'white', border: 'none', borderRadius: '50%', width: '30px', height: '30px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-            }}>
-              <ChevronRight size={20} />
-            </button>
-          )}
+        <div className="nw-grid">
+          {news.map((item, i) => (
+            <a className="nw-card" key={i} href={item.url} target="_blank" rel="noopener noreferrer">
+              <span className="nw-photo">
+                <img src={item.image} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span className="nw-body">
+                <span className="nw-title">{item.title}</span>
+                <span className="nw-text">{item.desc}</span>
+                <span className="nw-more">
+                  {t('news.readMore')}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </span>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
