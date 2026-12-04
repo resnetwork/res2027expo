@@ -274,7 +274,7 @@ function App() {
         <StatsSection />
         <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />
-        <ThematicZones />
+        <ThematicZones onOpenStand={handleOpenStand} />
         <SpeakersSection />
         <WhyParticipate />
         <ReviewsSection />

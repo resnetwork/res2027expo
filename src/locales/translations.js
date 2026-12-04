@@ -81,17 +81,19 @@ export const translations = {
       badge_na: 'НА'
     },
     thematic: {
-      title: 'Тематические зоны',
+      title: 'Тематические направления',
+      eyebrow: 'RES+ EXPO 2027 · 5–7 мая · Астана',
+      cta: 'Забронировать стенд в своей зоне',
       subtitle: 'Каждая зона — это новая идея для экологичного будущего.',
       zones: [
         { title: 'НОВАЯ ЭНЕРГИЯ', desc: 'Решения для перехода к низкоуглеродной экономике' },
         { title: 'УПРАВЛЕНИЕ ВОДОЙ', desc: 'Эффективное орошение, фильтрация и повторное использование' },
         { title: 'ИИ И УМНЫЙ ГОРОД', desc: 'Решения для энергоэффективных и цифровых городов' },
         { title: 'УПРАВЛЕНИЕ ОТХОДАМИ', desc: 'Новые решения для эффективного использования ресурсов' },
-        { title: 'ЭКОЛОГИЧНЫЕ ТЕХНОЛОГИИ', desc: 'Улавливание углерода и адаптация к климатическим изменениям' },
-        { title: 'ESG И ЗЕЛЕНЫЕ ФИНАНСЫ', desc: 'Инвестиции и практики для перехода к экологичной экономике' },
-        { title: 'СЕЛЬСКОЕ ХОЗЯЙСТВО', desc: 'Технологии точного земледелия и устойчивого производства' },
-        { title: 'ЗЕЛЕНОЕ СТРОИТЕЛЬСТВО', desc: 'Природные решения для сохранения и восстановления экоресурсов' }
+        { title: 'КЛИМАТ И БИОРАЗНООБРАЗИЕ', desc: 'Улавливание углерода и адаптация к климатическим изменениям' },
+        { title: 'ESG И ЗЕЛЁНЫЕ ФИНАНСЫ', desc: 'Инвестиции и практики для перехода к экологичной экономике' },
+        { title: 'АГРОТЕХ', desc: 'Технологии точного земледелия и устойчивого производства' },
+        { title: 'ЗЕЛЁНОЕ СТРОИТЕЛЬСТВО', desc: 'Природные решения для сохранения и восстановления экоресурсов' }
       ]
     },
     pastEvent: {
@@ -408,16 +410,18 @@ export const translations = {
       badge_na: ' '
     },
     thematic: {
-      title: 'ТАҚЫРЫПТЫҚ АЙМАҚТАР',
+      title: 'Тақырыптық бағыттар',
+      eyebrow: 'RES+ EXPO 2027 · 5–7 мамыр · Астана',
+      cta: 'Өз аймағыңызда стенд брондау',
       subtitle: 'Әр аймақ - жасыл болашаққа арналған жаңа идеялар көрінісі',
       zones: [
         { title: 'ЖАҢА ЭНЕРГИЯ', desc: 'Төмен көміртекті экономикаға көшуге арналған шешімдер' },
         { title: 'СУ', desc: 'Суды тиімді пайдалану: суару, тазарту және қайта қолдану' },
         { title: 'ЖИ ЖӘНЕ АҚЫЛДЫ ҚАЛАЛАР', desc: 'Энергияны үнемдейтін және цифрлық қалаларға арналған шешімдер' },
         { title: 'ҚАЛДЫҚТАРДЫ ӨҢДЕУ', desc: 'Қалдықтарды тиімді пайдаланудың жаңа жолдары' },
-        { title: 'ЭКОЛОГИЯЛЫҚ ТАЗА ТЕХНОЛОГИЯЛАР', desc: 'Көмірқышқыл газын азайту және климаттың өзгеруіне бейімделу шешімдері' },
+        { title: 'КЛИМАТ ЖӘНЕ БИОӘРТҮРЛІЛІК', desc: 'Көмірқышқыл газын азайту және климаттың өзгеруіне бейімделу шешімдері' },
         { title: 'ESG ЖӘНЕ ЖАСЫЛ ҚАРЖЫЛАНДЫРУ', desc: 'Экологиялық экономикаға көшуге арналған инвестициялар мен тәжірибелер' },
-        { title: 'АУЫЛ ШАРУАШЫЛЫҒЫ', desc: 'Дәлме-дәл егіншілік және тұрақты өндіріс технологиялары' },
+        { title: 'АГРОТЕХ', desc: 'Дәлме-дәл егіншілік және тұрақты өндіріс технологиялары' },
         { title: 'ЖАСЫЛ ҚҰРЫЛЫС', desc: 'Табиғи ресурстарды сақтау және қалпына келтіруге арналған табиғи шешімдер' }
       ]
     },
@@ -735,16 +739,18 @@ export const translations = {
       badge_na: 'IN'
     },
     thematic: {
-      title: 'Thematic Zones',
+      title: 'Thematic tracks',
+      eyebrow: 'RES+ EXPO 2027 · May 5–7 · Astana',
+      cta: 'Book a stand in your zone',
       subtitle: 'Each zone is a new idea for a green future.',
       zones: [
         { title: 'NEW ENERGY', desc: 'Solutions for the transition to a low-carbon economy.' },
         { title: 'WATER MANAGEMENT', desc: 'Efficient irrigation, filtration, and reuse.' },
         { title: 'AI AND SMART CITY', desc: 'Solutions for energy-efficient and digital cities.' },
         { title: 'WASTE MANAGEMENT', desc: 'New solutions for efficient resource use.' },
-        { title: 'GREEN TECHNOLOGIES', desc: 'Carbon capture and adaptation to climate change.' },
+        { title: 'CLIMATE & BIODIVERSITY', desc: 'Carbon capture and adaptation to climate change.' },
         { title: 'ESG AND GREEN FINANCE', desc: 'Investments and practices for the transition to a green economy.' },
-        { title: 'AGRICULTURE', desc: 'Precision farming technologies and sustainable production.' },
+        { title: 'AGRITECH', desc: 'Precision farming technologies and sustainable production.' },
         { title: 'GREEN BUILDING', desc: 'Nature-based solutions for the conservation and restoration of eco-resources.' }
       ]
     },
@@ -1062,16 +1068,18 @@ export const translations = {
       badge_na: '在'
     },
     thematic: {
-      title: '主题展区',
+      title: '主题方向',
+      eyebrow: 'RES+ EXPO 2027 · 5月5–7日 · 阿斯塔纳',
+      cta: '在您的展区预订展位',
       subtitle: '每个展区都代表着迈向绿色未来的创新理念',
       zones: [
         { title: '新能源', desc: '向低碳经济转型的综合解决方案' },
         { title: '水资源管理', desc: '高效灌溉、水质过滤与循环利用技术' },
         { title: '人工智能与智慧城市', desc: '节能与数字化城市发展的创新方案' },
         { title: '废弃物管理', desc: '高效资源循环与综合利用新路径' },
-        { title: '绿色环保技术', desc: '碳捕集与适应气候变化的先进技术' },
+        { title: '气候与生物多样性', desc: '碳捕集与适应气候变化的先进技术' },
         { title: 'ESG 与绿色金融', desc: '推动绿色经济转型的投融资实践' },
-        { title: '智慧农业', desc: '精准农业与可持续生产先进技术' },
+        { title: '农业科技', desc: '精准农业与可持续生产先进技术' },
         { title: '绿色建筑', desc: '保护与修复生态资源的自然解决方案' }
       ]
     },
