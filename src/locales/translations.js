@@ -280,6 +280,15 @@ export const translations = {
       day3: '7 мая 2027 года'
     },
     footer: {
+      quickLinks: 'Быстрые ссылки',
+      contactUs: 'Контакты',
+      inqGeneral: 'Общие вопросы',
+      inqSales: 'Бронирование стендов',
+      inqPartner: 'Партнёрство и спонсорство',
+      inqMedia: 'Пресса и медиа',
+      inqPhone: 'Телефон',
+      follow: 'Мы в соцсетях',
+      rights: 'Все права защищены',
       privacy: 'Политика конфиденциальности',
       oferta: 'Договор оферты',
       up: 'наверх ↑',
@@ -332,6 +341,7 @@ export const translations = {
       ]
     },
     startupCompetition: {
+      focusTitle: 'Направления конкурса',
       dates: '5-7 МАЯ 2027',
       venue: 'Астана · МВЦ «ЭКСПО»',
       title: 'Eco Startup Competition',
@@ -629,6 +639,15 @@ export const translations = {
       day3: '7 мамыр 2027 жыл'
     },
     footer: {
+      quickLinks: 'Жылдам сілтемелер',
+      contactUs: 'Байланыс',
+      inqGeneral: 'Жалпы сұрақтар',
+      inqSales: 'Стендтерді брондау',
+      inqPartner: 'Серіктестік және демеушілік',
+      inqMedia: 'Баспасөз және медиа',
+      inqPhone: 'Телефон',
+      follow: 'Әлеуметтік желілерде',
+      rights: 'Барлық құқықтар қорғалған',
       privacy: 'Құпиялылық саясаты',
       oferta: 'Оферта шарты',
       up: 'Жоғарыға',
@@ -681,6 +700,7 @@ export const translations = {
       ]
     },
     startupCompetition: {
+      focusTitle: 'Байқау бағыттары',
       dates: '5-7 МАМЫР 2027',
       venue: 'Астана · «ЭКСПО» ХКО',
       title: 'Eco Startup Competition',
@@ -978,6 +998,15 @@ export const translations = {
       day3: 'May 7, 2027'
     },
     footer: {
+      quickLinks: 'Quick links',
+      contactUs: 'Contact us',
+      inqGeneral: 'General inquiry',
+      inqSales: 'Stand booking',
+      inqPartner: 'Partnership & sponsorship',
+      inqMedia: 'Press & media',
+      inqPhone: 'Phone',
+      follow: 'Follow us',
+      rights: 'All rights reserved',
       privacy: 'Privacy Policy',
       oferta: 'Offer agreement',
       up: 'Up ↑',
@@ -1030,6 +1059,7 @@ export const translations = {
       ]
     },
     startupCompetition: {
+      focusTitle: 'Competition tracks',
       dates: '5-7 MAY 2027',
       venue: 'Astana · IEC "EXPO"',
       title: 'Eco Startup Competition',
@@ -1327,6 +1357,15 @@ export const translations = {
       day3: '2027年5月7日'
     },
     footer: {
+      quickLinks: '快速链接',
+      contactUs: '联系我们',
+      inqGeneral: '一般咨询',
+      inqSales: '展位预订',
+      inqPartner: '合作与赞助',
+      inqMedia: '新闻与媒体',
+      inqPhone: '电话',
+      follow: '关注我们',
+      rights: '版权所有',
       privacy: '隐私政策',
       oferta: '公开要约合同',
       up: '返回顶部 ↑',
@@ -1379,6 +1418,7 @@ export const translations = {
       ]
     },
     startupCompetition: {
+      focusTitle: '大赛方向',
       dates: '2027年5月5-7日',
       venue: '阿斯塔纳 · EXPO世博中心',
       title: 'Eco Startup Competition',

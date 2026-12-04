@@ -1,0 +1,740 @@
+/* =========================================================
+   Form pages (Dec 2026) — GITEX-like "Get involved" layout:
+   light banner, centered title, uppercase labels, underline inputs.
+   Used by ParticipationPage (part-*) and VisitorRegistrationModal (vrm-*).
+   ========================================================= */
+.fp-page {
+  min-height: 100vh;
+  background: #eaf1ee;
+  color: #1f2f2b;
+}
+
+/* ── top bar ── */
+.fp-topbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+}
+
+.fp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  background: none;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+
+.fp-back:hover {
+  color: #1d9e75;
+}
+
+.fp-langs {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.fp-lang {
+  border: 0;
+  background: none;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  color: #5e706b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.fp-lang:hover {
+  color: var(--accent-primary, #0f4a3e);
+}
+
+.fp-lang.is-active {
+  background: var(--accent-primary, #0f4a3e);
+  color: #ffffff;
+}
+
+/* ── white sheet ── */
+.fp-sheet {
+  max-width: 1180px;
+  margin: 0 auto 4rem;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(11, 59, 50, 0.08);
+}
+
+/* ── banner ── */
+.fp-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.6rem 1.5rem 2.2rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 40% 60% at 35% 45%, rgba(61, 220, 151, 0.22), transparent 70%),
+    radial-gradient(ellipse 35% 55% at 65% 55%, rgba(29, 158, 117, 0.16), transparent 70%),
+    linear-gradient(180deg, #f7fbf9 0%, #eef6f2 100%);
+}
+
+/* geometric corners in RES greens (like the GITEX triangles) */
+.fp-tri {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.fp-tri--1 {
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 110px;
+  background: #0f4a3e;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.fp-tri--2 {
+  top: 0;
+  left: 90px;
+  width: 120px;
+  height: 120px;
+  background: #3ddc97;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  opacity: 0.85;
+}
+
+.fp-tri--3 {
+  bottom: 0;
+  left: 40px;
+  width: 110px;
+  height: 90px;
+  background: #1d9e75;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+.fp-tri--4 {
+  bottom: 0;
+  right: 0;
+  width: 190px;
+  height: 150px;
+  background: #0f4a3e;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.fp-tri--5 {
+  top: 40px;
+  right: 110px;
+  width: 90px;
+  height: 80px;
+  background: #3ddc97;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.7;
+}
+
+.fp-banner-logo {
+  position: relative;
+  display: block;
+}
+
+.fp-banner-logo img {
+  display: block;
+  width: clamp(170px, 22vw, 250px);
+  height: auto;
+}
+
+.fp-banner-date {
+  position: relative;
+  margin: 0.9rem 0 1.4rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.fp-banner-date span {
+  color: #1d9e75;
+  margin: 0 0.35rem;
+}
+
+.fp-banner-orgs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+}
+
+.fp-banner-orgs-label {
+  width: 100%;
+  color: #5e706b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fp-banner-orgs img {
+  height: 40px;
+  width: auto;
+}
+
+.fp-banner-orgs-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(15, 74, 62, 0.35);
+}
+
+/* ── title + intro ── */
+.fp-intro {
+  padding: 2.6rem 2rem 0.5rem;
+  text-align: center;
+}
+
+.fp-title {
+  margin: 0 0 0.9rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fp-lead {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #2f4a43;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+}
+
+/* ── form column ── */
+.fp-body {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 3.5rem;
+}
+
+/* sections (participation "cards" / visitor "sections") — no boxes, just a numbered heading */
+.fp-page .part-card,
+.fp-page .vrm-section {
+  padding: 2.2rem 0 0.4rem;
+  counter-increment: fp-section;
+}
+
+.fp-page form {
+  counter-reset: fp-section;
+}
+
+.fp-page .part-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--accent-primary, #0f4a3e);
+}
+
+.fp-page .part-card-num {
+  color: #1d9e75;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.fp-page .part-card-title,
+.fp-page .vrm-sec-title {
+  margin: 0;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.fp-page .vrm-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--accent-primary, #0f4a3e);
+}
+
+.fp-page .vrm-sec-title::before {
+  content: counter(fp-section, decimal-leading-zero);
+  color: #1d9e75;
+  font-size: 1rem;
+}
+
+.fp-page .part-card-subtitle {
+  margin-top: 0.25rem;
+  color: #6b7c77;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* grids */
+.fp-page .part-grid-2,
+.fp-page .vrm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 3.5rem;
+}
+
+.fp-page .part-grid-1 {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.fp-page .full-width {
+  grid-column: 1 / -1;
+}
+
+.fp-page .part-field,
+.fp-page .vrm-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* labels */
+.fp-page .part-label,
+.fp-page .vrm-label {
+  color: #14231f;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.fp-page .part-req,
+.fp-page .vrm-req {
+  color: #e03131;
+}
+
+/* underline inputs */
+.fp-page .part-input,
+.fp-page .part-textarea,
+.fp-page .vrm-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid #c5d2cd;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.65rem 0.15rem;
+  color: #14231f;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none;
+}
+
+.fp-page .part-textarea {
+  resize: vertical;
+  min-height: 3rem;
+}
+
+.fp-page .part-input:focus,
+.fp-page .part-textarea:focus,
+.fp-page .vrm-input:focus {
+  border-bottom-color: #1d9e75;
+  box-shadow: 0 1.5px 0 #1d9e75;
+}
+
+/* option lists: simple checkbox rows in two columns (no cards) */
+.fp-page .part-options-grid,
+.fp-page .vrm-checklist,
+.fp-page .vrm-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 3.5rem;
+}
+
+.fp-page .part-opt-card,
+.fp-page .vrm-check-item,
+.fp-page .vrm-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #edf2f0;
+  cursor: pointer;
+  background: none;
+  border-radius: 0;
+  color: #2f4a43;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.fp-page .part-opt-card:hover,
+.fp-page .vrm-check-item:hover,
+.fp-page .vrm-chip:hover {
+  color: var(--accent-primary, #0f4a3e);
+}
+
+/* square custom checkbox / round radio */
+.fp-page .part-opt-checkbox,
+.fp-page .vrm-checkbox,
+.fp-page .vrm-chip-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  border: 1.5px solid #9fb3ac;
+  border-radius: 3px;
+  background: #ffffff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  position: static;
+  opacity: 1;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.fp-page .vrm-chip-radio[type='radio'] {
+  border-radius: 50%;
+}
+
+.fp-page .part-opt-checkbox::after,
+.fp-page .vrm-checkbox::after,
+.fp-page .vrm-chip-radio::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.fp-page .vrm-chip-radio[type='radio']::after {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: scale(0);
+}
+
+.fp-page .part-opt-checkbox:checked,
+.fp-page .vrm-checkbox:checked,
+.fp-page .vrm-chip-radio:checked {
+  background: var(--accent-primary, #0f4a3e);
+  border-color: var(--accent-primary, #0f4a3e);
+}
+
+.fp-page .part-opt-checkbox:checked::after,
+.fp-page .vrm-checkbox:checked::after {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.fp-page .vrm-chip-radio:checked::after {
+  transform: scale(1);
+}
+
+.fp-page .vrm-chip-radio[type='checkbox']:checked::after {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.fp-page .part-opt-card.selected,
+.fp-page .vrm-check-item.selected,
+.fp-page .vrm-chip.selected {
+  color: var(--accent-primary, #0f4a3e);
+  font-weight: 700;
+}
+
+.fp-page .part-opt-text,
+.fp-page .vrm-check-text {
+  min-width: 0;
+}
+
+.fp-page .part-opt-title,
+.fp-page .vrm-check-title {
+  font-weight: inherit;
+}
+
+.fp-page .part-opt-desc,
+.fp-page .vrm-check-desc {
+  margin-top: 0.15rem;
+  color: #6b7c77;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* conditional sub-blocks (exhibitor / speaker details) */
+.fp-page .part-subblock {
+  margin-top: 1.6rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  background: #f4f9f7;
+  border-left: 3px solid #3ddc97;
+}
+
+.fp-page .part-subblock-title {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fp-page .part-subblock-title span:first-child {
+  display: none; /* emoji */
+}
+
+/* pill choices → square toggles */
+.fp-page .part-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.fp-page .part-pill-btn {
+  border: 1.5px solid #c5d2cd;
+  background: #ffffff;
+  color: #2f4a43;
+  border-radius: 4px;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fp-page .part-pill-btn:hover {
+  border-color: #1d9e75;
+}
+
+.fp-page .part-pill-btn.active {
+  background: var(--accent-primary, #0f4a3e);
+  border-color: var(--accent-primary, #0f4a3e);
+  color: #ffffff;
+}
+
+/* consents */
+.fp-page .part-consent-row,
+.fp-page .vrm-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  color: #2f4a43;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.fp-page .part-consent-row a,
+.fp-page .vrm-consent a {
+  color: #1d9e75;
+  font-weight: 700;
+}
+
+.fp-page .vrm-consents {
+  padding-top: 1.8rem;
+}
+
+/* errors */
+.fp-page .part-error-box,
+.fp-page .vrm-error {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #e03131;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+/* submit */
+.fp-page .part-actions,
+.fp-page .vrm-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 2.4rem;
+}
+
+.fp-page .part-submit-btn,
+.fp-page .vrm-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 300px;
+  padding: 1.05rem 2.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent-primary, #0f4a3e);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.fp-page .part-submit-btn:hover:not(:disabled),
+.fp-page .vrm-submit-btn:hover:not(:disabled) {
+  background: #1d9e75;
+  transform: translateY(-2px);
+}
+
+.fp-page .part-submit-btn:disabled,
+.fp-page .vrm-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* success state */
+.fp-page .part-success-card,
+.fp-page .vrm-success {
+  padding: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.fp-page .part-success-icon,
+.fp-page .vrm-success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: #3ddc97;
+  color: #0b3b32;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.fp-page .part-success-title,
+.fp-page .vrm-success-title {
+  margin: 0 0 0.6rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.fp-page .part-success-desc,
+.fp-page .vrm-success-desc {
+  max-width: 640px;
+  margin: 0 auto 1.8rem;
+  color: #2f4a43;
+  line-height: 1.55;
+}
+
+.fp-page .part-summary-box {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-align: left;
+  border-top: 2px solid var(--accent-primary, #0f4a3e);
+}
+
+.fp-page .part-summary-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #edf2f0;
+  font-size: 0.92rem;
+}
+
+.fp-page .part-summary-label {
+  flex: 0 0 38%;
+  color: #6b7c77;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.fp-page .part-summary-val {
+  color: #14231f;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* ── responsive ── */
+@media (max-width: 900px) {
+  .fp-tri--2,
+  .fp-tri--5 {
+    display: none;
+  }
+  .fp-tri--1 {
+    width: 90px;
+    height: 70px;
+  }
+  .fp-tri--4 {
+    width: 110px;
+    height: 90px;
+  }
+  .fp-tri--3 {
+    width: 70px;
+    height: 56px;
+    left: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .fp-topbar {
+    padding: 0.75rem 1rem;
+  }
+  .fp-sheet {
+    margin-bottom: 2.5rem;
+  }
+  .fp-banner {
+    padding: 2rem 1rem 1.6rem;
+  }
+  .fp-banner-orgs img {
+    height: 30px;
+  }
+  .fp-intro {
+    padding: 2rem 1.25rem 0.25rem;
+  }
+  .fp-body {
+    padding: 1rem 1.25rem 2.5rem;
+  }
+  .fp-page .part-grid-2,
+  .fp-page .vrm-grid-2,
+  .fp-page .part-options-grid,
+  .fp-page .vrm-checklist,
+  .fp-page .vrm-chips-grid {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+  }
+  .fp-page .part-options-grid,
+  .fp-page .vrm-checklist,
+  .fp-page .vrm-chips-grid {
+    gap: 0;
+  }
+  .fp-page .part-submit-btn,
+  .fp-page .vrm-submit-btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .fp-page .part-summary-item {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}

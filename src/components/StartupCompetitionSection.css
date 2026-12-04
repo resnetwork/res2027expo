@@ -1,327 +1,188 @@
-/* =============================================
-   ECO STARTUP COMPETITION BANNER SECTION
-   Perfect 3-column symmetrical grid with centered core
-   ============================================= */
-.startup-competition-section {
-  padding: 4.5rem 0 3.5rem 0;
-  background-color: var(--bg-primary);
-  position: relative;
-  font-family: var(--font-sans);
-}
-
-.startup-competition-container {
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  box-sizing: border-box;
-}
-
-/* Main Card with strict Symmetrical 3-Column Grid */
-.startup-banner-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
-  background: linear-gradient(108deg, #fbf7ee 0%, #f4fbf6 28%, #edf9f2 65%, #e1f5e8 100%);
-  border: 1.5px solid rgba(24, 88, 75, 0.2);
-  border-radius: 28px;
-  padding: 2.75rem 3rem;
-  box-shadow: 0 14px 40px rgba(24, 88, 75, 0.08), 0 3px 10px rgba(0, 0, 0, 0.03);
-  overflow: hidden;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.startup-banner-card:hover {
-  border-color: rgba(24, 88, 75, 0.38);
-  box-shadow: 0 18px 50px rgba(24, 88, 75, 0.12), 0 4px 14px rgba(0, 0, 0, 0.05);
-}
-
-/* =========================================
-   1. Left Column: Eco Illustration (Symmetrical 1fr)
-   ========================================= */
-.startup-banner-left {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.startup-left-illustration {
-  width: 175px;
-  height: 175px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.4s ease;
-}
-
-.startup-banner-card:hover .startup-left-illustration {
-  transform: scale(1.04);
-}
-
-.startup-eco-svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 4px 8px rgba(24, 88, 75, 0.12));
-}
-
-/* =========================================
-   2. Center Column: 100% Center-Aligned Pitch
-   ========================================= */
-.startup-banner-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  max-width: 620px;
-  margin: 0 auto;
-}
-
-/* Official Brand Logo */
-.startup-brand-logo {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-  margin-bottom: 0.85rem;
-}
-
-/* Date Pill Banner */
-.startup-date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+/* Eco Startup Competition (Dec 2026 redesign): dark green feature card on a white band */
+.st-section {
   background: #ffffff;
-  border: 1.5px solid rgba(24, 88, 75, 0.22);
-  color: var(--bg-dark-green, #0f4a3e);
-  padding: 0.35rem 0.95rem;
-  border-radius: 9999px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  font-size: 0.84rem;
-  font-weight: 700;
-  font-family: var(--font-sans);
-  margin-bottom: 0.85rem;
+  padding: 4.5rem 0;
 }
 
-.date-highlight {
-  background: var(--bg-dark-green, #0f4a3e);
+.st-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.2rem 3.2rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(61, 220, 151, 0.22), transparent 60%),
+    linear-gradient(135deg, #0b3b32 0%, #0f4a3e 55%, #13604f 100%);
   color: #ffffff;
-  padding: 0.2rem 0.65rem;
-  border-radius: 9999px;
-  font-size: 0.78rem;
+  box-shadow: 0 24px 50px rgba(11, 59, 50, 0.22);
+}
+
+.st-leaf {
+  position: absolute;
+  right: -40px;
+  bottom: -50px;
+  width: 300px;
+  height: 300px;
+  fill: rgba(61, 220, 151, 0.07);
+  pointer-events: none;
+}
+
+.st-content,
+.st-tracks {
+  position: relative;
+}
+
+.st-eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--text-yellow, #3ddc97);
+  font-size: 0.85rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.venue-highlight {
-  color: var(--bg-dark-green, #0f4a3e);
-  font-weight: 700;
+.st-eyebrow span {
+  margin: 0 0.3rem;
+  opacity: 0.7;
 }
 
-/* Main Headline */
-.startup-main-title {
-  font-family: var(--font-sans);
-  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+.st-title {
+  margin: 0 0 1rem;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   font-weight: 900;
-  color: var(--bg-dark-green, #0f4a3e);
-  line-height: 1.15;
-  margin: 0 0 0.65rem 0;
+  line-height: 1.05;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  text-align: center;
 }
 
-/* Subtitle */
-.startup-subtitle {
-  font-family: var(--font-sans);
-  font-size: 0.98rem;
-  color: #4b5563;
-  max-width: 540px;
-  line-height: 1.5;
-  margin: 0 auto 1.5rem auto;
-  font-weight: 500;
-  text-align: center;
+.st-text {
+  max-width: 460px;
+  margin: 0 0 1.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
 
-/* CTA Group */
-.startup-cta-group {
+.st-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0 auto;
+  gap: 1rem 1.4rem;
 }
 
-.startup-apply-btn {
+.st-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  background: linear-gradient(135deg, #0f4a3e 0%, #0d3830 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 9999px;
-  padding: 1.05rem 2.85rem;
-  font-size: 1.05rem;
+  gap: 0.55rem;
+  padding: 0.95rem 1.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: #3ddc97;
+  color: #0b3b32;
+  font: inherit;
+  font-size: 0.98rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(24, 88, 75, 0.35);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: var(--font-sans);
+  box-shadow: 0 10px 24px rgba(61, 220, 151, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.startup-apply-btn:hover {
-  background: linear-gradient(135deg, #1f6e5e 0%, #114c41 100%);
+.st-btn:hover {
+  background: #5ee6ac;
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(24, 88, 75, 0.45);
 }
 
-.apply-btn-arrow {
-  transition: transform 0.25s ease;
-}
-
-.startup-apply-btn:hover .apply-btn-arrow {
-  transform: translateX(4px);
-}
-
-.startup-slots-tag {
+.st-slots {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: var(--bg-dark-green, #0f4a3e);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  font-family: var(--font-sans);
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.slots-icon {
+.st-slots svg {
   color: #3ddc97;
 }
 
-/* =========================================
-   3. Right Column: Clean Focus Areas (Symmetrical 1fr)
-   ========================================= */
-.startup-banner-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+.st-tracks-title {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.focus-areas-list {
+.st-tracks-grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  max-width: 330px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.focus-area-item {
+.st-track {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
+  gap: 0.7rem;
+  min-height: 64px;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #1f2937;
-  line-height: 1.35;
-  transition: transform 0.2s ease, color 0.2s ease;
+  line-height: 1.3;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.focus-area-item:hover {
-  transform: translateX(3px);
-  color: var(--bg-dark-green, #0f4a3e);
+.st-track:hover {
+  background: rgba(61, 220, 151, 0.12);
+  border-color: rgba(61, 220, 151, 0.4);
 }
 
-.focus-item-icon {
-  color: #10b981;
+.st-track-icon {
   flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: #3ddc97;
+  color: #0b3b32;
 }
 
-/* =========================================
-   Responsive Breakpoints
-   ========================================= */
-@media (max-width: 1100px) {
-  .startup-banner-card {
-    display: flex;
-    flex-direction: column;
-    padding: 2.5rem 1.75rem;
-    gap: 2rem;
-    text-align: center;
-  }
-
-  .startup-banner-left {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .startup-left-illustration {
-    width: 150px;
-    height: 150px;
-  }
-
-  .startup-banner-center {
-    padding: 0;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .startup-banner-right {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .focus-areas-list {
-    max-width: 440px;
-    margin: 0 auto;
+@media (max-width: 960px) {
+  .st-card {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding: 2.4rem 2rem;
   }
 }
 
-@media (max-width: 640px) {
-  .startup-competition-section {
-    padding: 3rem 0 2rem 0;
+@media (max-width: 760px) {
+  .st-section {
+    padding: 3rem 0;
   }
-
-  .startup-banner-card {
+  .st-card {
+    padding: 2rem 1.3rem;
     border-radius: 20px;
-    padding: 2rem 1.25rem;
   }
-
-  .startup-brand-logo {
-    height: 40px;
+  .st-tracks-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
   }
-
-  .startup-main-title {
-    font-size: 1.55rem;
+  .st-track {
+    min-height: 0;
   }
-
-  .startup-subtitle {
-    font-size: 0.9rem;
-  }
-
-  .startup-apply-btn {
+  .st-btn {
     width: 100%;
-    padding: 0.95rem 1.5rem;
-    font-size: 0.98rem;
-  }
-
-  .focus-areas-list {
-    width: 100%;
-    gap: 0.65rem;
-  }
-
-  .focus-area-item {
-    font-size: 0.88rem;
+    justify-content: center;
   }
 }

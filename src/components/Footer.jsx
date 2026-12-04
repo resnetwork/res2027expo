@@ -1,66 +1,121 @@
 import React from 'react';
-import { Globe, MessageCircle, Send, AtSign, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
 import './Footer.css';
 import { useLanguage } from '../contexts/LanguageContext';
+import SOCIAL_LINKS from '../data/socialLinks';
 
+// Footer (Dec 2026, modelled on gitexcac.com): brand column (logo, date, CTAs, socials) ·
+// quick links · "contact us" pairs (inquiry type → e-mail) · bottom bar with copyright and policies.
 const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
   const { t } = useLanguage();
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const openStand = () => {
+    if (onOpenStand) onOpenStand();
+    else if (onOpenModal) onOpenModal('Забронировать стенд');
+    else window.location.hash = '#bookstand';
   };
 
+  const openVisitor = () => {
+    if (onOpenVisitor) onOpenVisitor();
+    else window.location.hash = '#registration';
+  };
+
+  const quickLinks = [
+    { label: t('nav.bookStand'), onClick: openStand },
+    { label: t('nav.register'), onClick: openVisitor },
+    { label: t('nav.zones'), href: '/#zones' },
+    { label: t('nav.speakers'), href: '/#speakers' },
+    { label: t('nav.startup'), href: '/#startup-competition' },
+    { label: t('nav.pastEvent'), href: '/#past-event' },
+    { label: t('nav.partnersList'), href: '/#logos' },
+    { label: t('nav.news'), href: '/#news' },
+  ];
+
+  const contacts = [
+    { label: t('footer.inqGeneral'), email: 'office@res-expo.com' },
+    { label: t('footer.inqSales'), email: 'sales@res-expo.com' },
+    { label: t('footer.inqPartner'), email: 'partnership@res-expo.com' },
+    { label: t('footer.inqMedia'), email: 'media@res-expo.com' },
+  ];
+
   return (
-    <footer className="footer-ws" id="footer">
-      <div className="container footer-ws-content">
-        <div className="footer-ws-top">
-          <div className="footer-ws-left">
-            <img src="/white-logo.png" alt="RES+ EXPO 2027" className="footer-ws-logo" />
-            <p className="footer-ws-copyright">&copy; Regional Ecological Summit+ EXPO 2027</p>
-          </div>
-          
-          <div className="footer-ws-middle">
-            <div className="footer-btns-row">
-              <button 
-                className="btn-ws-primary footer-btn"
-                onClick={() => {
-                  if (onOpenStand) onOpenStand();
-                  else if (onOpenModal) onOpenModal('Забронировать стенд');
-                  else window.location.hash = '#bookstand';
-                }}
-              >
-                {t('header.bookStand')}
-              </button>
-              <button 
-                className="btn-footer-register footer-btn"
-                onClick={() => {
-                  if (onOpenVisitor) onOpenVisitor();
-                  else window.location.hash = '#registration';
-                }}
-              >
-                {t('header.register') || 'РЕГИСТРАЦИЯ'}
-              </button>
-            </div>
-            <div className="footer-ws-contacts">
-              <p>+ 7 775 026 66 88</p>
-              <p>office@res-expo.com</p>
-              <p>media@res-expo.com</p>
-            </div>
+    <footer className="ft" id="footer">
+      <img className="ft-art" src="/white-logo.png" alt="" aria-hidden="true" />
+
+      <div className="container ft-grid">
+        <div className="ft-brand">
+          <a href="/" className="ft-logo-link">
+            <img src="/white-logo.png" alt="RES+ EXPO 2027" className="ft-logo" />
+          </a>
+          <p className="ft-date">{t('hero.date')}</p>
+          <p className="ft-venue">{t('hero.venue')}</p>
+
+          <div className="ft-ctas">
+            <button type="button" className="ft-btn ft-btn--primary" onClick={openVisitor}>
+              {t('nav.register')}
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+            <button type="button" className="ft-btn ft-btn--ghost" onClick={openStand}>
+              {t('nav.bookStand')}
+            </button>
           </div>
 
-          <div className="footer-ws-right">
-            <div className="footer-ws-info">
-              <p className="footer-ws-date">{t('footer.date')}</p>
-              <p className="footer-ws-location">{t('footer.location')}</p>
-            </div>
+          <p className="ft-follow">{t('footer.follow')}</p>
+          <div className="ft-socials">
+            {SOCIAL_LINKS.map(({ label, href, path, scale = 1 }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+                <svg viewBox="0 0 24 24" width={18 * scale} height={18 * scale} fill="currentColor" aria-hidden="true">
+                  <path d={path} />
+                </svg>
+              </a>
+            ))}
           </div>
         </div>
-        
-        <div className="footer-ws-bottom">
-          <div className="footer-ws-links">
+
+        <nav className="ft-col" aria-label={t('footer.quickLinks')}>
+          <h3 className="ft-heading">{t('footer.quickLinks')}</h3>
+          <ul className="ft-links">
+            {quickLinks.map((l) => (
+              <li key={l.label}>
+                {l.href ? (
+                  <a href={l.href}>{l.label}</a>
+                ) : (
+                  <button type="button" onClick={l.onClick}>{l.label}</button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="ft-col">
+          <h3 className="ft-heading">{t('footer.contactUs')}</h3>
+          <dl className="ft-contacts">
+            {contacts.map((c) => (
+              <div key={c.email}>
+                <dt>{c.label}</dt>
+                <dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
+              </div>
+            ))}
+            <div>
+              <dt>{t('footer.inqPhone')}</dt>
+              <dd><a href="tel:+77750266688">+7 775 026 66 88</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div className="ft-bottom">
+        <div className="container ft-bottom-row">
+          <p className="ft-copy">
+            © 2027 Regional Ecological Summit+ EXPO. {t('footer.rights')}
+            <span className="ft-sep" aria-hidden="true">|</span>
             <a href="/policy">{t('footer.privacy')}</a>
+            <span className="ft-sep" aria-hidden="true">|</span>
             <a href="/oferta">{t('footer.oferta')}</a>
-          </div>
-          <button className="footer-ws-up" onClick={scrollToTop}>{t('footer.up')}</button>
+          </p>
+          <button type="button" className="ft-up" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t('footer.up')}>
+            <ArrowUp size={18} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>

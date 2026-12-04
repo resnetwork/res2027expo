@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Globe, ChevronDown, Send } from 'lucide-react';
-import './ParticipationPage.css';
+import { ArrowLeft, Send } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import Footer from './Footer';
+import FormPageShell from './FormPageShell';
 import TelegramCommunityInvite from './TelegramCommunityInvite';
 
 const PAGE_TRANSLATIONS = {
@@ -331,7 +330,6 @@ const PAGE_TRANSLATIONS = {
 // initialRole: which participation type is pre-selected ('stand' by default, 'speaker' from the Speakers block)
 const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stand' }) => {
   const { language, setLanguage } = useLanguage();
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
   // Sync language from hash if URL contains #bookstandru, #bookstandkk, #bookstanden, #bookstandzh
   useEffect(() => {
@@ -402,7 +400,6 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
 
   const handleLanguageChange = (code) => {
     setLanguage(code);
-    setLangDropdownOpen(false);
     // Update hash to #bookstand{code}
     window.location.hash = `#bookstand${code}`;
   };
@@ -545,106 +542,17 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
   };
 
   return (
-    <div className="part-page">
-      {/* Top Sticky Navigation */}
-      <nav className="part-nav">
-        <div className="part-nav-container">
-          <div className="part-nav-left">
-            <a 
-              href="/" 
-              className="part-nav-logo" 
-              onClick={(e) => {
-                e.preventDefault();
-                if (onBackToHome) onBackToHome();
-                else window.location.href = '/';
-              }}
-            >
-              <img src="/white-logo.png" alt="RES+ EXPO 2027" />
-            </a>
-
-            <button 
-              type="button" 
-              className="part-back-btn" 
-              onClick={() => {
-                if (onBackToHome) onBackToHome();
-                else {
-                  window.history.pushState(null, '', '/');
-                  window.location.hash = '';
-                  window.location.reload();
-                }
-              }}
-            >
-              <ArrowLeft size={16} />
-              <span>{t.backToHome}</span>
-            </button>
-          </div>
-
-          <div className="part-nav-right">
-            <a 
-              href="https://resnetwork.org/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="part-network-link"
-              title="RES Network"
-            >
-              <Globe size={16} />
-              <span>RES Network</span>
-            </a>
-
-            {/* Language Selector Dropdown */}
-            <div 
-              style={{ position: 'relative' }} 
-              onMouseEnter={() => setLangDropdownOpen(true)}
-              onMouseLeave={() => setLangDropdownOpen(false)}
-            >
-              <div 
-                className="lang-switch" 
-                onClick={() => setLangDropdownOpen(prev => !prev)}
-                style={{ margin: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-              >
-                {currentLang === 'ru' ? 'RUS' : currentLang === 'kk' ? 'KAZ' : currentLang === 'zh' ? '中文' : 'ENG'}
-                <ChevronDown size={14} />
-              </div>
-              {langDropdownOpen && (
-                <div className="part-lang-dropdown">
-                  {[
-                    { code: 'kk', label: 'Қазақша' },
-                    { code: 'ru', label: 'Русский' },
-                    { code: 'en', label: 'English' },
-                    { code: 'zh', label: '中文' }
-                  ].map(l => (
-                    <div 
-                      key={l.code} 
-                      className={`part-lang-item ${currentLang === l.code ? 'active' : ''}`}
-                      onClick={() => handleLanguageChange(l.code)}
-                    >
-                      {l.label}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Top Banner Image (Item 5, matching Screenshot 2) */}
-      <div className="part-banner-container">
-        <img 
-          src="/participation-banner.png" 
-          alt="RES+ EXPO 2027 • 5-7th May, 2027 • Astana, Kazakhstan" 
-          className="part-banner-img" 
-        />
-      </div>
-
-      {/* Title & Subtitle Below Banner (Item 5, matching Screenshot 2) */}
-      <div className="part-header-text">
-        <h1 className="part-page-title">{t.pageTitle}</h1>
-        <p className="part-page-subtitle">{t.pageSubtitle}</p>
-      </div>
-
-      {/* Main Form Content */}
-      <main className="part-content">
+    <FormPageShell
+      title={t.pageTitle}
+      intro={t.pageSubtitle}
+      backLabel={t.backToHome}
+      onBack={() => {
+        if (onBackToHome) onBackToHome();
+        else window.location.href = '/';
+      }}
+      onLanguageChange={handleLanguageChange}
+      footerProps={{ onOpenModal: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+    >
         {submitted ? (
           <div className="part-card part-success-card">
             <div className="part-success-icon">✓</div>
@@ -709,7 +617,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             {/* Card 1: Контакты (все плейсхолдеры убраны по пункту 1) */}
             <div className="part-card">
               <div className="part-card-header">
-                <div className="part-card-num">1</div>
+                <div className="part-card-num">01</div>
                 <div>
                   <h2 className="part-card-title">{t.card1Title}</h2>
                   <div className="part-card-subtitle">{t.card1Subtitle}</div>
@@ -833,7 +741,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             {/* Card 2: Кем вы хотите участвовать? */}
             <div className="part-card">
               <div className="part-card-header">
-                <div className="part-card-num">2</div>
+                <div className="part-card-num">02</div>
                 <div>
                   <h2 className="part-card-title">{t.card2Title}</h2>
                   <div className="part-card-subtitle">{t.card2Subtitle}</div>
@@ -985,7 +893,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             {/* Card 3: Направления */}
             <div className="part-card">
               <div className="part-card-header">
-                <div className="part-card-num">3</div>
+                <div className="part-card-num">03</div>
                 <div>
                   <h2 className="part-card-title">{t.card3Title}</h2>
                   <div className="part-card-subtitle">{t.card3Subtitle}</div>
@@ -1016,7 +924,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             {/* Card 4: Side events */}
             <div className="part-card">
               <div className="part-card-header">
-                <div className="part-card-num">4</div>
+                <div className="part-card-num">04</div>
                 <div>
                   <h2 className="part-card-title">{t.card4Title}</h2>
                   <div className="part-card-subtitle">{t.card4Subtitle}</div>
@@ -1046,7 +954,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             {/* Card 5: Завершение */}
             <div className="part-card">
               <div className="part-card-header">
-                <div className="part-card-num">5</div>
+                <div className="part-card-num">05</div>
                 <div>
                   <h2 className="part-card-title">{t.card5Title}</h2>
                   <div className="part-card-subtitle">{t.card5Subtitle}</div>
@@ -1123,11 +1031,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
             </div>
           </form>
         )}
-      </main>
-
-      {/* Footer */}
-      <Footer onOpenModal={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
-    </div>
+    </FormPageShell>
   );
 };
 

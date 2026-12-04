@@ -72,6 +72,7 @@ function App() {
     setIsVisitorModalOpen(true);
     const langSuffix = language === 'kk' ? 'kk' : language === 'en' ? 'en' : language === 'zh' ? 'zh' : 'ru';
     window.location.hash = `#registration${langSuffix}`;
+    window.scrollTo({ top: 0 });
   };
 
   const handleCloseVisitor = () => {
@@ -86,6 +87,7 @@ function App() {
       const cleanUrl = window.location.pathname + window.location.search;
       window.history.replaceState(null, '', cleanUrl);
     }
+    window.scrollTo({ top: 0 });
   };
 
   useEffect(() => {
@@ -186,72 +188,53 @@ function App() {
     };
   }, [currentPath]);
 
+  // Visitor pre-registration — a separate page now (Dec 2026, GITEX-like), not a modal
+  if (isVisitorModalOpen) {
+    return <VisitorRegistrationModal isOpen onClose={handleCloseVisitor} />;
+  }
+
   // Policy Page
   if (currentPath === '/policy') {
     return (
-      <>
-        <PolicyPage
-          onOpenModal={handleOpenStand}
-          onOpenStand={handleOpenStand}
-          onOpenVisitor={handleOpenVisitor}
-        />
-        <VisitorRegistrationModal
-          isOpen={isVisitorModalOpen}
-          onClose={handleCloseVisitor}
-        />
-      </>
+      <PolicyPage
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
     );
   }
 
   // Oferta Page
   if (currentPath === '/oferta') {
     return (
-      <>
-        <OfertaPage
-          onOpenModal={handleOpenStand}
-          onOpenStand={handleOpenStand}
-          onOpenVisitor={handleOpenVisitor}
-        />
-        <VisitorRegistrationModal
-          isOpen={isVisitorModalOpen}
-          onClose={handleCloseVisitor}
-        />
-      </>
+      <OfertaPage
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
     );
   }
 
   // Dedicated Gallery Full Page (#gallery or /gallery)
   if (isGalleryPage) {
     return (
-      <>
-        <GalleryPage
-          onBackToHome={handleCloseGallery}
-          onOpenModal={handleOpenStand}
-          onOpenStand={handleOpenStand}
-          onOpenVisitor={handleOpenVisitor}
-        />
-        <VisitorRegistrationModal
-          isOpen={isVisitorModalOpen}
-          onClose={handleCloseVisitor}
-        />
-      </>
+      <GalleryPage
+        onBackToHome={handleCloseGallery}
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
     );
   }
 
   // Dedicated Participation / Stand Booking Full Page (#bookstand or /bookstand)
   if (isStandPage) {
     return (
-      <>
-        <ParticipationPage
-          onBackToHome={handleCloseStand}
-          initialArea={standArea}
-          initialRole={participationRole}
-        />
-        <VisitorRegistrationModal
-          isOpen={isVisitorModalOpen}
-          onClose={handleCloseVisitor}
-        />
-      </>
+      <ParticipationPage
+        onBackToHome={handleCloseStand}
+        initialArea={standArea}
+        initialRole={participationRole}
+      />
     );
   }
 
@@ -289,10 +272,6 @@ function App() {
         onOpenVisitor={handleOpenVisitor}
       />
 
-      <VisitorRegistrationModal
-        isOpen={isVisitorModalOpen}
-        onClose={handleCloseVisitor}
-      />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Send } from 'lucide-react';
-import './VisitorRegistrationModal.css';
+import { Send } from 'lucide-react';
+import FormPageShell from './FormPageShell';
 import { useLanguage } from '../contexts/LanguageContext';
 import TelegramCommunityInvite from './TelegramCommunityInvite';
 
@@ -375,6 +375,11 @@ const VISITOR_TRANSLATIONS = {
   }
 };
 
+// section titles in the translations start with an emoji — the page design shows numbers instead
+const plain = (text = '') => text.replace(/^[^\p{L}\p{N}]+/u, '');
+
+const BACK_LABEL = { ru: 'На главную', kk: 'Басты бетке', en: 'Back to Main', zh: '返回首页' };
+
 const VisitorRegistrationModal = ({ isOpen, onClose }) => {
   const { language, setLanguage } = useLanguage();
   const currentLang = VISITOR_TRANSLATIONS[language] ? language : 'ru';
@@ -403,26 +408,10 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
   const [submitError, setSubmitError] = useState(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // full page now (Dec 2026): start at the top
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-      setSubmitted(false);
-      setSubmitError(null);
-      setIsSubmitting(false);
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+    if (isOpen) window.scrollTo({ top: 0 });
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -527,72 +516,26 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
     }
   };
 
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
   return (
-    <div className="vrm-overlay" onClick={handleOverlayClick} role="dialog" aria-modal="true">
-      <button 
-        type="button" 
-        className="vrm-close-btn" 
-        onClick={onClose} 
-        aria-label="Закрыть"
-      >
-        <X size={24} />
-      </button>
-
-      <div className="vrm-dialog">
-        {/* Top Branded Header with Language Switcher and Close Button */}
-        <div className="vrm-header">
-          <img src="/white-logo.png" alt="RES+ EXPO 2027" className="vrm-logo" />
-          
-          <div className="vrm-header-actions">
-            <div className="vrm-lang-bar">
-              {[
-                { code: 'kk', label: 'ҚАЗ' },
-                { code: 'ru', label: 'РУС' },
-                { code: 'en', label: 'ENG' },
-                { code: 'zh', label: '中文' }
-              ].map(l => (
-                <button
-                  key={l.code}
-                  type="button"
-                  className={`vrm-lang-btn ${currentLang === l.code ? 'active' : ''}`}
-                  onClick={() => handleLanguageChange(l.code)}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-
-            <button 
-              type="button" 
-              className="vrm-header-close-btn" 
-              onClick={onClose} 
-              aria-label="Закрыть"
-            >
-              <X size={20} />
-            </button>
-          </div>
-        </div>
-
-        {/* Modal Body */}
-        <div className="vrm-body">
+    <FormPageShell
+      title={t.title}
+      intro={t.subtitle}
+      backLabel={BACK_LABEL[currentLang]}
+      onBack={onClose}
+      onLanguageChange={handleLanguageChange}
+    >
           {submitted ? (
             <div className="vrm-success">
               <div className="vrm-success-icon">✓</div>
-              <h3 className="vrm-title">{t.successTitle}</h3>
-              <p className="vrm-subtitle">{t.successDesc}</p>
+              <h3 className="vrm-success-title">{t.successTitle}</h3>
+              <p className="vrm-success-desc">{t.successDesc}</p>
               
               <TelegramCommunityInvite lang={currentLang} />
 
               <button 
                 type="button" 
                 className="vrm-submit-btn" 
-                style={{ maxWidth: '240px', margin: '24px auto 0' }}
+                style={{ marginTop: '24px' }}
                 onClick={onClose}
               >
                 {t.closeBtn}
@@ -600,9 +543,6 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
             </div>
           ) : (
             <>
-              <h2 className="vrm-title">{t.title}</h2>
-              <p className="vrm-subtitle">{t.subtitle}</p>
-
               <form onSubmit={handleSubmit} className="vrm-form" noValidate>
                 {/* Honeypot: скрытое поле-ловушка для ботов. Люди его не видят и не заполняют. */}
                 <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
@@ -611,7 +551,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
                 </div>
                 {/* 1. Контакты */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.contactTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.contactTitle)}</div>
                   <div className="vrm-grid-2">
                     <div className="vrm-field full-width">
                       <label className="vrm-label" htmlFor="vrm-name">
@@ -712,7 +652,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
 
                 {/* 2. Кто вы */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.whoAreYouTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.whoAreYouTitle)}</div>
                   <div className="vrm-chips-grid">
                     {t.categories.map((cat) => (
                       <label
@@ -748,7 +688,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
 
                 {/* 3. Что интересует */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.interestsTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.interestsTitle)}</div>
                   <div className="vrm-chips-grid">
                     {t.interests.map((item) => {
                       const isChecked = formData.interests.includes(item);
@@ -772,7 +712,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
 
                 {/* 4. Направления */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.thematicsTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.thematicsTitle)}</div>
                   <div className="vrm-checklist">
                     {t.thematics.map((dir) => {
                       const isChecked = formData.thematics.includes(dir.title);
@@ -799,7 +739,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
 
                 {/* 5. Side events */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.sideEventsTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.sideEventsTitle)}</div>
                   <div className="vrm-chips-grid">
                     {t.sideEvents.map((event) => {
                       const isChecked = formData.sideEvents.includes(event);
@@ -823,7 +763,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
 
                 {/* 6. Откуда узнали */}
                 <div className="vrm-section">
-                  <div className="vrm-sec-title">{t.sourceTitle}</div>
+                  <div className="vrm-sec-title">{plain(t.sourceTitle)}</div>
                   <div className="vrm-chips-grid">
                     {t.sources.map((src) => (
                       <label
@@ -858,7 +798,7 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* 7. Согласие */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
+                <div className="vrm-consents">
                   <label className="vrm-consent">
                     <input
                       type="checkbox"
@@ -886,11 +826,12 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
                 </div>
 
                 {submitError && (
-                  <div style={{ color: '#ef4444', fontSize: '0.88rem', textAlign: 'center', background: '#fee2e2', padding: '8px 12px', borderRadius: '6px' }}>
+                  <div className="vrm-error">
                     {submitError}
                   </div>
                 )}
 
+                <div className="vrm-actions">
                 <button
                   type="submit"
                   className="vrm-submit-btn"
@@ -905,12 +846,11 @@ const VisitorRegistrationModal = ({ isOpen, onClose }) => {
                     </>
                   )}
                 </button>
+                </div>
               </form>
             </>
           )}
-        </div>
-      </div>
-    </div>
+    </FormPageShell>
   );
 };
 
