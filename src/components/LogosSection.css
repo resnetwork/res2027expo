@@ -1,446 +1,245 @@
-/* =============================================
-   LOGOS SECTION — matching res2026expo.kz
-   Tilda reference: grid imgs use max-width:150px
-   Zero-block artboards are 210-250px high
-============================================= */
+/* Sponsors & exhibitors of RES+ EXPO 2026 (Dec 2026 redesign).
+   White cards (logo + company name) on a light mint background,
+   big categories scroll as marquee rows with 5 cards visible. */
 .logos-section {
-  background-color: #ffffff;
-  padding: 60px 0 80px;
+  background: #f3f8f6;
+  padding: 4.5rem 0 5rem;
 }
 
-.logos-container {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
+.lg-head {
+  margin-bottom: 2.5rem;
 }
 
-.logos-category {
-  margin-bottom: 4.8rem;
+.lg-category + .lg-category {
+  margin-top: 2.75rem;
 }
 
-.category-title {
+.lg-category-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lg-category-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.lg-category-count {
+  min-width: 2rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(29, 158, 117, 0.12);
+  color: #1d9e75;
+  font-size: 0.78rem;
+  font-weight: 800;
   text-align: center;
-  font-size: 1.85rem;
+  letter-spacing: 0;
+}
+
+.lg-toggle {
+  flex-shrink: 0;
+  border: 1.5px solid rgba(15, 74, 62, 0.25);
+  background: #ffffff;
+  color: var(--accent-primary, #0f4a3e);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 2.6rem;
-  color: #02493f;
-}
-
-/* ── Shared logo card ── */
-.logo-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-.logo-card a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo-card img {
-  display: block;
-  object-fit: contain;
-}
-
-.logo-card:hover {
-  transform: scale(1.05);
-}
-
-/* =============================================
-   ОРГАНИЗАТОРЫ — 2 logos centered
-   Sized to match Bronze Sponsor scale
-============================================= */
-.logos-row-organizers {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  padding: 10px 0;
-}
-
-.logos-row-organizers .logo-card {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logos-row-organizers .logo-card img {
-  max-height: 62px;
-  max-width: 170px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   GOLDEN SPONSOR — 2 rows (5 in first row, rest in second row centered)
-   Sized to match Bronze Sponsor scale
-============================================= */
-.logos-row-golden {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px 40px;
-  flex-wrap: wrap;
-  max-width: 1050px;
-  margin: 0 auto;
-  padding: 10px 0;
-}
-
-.logos-row-golden .logo-card {
-  /* Exactly 5 items fit in the first row on desktop */
-  flex: 0 0 calc((100% - (4 * 40px)) / 5 - 1px);
-  max-width: calc((100% - (4 * 40px)) / 5 - 1px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 75px;
-}
-
-.logos-row-golden .logo-card img {
-  max-height: 62px;
-  max-width: 145px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   BRONZE SPONSOR — 4 logos, centered row
-   Ref: artboard 210px, logos 127-145px wide
-============================================= */
-.logos-row-bronze {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  padding: 10px 0;
-}
-
-.logos-row-bronze .logo-card img {
-  max-height: 100px;
-  max-width: 170px;
-}
-
-/* =============================================
-   SINGLE SPONSOR & VIP LOUNGE
-   (Forte, South Oil, LiXiang, VIP Lounge)
-   Sized to match Bronze Sponsor scale
-============================================= */
-.logos-row-single,
-.logos-row-vip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 0;
-}
-
-.logos-row-single .logo-card,
-.logos-row-vip .logo-card {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logos-row-single .logo-card img,
-.logos-row-vip .logo-card img {
-  max-height: 58px;
-  max-width: 145px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   OFFICIAL PARTNER — 6 columns, sized like Bronze Sponsor
-============================================= */
-.logos-grid-official {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 48px 20px;
-  align-items: center;
-  justify-items: center;
-}
-
-.logos-grid-official .logo-card {
-  width: 100%;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 6px;
-  box-sizing: border-box;
-}
-
-.logos-grid-official .logo-card img {
-  max-height: 62px;
-  max-width: 145px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   GRID — 6 columns (Fallback multi-grid)
-============================================= */
-.logos-grid-multi {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 48px 16px;
-  align-items: center;
-  justify-items: center;
-}
-
-.logos-grid-multi .logo-card {
-  width: 100%;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 8px;
-  box-sizing: border-box;
-}
-
-.logos-grid-multi .logo-card img {
-  max-width: 145px;
-  max-height: 62px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   GRID — 5 columns (ECO-SYSTEM, Участники, Медиа партнеры)
-   Sized to match Bronze Sponsor scale
-============================================= */
-.logos-grid-5col {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 48px 24px;
-  align-items: center;
-  justify-items: center;
-}
-
-.logos-grid-5col .logo-card {
-  width: 100%;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 6px;
-  box-sizing: border-box;
-}
-
-.logos-grid-5col .logo-card img {
-  max-height: 62px;
-  max-width: 145px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =============================================
-   «Показать еще» — styled to match site theme
-============================================= */
-.show-more-btn {
-  display: block;
-  margin: 2rem auto 0;
-  padding: 12px 36px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #02493f;
-  border: 2px solid #02493f;
-  background: transparent;
-  border-radius: 30px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.show-more-btn:hover {
-  background: linear-gradient(135deg, #02493f, #0f4a3e);
+.lg-toggle:hover {
+  background: var(--accent-primary, #0f4a3e);
+  border-color: var(--accent-primary, #0f4a3e);
   color: #ffffff;
-  border-color: #0f4a3e;
-  box-shadow: 0 4px 16px rgba(11, 59, 50, 0.3);
 }
 
-/* =============================================
-   RESPONSIVE
-============================================= */
-@media screen and (max-width: 950px) {
-  .logos-row-organizers {
-    gap: 32px;
+/* ── Card ── */
+.lg-rows,
+.lg-grid {
+  --lg-gap: 16px;
+  --lg-cols: 5;
+}
+
+.lg-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e3ece8;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(11, 59, 50, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+a.lg-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(29, 158, 117, 0.45);
+  box-shadow: 0 12px 26px rgba(11, 59, 50, 0.1);
+}
+
+.lg-card-tag {
+  padding: 0.7rem 1rem 0;
+  color: #1d9e75;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.lg-card-logo {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+}
+
+.lg-card--tagged .lg-card-logo {
+  height: 96px;
+  padding-top: 0.5rem;
+}
+
+.lg-card-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lg-card-name {
+  min-height: 3.6rem;
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid #edf3f0;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+/* ── Static grid (small categories and "Show all") ── */
+.lg-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--lg-cols), minmax(0, 1fr));
+  gap: var(--lg-gap);
+}
+
+/* ── Marquee rows ── */
+.lg-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-gap);
+  container-type: inline-size;
+}
+
+.lg-marquee {
+  overflow: hidden;
+  padding: 4px 0 6px; /* room for the hover lift/shadow */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
+.lg-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lg-scroll 120s linear infinite;
+}
+
+.lg-marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+.lg-marquee:hover .lg-marquee-track,
+.lg-marquee:focus-within .lg-marquee-track {
+  animation-play-state: paused;
+}
+
+.lg-marquee-track .lg-card {
+  flex: 0 0 auto;
+  width: calc((100cqw - (var(--lg-cols) - 1) * var(--lg-gap)) / var(--lg-cols));
+  margin-right: var(--lg-gap);
+}
+
+@keyframes lg-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* no motion: rows become swipeable strips, the duplicate copy is dropped */
+@media (prefers-reduced-motion: reduce) {
+  .lg-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
-  .logos-row-organizers .logo-card {
-    height: 65px;
+  .lg-marquee-track {
+    animation: none;
   }
-  .logos-row-organizers .logo-card img {
-    max-height: 52px;
-    max-width: 145px;
-  }
-  .logos-row-golden {
-    gap: 20px 24px;
-  }
-  .logos-row-golden .logo-card {
-    flex: 0 0 calc((100% - (2 * 24px)) / 3 - 1px);
-    max-width: calc((100% - (2 * 24px)) / 3 - 1px);
-    height: 65px;
-  }
-  .logos-row-golden .logo-card img {
-    max-height: 52px;
-    max-width: 125px;
-  }
-  .logos-row-bronze {
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  .logos-row-bronze .logo-card img {
-    max-height: 56px;
-    max-width: 140px;
-  }
-  .logos-row-single .logo-card img,
-  .logos-row-vip .logo-card img {
-    max-height: 50px;
-    max-width: 125px;
-  }
-  .logos-grid-official,
-  .logos-grid-multi,
-  .logos-grid-5col {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px 16px;
-  }
-  .logos-grid-official .logo-card,
-  .logos-grid-multi .logo-card,
-  .logos-grid-5col .logo-card {
-    height: 65px;
-  }
-  .logos-grid-official .logo-card img,
-  .logos-grid-multi .logo-card img,
-  .logos-grid-5col .logo-card img {
-    max-height: 52px;
-    max-width: 125px;
+  .lg-marquee-track [aria-hidden='true'] {
+    display: none;
   }
 }
 
-@media screen and (max-width: 600px) {
+@media (max-width: 1000px) {
+  .lg-rows,
+  .lg-grid {
+    --lg-cols: 4;
+  }
+}
+
+@media (max-width: 760px) {
   .logos-section {
-    padding: 40px 0 40px;
+    padding: 3rem 0 3.5rem;
   }
-  .category-title {
-    font-size: 1.35rem;
-    margin-bottom: 1.5rem;
+  .lg-rows,
+  .lg-grid {
+    --lg-cols: 3;
+    --lg-gap: 12px;
   }
-  .logos-category {
-    margin-bottom: 3rem;
+  .lg-card-logo {
+    height: 86px;
+    padding: 0.75rem 0.9rem;
   }
-
-  .logos-row-organizers {
-    gap: 20px;
-  }
-  .logos-row-organizers .logo-card {
-    height: 52px;
-  }
-  .logos-row-organizers .logo-card img {
-    max-height: 42px;
-    max-width: 120px;
-  }
-  .logos-row-bronze {
-    gap: 16px;
-  }
-  .logos-row-bronze .logo-card img {
-    max-height: 44px;
-    max-width: 115px;
-  }
-  .logos-row-golden {
-    gap: 20px 16px;
-  }
-  .logos-row-golden .logo-card {
-    flex: 0 0 calc((100% - 16px) / 2 - 1px);
-    max-width: calc((100% - 16px) / 2 - 1px);
-    height: 52px;
-  }
-  .logos-row-golden .logo-card img {
-    max-height: 42px;
-    max-width: 105px;
-  }
-  .logos-row-single,
-  .logos-row-vip {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .logos-row-single .logo-card,
-  .logos-row-vip .logo-card {
-    height: 52px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-  }
-  .logos-row-single .logo-card a,
-  .logos-row-vip .logo-card a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-  }
-  .logos-row-single .logo-card img,
-  .logos-row-vip .logo-card img {
-    max-height: 44px;
-    max-width: 130px;
-    display: block;
-    margin: 0 auto;
-  }
-  .logos-grid-official,
-  .logos-grid-multi,
-  .logos-grid-5col {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 20px 14px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .logos-grid-official .logo-card,
-  .logos-grid-multi .logo-card,
-  .logos-grid-5col .logo-card {
-    height: 52px;
-    flex: 0 0 calc((100% - 28px) / 3);
-    max-width: 125px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .logos-grid-official .logo-card img,
-  .logos-grid-multi .logo-card img,
-  .logos-grid-5col .logo-card img {
-    max-width: 105px;
-    max-height: 42px;
-    display: block;
-    margin: 0 auto;
+  .lg-card-name {
+    min-height: 3.2rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.74rem;
   }
 }
 
-@media screen and (max-width: 420px) {
-  .logos-grid-official .logo-card,
-  .logos-grid-multi .logo-card,
-  .logos-grid-5col .logo-card {
-    flex: 0 0 calc((100% - 16px) / 2);
-    max-width: 150px;
+@media (max-width: 520px) {
+  .lg-rows {
+    --lg-cols: 2.4; /* a part of the next card peeks out */
+  }
+  .lg-grid {
+    --lg-cols: 2;
+  }
+  .lg-category-title {
+    font-size: 0.9rem;
+  }
+}
+
+/* small static rows (≤ 5 cards) stretch to the full width on desktop; on narrow screens fall back to the grid */
+@media (max-width: 760px) {
+  .lg-grid--static {
+    --lg-cols: 2 !important;
   }
 }

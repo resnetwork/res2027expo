@@ -243,7 +243,12 @@ export const translations = {
       vipLounge: 'VIP LOUNGE SPONSOR',
       officialPartner: 'OFFICIAL PARTNER',
       showMore: 'Показать еще',
-      hide: 'Скрыть'
+      hide: 'Свернуть',
+      showAll: 'Показать все',
+      eyebrow: 'Нам доверяют',
+      headingMain: 'Спасибо спонсорам, партнёрам',
+      headingAccent: 'и участникам RES+ EXPO 2026',
+      special: 'Спонсоры и партнёры спецпроектов'
     },
     partnersInvite: {
       title: 'Наши партнеры приглашают вас',
@@ -580,7 +585,12 @@ export const translations = {
       vipLounge: 'VIP LOUNGE SPONSOR',
       officialPartner: 'OFFICIAL PARTNER',
       showMore: 'Тағы көрсету',
-      hide: 'Жасыру'
+      hide: 'Жасыру',
+      showAll: 'Барлығын көрсету',
+      eyebrow: 'Бізге сенеді',
+      headingMain: 'RES+ EXPO 2026 демеушілеріне,',
+      headingAccent: 'серіктестері мен қатысушыларына рахмет',
+      special: 'Арнайы жобалардың демеушілері мен серіктестері'
     },
     partnersInvite: {
       title: 'Біздің серіктестер сізді шақырады',
@@ -917,7 +927,12 @@ export const translations = {
       vipLounge: 'VIP LOUNGE SPONSOR',
       officialPartner: 'OFFICIAL PARTNER',
       showMore: 'Show more',
-      hide: 'Hide'
+      hide: 'Hide',
+      showAll: 'Show all',
+      eyebrow: 'Trusted by',
+      headingMain: 'Thank you to our 2026',
+      headingAccent: 'sponsors, partners & exhibitors',
+      special: 'Special project sponsors & partners'
     },
     partnersInvite: {
       title: 'Our Partners Invite You',
@@ -1254,7 +1269,12 @@ export const translations = {
       vipLounge: '贵宾休息室赞助商',
       officialPartner: '官方合作伙伴',
       showMore: '查看更多',
-      hide: '收起'
+      hide: '收起',
+      showAll: '查看全部',
+      eyebrow: '值得信赖的合作伙伴',
+      headingMain: '感谢 RES+ EXPO 2026 的',
+      headingAccent: '赞助商、合作伙伴与参展商',
+      special: '专项活动赞助商与合作伙伴'
     },
     partnersInvite: {
       title: '合作伙伴诚挚邀请您',
