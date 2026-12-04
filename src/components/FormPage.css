@@ -154,7 +154,7 @@
 
 .fp-banner-date {
   position: relative;
-  margin: 0.9rem 0 1.4rem;
+  margin: 0.9rem 0 0.2rem;
   color: var(--accent-primary, #0f4a3e);
   font-size: clamp(0.8rem, 1.2vw, 0.95rem);
   font-weight: 800;
@@ -165,35 +165,6 @@
 .fp-banner-date span {
   color: #1d9e75;
   margin: 0 0.35rem;
-}
-
-.fp-banner-orgs {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.1rem;
-}
-
-.fp-banner-orgs-label {
-  width: 100%;
-  color: #5e706b;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.fp-banner-orgs img {
-  height: 40px;
-  width: auto;
-}
-
-.fp-banner-orgs-divider {
-  width: 1px;
-  height: 36px;
-  background: rgba(15, 74, 62, 0.35);
 }
 
 /* ── title + intro ── */
@@ -705,9 +676,6 @@
   }
   .fp-banner {
     padding: 2rem 1rem 1.6rem;
-  }
-  .fp-banner-orgs img {
-    height: 30px;
   }
   .fp-intro {
     padding: 2rem 1.25rem 0.25rem;

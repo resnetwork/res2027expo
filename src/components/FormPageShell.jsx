@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import Footer from './Footer';
 
 // Shared layout of the form pages (Dec 2026, modelled on GITEX "Get involved" pages):
-// slim top bar → light banner (logo, date, organisers) → centered title + intro → white form column → site footer.
+// slim top bar → light banner (logo, date) → centered title + intro → white form column → site footer.
 const LANGS = [
   { code: 'kk', label: 'ҚАЗ' },
   { code: 'ru', label: 'РУС' },
@@ -58,12 +58,6 @@ const FormPageShell = ({ title, intro, backLabel, onBack, onLanguageChange, chil
           <p className="fp-banner-date">
             {t('hero.date')} <span aria-hidden="true">·</span> {t('hero.venue')}
           </p>
-          <div className="fp-banner-orgs">
-            <span className="fp-banner-orgs-label">{t('logos.organizers')}</span>
-            <img src="/logos/organizers/org_0.png" alt="" />
-            <span className="fp-banner-orgs-divider" aria-hidden="true" />
-            <img src="/logos/organizers/org_1.png" alt="IGTIC" />
-          </div>
         </header>
 
         <div className="fp-intro">
