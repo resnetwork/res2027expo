@@ -802,15 +802,10 @@
 
 /* Shared with HeroSection.css: the hero text starts right under the big lockup */
 :root {
-  --hero-lockup-mt: clamp(1.25rem, 3.5vh, 2.25rem);
+  /* lockup sits on the same line as the menu (Dec 2026) */
+  --hero-lockup-mt: 0px;
   /* grows faster than the window so the lockup never runs into the floating menu on small laptops */
-  --hero-lockup-logo: clamp(60px, calc(11.4vw - 67px), 100px);
-}
-
-@media (max-height: 780px) {
-  :root {
-    --hero-lockup-mt: clamp(0.75rem, 2.5vh, 1.5rem);
-  }
+  --hero-lockup-logo: clamp(62px, calc(13vw - 86px), 104px);
 }
 
 
@@ -839,10 +834,12 @@
     position: relative;
   }
 
+  /* …vertically centred on the big lockup, so logo + date and the menu read as one line */
   .header--top .header-right {
     position: absolute;
-    top: 0;
+    top: calc((var(--hero-lockup-logo) - 2.6rem) / 2);
     right: 1.5rem;
+    padding-top: 0;
   }
 }
 

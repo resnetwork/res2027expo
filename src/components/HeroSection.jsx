@@ -196,13 +196,6 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
               {t('hero.venue')}
             </p>
 
-            {/* Partner logos, like "Hosted by / In partnership with" on gitexcac.com (no captions) */}
-            <div className="gx-logos">
-              <img src="/hero-logos/kazakhstan-emblem.png" alt="Государственный герб Республики Казахстан" className="gx-logo-emblem" />
-              <img src="/hero-logos/un-emblem.png" alt="Организация Объединённых Наций" className="gx-logo-un" />
-              <img src="/hero-logos/igtic.png" alt="IGTIC" className="gx-logo-igtic" />
-            </div>
-
             <div className="gx-actions">
               <button
                 className="gx-btn gx-btn-primary"
