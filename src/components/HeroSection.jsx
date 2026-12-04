@@ -196,6 +196,9 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
               {t('hero.venue')}
             </p>
 
+            {/* flexible gap: moves the buttons + countdown down on tall screens (capped in CSS) */}
+            <span className="gx-spacer" aria-hidden="true" />
+
             <div className="gx-actions">
               <button
                 className="gx-btn gx-btn-primary"
