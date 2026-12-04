@@ -328,7 +328,8 @@ const PAGE_TRANSLATIONS = {
   }
 };
 
-const ParticipationPage = ({ onBackToHome, initialArea = '' }) => {
+// initialRole: which participation type is pre-selected ('stand' by default, 'speaker' from the Speakers block)
+const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stand' }) => {
   const { language, setLanguage } = useLanguage();
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
@@ -371,7 +372,7 @@ const ParticipationPage = ({ onBackToHome, initialArea = '' }) => {
       jobTitle: '',
       email: '',
       phone: '',
-      roles: ['stand'], // Using stable role IDs
+      roles: [initialRole || 'stand'], // Using stable role IDs
       otherRole: '',
       // If Exhibitor
       standArea: initialArea || areaFromUrl,

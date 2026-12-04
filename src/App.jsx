@@ -8,8 +8,6 @@ import DealsSection from './components/DealsSection';
 import ThematicZones from './components/ThematicZones';
 import PastEventSection from './components/PastEventSection';
 import SpeakersSection from './components/SpeakersSection';
-import WhyParticipate from './components/WhyParticipate';
-import WaysToParticipate from './components/WaysToParticipate';
 import ReviewsSection from './components/ReviewsSection';
 import PartnersInvite from './components/PartnersInvite';
 import StartupCompetitionSection from './components/StartupCompetitionSection';
@@ -22,7 +20,6 @@ import VisitorRegistrationModal from './components/VisitorRegistrationModal';
 
 import PolicyPage from './components/PolicyPage';
 import OfertaPage from './components/OfertaPage';
-import LocationSection from './components/LocationSection';
 import GalleryPage from './components/GalleryPage';
 import { useLanguage } from './contexts/LanguageContext';
 
@@ -31,6 +28,7 @@ function App() {
   const [isStandPage, setIsStandPage] = useState(false);
   const [isGalleryPage, setIsGalleryPage] = useState(false);
   const [standArea, setStandArea] = useState('');
+  const [participationRole, setParticipationRole] = useState('stand');
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
   
   const currentPath = window.location.pathname;
@@ -51,8 +49,9 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenStand = (area = '') => {
-    if (area) setStandArea(area);
+  const handleOpenStand = (area = '', role = 'stand') => {
+    if (typeof area === 'string' && area) setStandArea(area);
+    setParticipationRole(role);
     setIsStandPage(true);
     setIsGalleryPage(false);
     setIsVisitorModalOpen(false);
@@ -246,6 +245,7 @@ function App() {
         <ParticipationPage
           onBackToHome={handleCloseStand}
           initialArea={standArea}
+          initialRole={participationRole}
         />
         <VisitorRegistrationModal
           isOpen={isVisitorModalOpen}
@@ -275,16 +275,13 @@ function App() {
         <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />
         <ThematicZones onOpenStand={handleOpenStand} />
-        <SpeakersSection />
-        <WhyParticipate />
+        <SpeakersSection onBecomeSpeaker={() => handleOpenStand('', 'speaker')} />
         <ReviewsSection />
-        <WaysToParticipate />
         <BadgeSection />
         <PartnersInvite />
         <StartupCompetitionSection onOpenStand={handleOpenStand} />
         <LogosSection />
         <NewsSection />
-        <LocationSection />
       </main>
       <Footer
         onOpenModal={handleOpenStand}

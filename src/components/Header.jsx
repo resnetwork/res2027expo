@@ -105,7 +105,6 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
       label: t('nav.exhibitors'),
       items: [
         { label: t('nav.bookStand'), action: 'stand' },
-        { label: t('nav.participate'), href: '/#participate' },
         { label: t('nav.startup'), href: '/#startup-competition' },
         { label: t('nav.partnersList'), href: '/#logos' },
         { label: t('nav.reviews'), href: '/#reviews' },
@@ -115,7 +114,6 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
       label: t('nav.visitors'),
       items: [
         { label: t('nav.register'), action: 'visitor' },
-        { label: t('nav.location'), href: '/#location' },
       ],
     },
   ];

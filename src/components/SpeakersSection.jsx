@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import './SpeakersSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -90,71 +91,103 @@ const speakers = [
   }
 ];
 
-const SpeakersSection = () => {
-  const [showAll, setShowAll] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+// Speakers (Dec 2026, GITEX-like, in RES style): left two-tone heading + arrows, a scrollable row of
+// portrait cards — photo, vertical country/organisation tag, slanted green panel with name and role —
+// "All speakers" (expands into a grid) and "Become a speaker" (participation form with the speaker type).
+const SpeakersSection = ({ onBecomeSpeaker }) => {
   const { t } = useLanguage();
-  
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const [showAll, setShowAll] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const trackRef = useRef(null);
 
-  const initialCount = isMobile ? 4 : 10;
-  const displayedSpeakers = showAll ? speakers : speakers.slice(0, initialCount);
+  const names = t('speakers.names');
+  const roles = t('speakers.roles');
+  const tags = t('speakers.tags');
+
+  const updateEdges = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setEdges({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    });
+  };
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return undefined;
+    updateEdges();
+    el.addEventListener('scroll', updateEdges, { passive: true });
+    window.addEventListener('resize', updateEdges);
+    return () => {
+      el.removeEventListener('scroll', updateEdges);
+      window.removeEventListener('resize', updateEdges);
+    };
+  }, [showAll]);
+
+  const scrollByCards = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector('.spk-card');
+    const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth * 0.8;
+    const max = el.scrollWidth - el.clientWidth;
+    const target = Math.max(0, Math.min(max, Math.round(el.scrollLeft + dir * step)));
+    el.scrollTo({ left: target, behavior: 'smooth' });
+  };
 
   return (
-    <section className="speakers-section bg-white section-padding" id="speakers">
+    <section className="spk-section" id="speakers">
       <div className="container">
-        <div className="section-header text-center" style={{ marginBottom: '3rem' }}>
-          <h2 className="section-title">{t('speakers.title')}</h2>
-          <p className="section-subtitle" style={{ color: 'var(--text-muted)' }}>
-            {t('speakers.subtitle')}
-          </p>
+        <div className="spk-head">
+          <h2 className="stats-heading spk-heading">
+            <span>{t('speakers.headingMain')}</span>{' '}
+            <span className="stats-heading-accent">{t('speakers.headingAccent')}</span>
+          </h2>
+          {!showAll && (
+            <div className="spk-arrows">
+              <button type="button" className="spk-arrow" onClick={() => scrollByCards(-1)} disabled={edges.start} aria-label={t('speakers.prev')}>
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button type="button" className="spk-arrow" onClick={() => scrollByCards(1)} disabled={edges.end} aria-label={t('speakers.next')}>
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="speakers-grid">
-          {displayedSpeakers.map((speaker, idx) => {
-            const roles = t('speakers.roles');
-            const names = t('speakers.names');
-            const roleText = Array.isArray(roles) ? roles[idx] : speaker.title;
-            const nameText = Array.isArray(names) ? names[idx] : speaker.name;
+        <div className={showAll ? 'spk-grid' : 'spk-track'} ref={trackRef}>
+          {speakers.map((speaker, idx) => {
+            const name = Array.isArray(names) ? names[idx] : speaker.name;
+            const role = Array.isArray(roles) ? roles[idx] : speaker.title;
+            const tag = Array.isArray(tags) ? tags[idx] : '';
             return (
-              <div className="speaker-card" key={idx}>
-                <div className="speaker-image-wrapper">
-                  <img src={speaker.image} alt={nameText} className="speaker-image" />
+              <article className="spk-card" key={speaker.image}>
+                <img src={speaker.image} alt={name} className="spk-photo" loading="lazy" decoding="async" />
+                {tag && <span className="spk-tag">{tag}</span>}
+                <div className="spk-info">
+                  <h3 className="spk-name">{name}</h3>
+                  <p className="spk-role">{role}</p>
                 </div>
-                <div className="speaker-info">
-                  <h4 className="speaker-name">{nameText}</h4>
-                  <p className="speaker-title">{roleText}</p>
-                </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        <div className="speakers-action">
-          {!showAll ? (
-            <button 
-              className="btn btn-outline" 
-              onClick={() => setShowAll(true)}
-            >
-              {t('speakers.showAll')}
-            </button>
-          ) : (
-            <button 
-              className="btn btn-outline" 
-              onClick={() => {
-                setShowAll(false);
-                // Optionally scroll back to the top of the speakers section
-                document.getElementById('speakers')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              {t('speakers.hide')}
-            </button>
-          )}
+        <div className="spk-actions">
+          <button
+            type="button"
+            className="deals-btn deals-btn-secondary"
+            onClick={() => {
+              if (showAll) document.getElementById('speakers')?.scrollIntoView({ behavior: 'smooth' });
+              setShowAll(!showAll);
+            }}
+          >
+            {showAll ? t('speakers.hideBtn') : t('speakers.allBtn')}
+          </button>
+          <button type="button" className="deals-btn deals-btn-primary" onClick={() => onBecomeSpeaker?.()}>
+            {t('speakers.becomeBtn')}
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>
