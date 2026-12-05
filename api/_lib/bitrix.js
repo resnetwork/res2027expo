@@ -3,7 +3,7 @@
 //
 // The incoming-webhook URL contains a token: it lives ONLY in the server env var
 // BITRIX_WEBHOOK_URL and must never be logged, returned to the client or committed.
-import { escapeHtml, maskEmail } from './security.js';
+import { maskEmail } from './security.js';
 import { isTestLead, utmText } from './lead.js';
 
 const ORIGINATOR_ID = 'res-expo.com';
@@ -176,9 +176,10 @@ export function industryId(thematics) {
   return '';
 }
 
-// User text goes into CRM fields that Bitrix renders: neutralise BB-codes and HTML.
+// User text goes into CRM fields that Bitrix renders: neutralise BB-codes and HTML tags.
+// '&' stays as is: Bitrix turns COMMENTS into BB-code and would keep '&amp;' inside links.
 const plain = (v) => String(v ?? '').replace(/\[/g, '(').replace(/\]/g, ')');
-const html = (v) => escapeHtml(plain(v));
+const html = (v) => plain(v).replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const orDash = (v) => (v === undefined || v === null || String(v).trim() === '' ? '—' : String(v));
 
 function almatyTime(iso) {
