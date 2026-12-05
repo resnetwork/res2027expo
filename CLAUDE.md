@@ -15,7 +15,8 @@
 - **Формы:** `src/components/ParticipationPage.jsx` (заявка участника/экспонента) и
   `src/components/VisitorRegistrationModal.jsx` (регистрация посетителя). `BookingModal.jsx` не используется.
 - **Бэкенд:** Vercel serverless функции
-  - `api/submit-lead.js` → Telegram-бот + Google Таблица заявок;
+  - `api/submit-lead.js` → Telegram-бот + Google Таблица заявок, затем в фоне Bitrix24 (см. раздел «Bitrix24»);
+  - `api/bitrix-retry.js` → повтор отправки в Bitrix, вызывает только Apps Script заявок (по `WEBHOOK_SECRET`);
   - `api/submit-visitor.js` → Google Таблица посетителей;
   - `api/_lib/security.js` — общие проверки (папка `_lib` не публикуется как маршрут).
 - **Хранилище:** Google Таблицы через веб-приложения Apps Script. Код скриптов лежит в репо:
@@ -43,8 +44,31 @@
 | `VISITOR_GOOGLE_SCRIPT_URL` | URL веб-приложения Apps Script посетителей |
 | `WEBHOOK_SECRET` | Общий секрет. Тот же самый должен быть в Script Properties **обоих** Apps Script (`WEBHOOK_SECRET`) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Уведомления о заявках участников |
+| `BITRIX_WEBHOOK_URL` | Входящий вебхук Bitrix24 (`https://resexpo.bitrix24.kz/rest/<user>/<token>/`, права только crm). Секрет: только здесь и в `.env.local`, нигде больше |
 
 После изменения переменной в Vercel нужен Redeploy. Значение секрета Vercel повторно не показывает.
+
+## Bitrix24 (заявки участников, ТЗ v1.0 от 05.12.2026, утверждено Ботой)
+
+- Только `submit-lead`. Посетители (`submit-visitor`) в Bitrix НЕ отправляются — решение Боты.
+- Порядок: таблица + Telegram → ответ пользователю → в фоне (`waitUntil`) `api/_lib/bitrix.js`:
+  поиск контакта по email, затем по телефону → компания (у контакта / по точному названию / по email /
+  создать) → открытая сделка воронки 5 у контакта, иначе у его компании → **комментарий в таймлайн**
+  (коллега привязывается к сделке) — иначе новая сделка `C5:NEW`. Менеджер не назначается.
+- Без дублей: `ORIGINATOR_ID=res-expo.com` + `ORIGIN_ID=originId` (`lead-<unix>-<hex>`); при повторе
+  проверяется и сделка, и комментарий с этим id.
+- Ответ формы от Bitrix не зависит. Если не дошло ни в таблицу, ни в Telegram — сервер ждёт Bitrix.
+- Повторы (вариант Б): колонки 19–27 таблицы («ID заявки», «Bitrix: статус/результат/попыток/…»).
+  Триггер Apps Script `retryBitrixLeads` (раз в 5 мин, ставится функцией `setupBitrixRetry`) вызывает
+  `/api/bitrix-retry`: до 3 повторов (~1/5/15 мин), потом одно письмо на office@res-expo.com
+  (свойство скрипта `NOTIFY_EMAIL` меняет адрес, `RETRY_URL` — адрес эндпоинта). Постоянные ошибки
+  (права, неверный вебхук, 400/401/403/404) — письмо сразу, без повторов.
+- Тест: имя или компания начинается с `TEST`/`ТЕСТ` → сделка `TEST: …`. В комментарии тестовой заявки
+  `BITRIX_FAIL` — имитация временной ошибки, `BITRIX_FAIL_PERMANENT` — постоянной (для проверки писем).
+  Тестовые сделки/контакты/строки удаляет только Бота.
+- Коды полей — в `api/_lib/bitrix.js`. Сверка с порталом (только чтение): `node scripts/bitrix-check.mjs`
+  (берёт `BITRIX_WEBHOOK_URL` из `.env.local`).
+- Форма шлёт `lang`, `pageUrl`, `utm` (UTM запоминаются на вкладку в `src/utils/utm.js`).
 
 ## Защита (аудит и исправления, ноябрь 2026, коммит `0b80c81`)
 
@@ -56,7 +80,7 @@
   проверка email/телефона (телефон мягко: 5–20 цифр), скрытое поле-ловушка `hpField` (бот получает
   фальшивый «успех»), rate limit 20 запросов / 10 мин на IP (в памяти инстанса), CORS только для
   `res-expo.com`, `www.res-expo.com` и старых `res2027expo.kz`, `www.res2027expo.kz`.
-- `submit-lead` отвечает 200, если заявка дошла хотя бы в Telegram ИЛИ в таблицу; 502 — если никуда.
+- `submit-lead` отвечает 200, если заявка дошла хотя бы в Telegram ИЛИ в таблицу (ИЛИ в Bitrix); 502 — если никуда.
   `submit-visitor` — 200 только при подтверждённой записи в таблицу. Поэтому 200 у заявки участника
   не доказывает запись в таблицу — проверять таблицу глазами.
 - Заголовки: `frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`, `nosniff`, `Referrer-Policy`,

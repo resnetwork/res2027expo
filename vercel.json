@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/submit-lead.js": { "maxDuration": 60 },
+    "api/bitrix-retry.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",

@@ -4,6 +4,7 @@ import './ParticipationPage.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import Footer from './Footer';
 import TelegramCommunityInvite from './TelegramCommunityInvite';
+import { getUtm } from '../utils/utm';
 
 const PAGE_TRANSLATIONS = {
   ru: {
@@ -506,7 +507,11 @@ const ParticipationPage = ({ onBackToHome, initialArea = '' }) => {
       sideEvents: sideEventsCompiled,
       comment: formData.comment,
       agreementNewsletter: formData.agreementNewsletter,
-      hpField: formData.hpField
+      hpField: formData.hpField,
+      // For the CRM (Bitrix24): form language, page and campaign tags
+      lang: currentLang,
+      pageUrl: window.location.href,
+      utm: getUtm()
     };
 
     try {
