@@ -98,10 +98,16 @@ const bad = (msg) => {
 };
 const good = (msg) => console.log(`  ✓ ${msg}`);
 
-const scopes = await call('scope');
-console.log(`Права вебхука: ${Array.isArray(scopes) ? scopes.join(', ') : scopes}`);
-if (Array.isArray(scopes) && !scopes.includes('crm')) bad('у вебхука нет права crm');
-if (Array.isArray(scopes) && scopes.some((s) => s !== 'crm')) console.log('  ! по ТЗ нужны только права crm');
+const scopes = ((await call('scope')) || []).filter(Boolean);
+console.log(`Права вебхука: ${scopes.length ? scopes.join(', ') : 'никаких'}`);
+if (scopes.some((s) => s !== 'crm')) console.log('  ! по ТЗ нужны только права crm');
+if (!scopes.includes('crm')) {
+  bad('у вебхука нет права crm: в настройках вебхука отметить «CRM (crm)» и сохранить');
+} else {
+  await checkPortal();
+}
+
+async function checkPortal() {
 
 for (const [entity, { method, fields }] of Object.entries(EXPECT)) {
   console.log(`\n${entity}:`);
@@ -144,6 +150,7 @@ for (const id of ['C5:NEW', 'C5:WON', 'C5:LOSE']) {
   else bad(`стадии ${id} нет в воронке 5`);
 }
 console.log(`  всего стадий в воронке 5: ${stageIds.size}`);
+}
 
 console.log(problems ? `\nНайдено расхождений: ${problems}` : '\nВсё совпадает с ТЗ.');
-process.exit(problems ? 2 : 0);
+process.exitCode = problems ? 2 : 0;
