@@ -19,10 +19,10 @@ const LANGS = ['ru', 'en', 'kk', 'zh'];
 const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ', zh: 'zh_CN' };
 const META = {
   policy: {
-    ru: ['Политика конфиденциальности — RES+ EXPO 2027', 'Политика конфиденциальности и обработки персональных данных ТОО «BUSINESSFIRST»: сайт res-expo.com, платформа businessfirst.app, WhatsApp +7 775 026 66 88. Порядок удаления данных.'],
-    en: ['Privacy Policy — RES+ EXPO 2027', 'Privacy Policy of BUSINESSFIRST LLP: res-expo.com, businessfirst.app and WhatsApp +7 775 026 66 88. How to request deletion of your data.'],
-    kk: ['Құпиялылық саясаты — RES+ EXPO 2027', '«BUSINESSFIRST» ЖШС құпиялылық және дербес деректерді өңдеу саясаты: res-expo.com, businessfirst.app, WhatsApp +7 775 026 66 88.'],
-    zh: ['隐私政策 — RES+ EXPO 2027', 'BUSINESSFIRST LLP 隐私政策：res-expo.com、businessfirst.app 及 WhatsApp +7 775 026 66 88，含数据删除说明。'],
+    ru: ['Политика конфиденциальности — RES+ EXPO 2027', 'Политика конфиденциальности и обработки персональных данных ТОО «BUSINESSFIRST»: сайт res-expo.com, WhatsApp +7 775 026 66 88, электронная почта. Порядок удаления данных.'],
+    en: ['Privacy Policy — RES+ EXPO 2027', 'Privacy Policy of BUSINESSFIRST LLP: res-expo.com, WhatsApp +7 775 026 66 88 and e-mail. How to request deletion of your data.'],
+    kk: ['Құпиялылық саясаты — RES+ EXPO 2027', '«BUSINESSFIRST» ЖШС құпиялылық және дербес деректерді өңдеу саясаты: res-expo.com, WhatsApp +7 775 026 66 88, электрондық пошта.'],
+    zh: ['隐私政策 — RES+ EXPO 2027', 'BUSINESSFIRST LLP 隐私政策：res-expo.com、WhatsApp +7 775 026 66 88 及电子邮件，含数据删除说明。'],
   },
   oferta: {
     ru: ['Публичная оферта — RES+ EXPO 2027', 'Публичная оферта ТОО «BUSINESSFIRST» на приобретение билетов на выставку RES+ EXPO 2027.'],

@@ -15,6 +15,8 @@
   Политика и оферта: `PolicyPage{RU,KK,EN,ZH}.jsx`, `OfertaPage{…}.jsx` (редакция 06.12.2026, задание —
   `businessfirst/docs/site-policy-oferta-prompt.md`). Адреса `/policy`, `/oferta` + `/{en|kk|zh|ru}/policy|oferta`
   (язык из адреса). Якорь `/policy#delete` — инструкция по удалению данных для Meta (WhatsApp Business).
+  Политика сайта = сайт + WhatsApp + почта. Данные кабинета businessfirst.app (сотрудники, ИИН монтажников, транспорт)
+  — в отдельной политике платформы https://businessfirst.app/privacy (п. 2.6 и 6.5 ссылаются на неё). Почта для запросов — office@res-expo.com.
   Реквизиты ТОО (Сығанақ 47, н.п. 157) — в оферте, политике и строке `footer.requisites` в подвале: менять везде сразу.
   Для робота Meta: `npm run build` после сборки делает готовые HTML (`src/prerender.jsx` + `scripts/prerender.mjs`
   → `dist/policy.html`, `dist/en/policy.html`, … 8 шт.) с полным текстом и своими title/canonical/hreflang;

@@ -34,8 +34,8 @@ const PolicyPage = ({ onOpenModal }) => {
             </p>
 
             <h3 style={h3Style}>1. TERMS</h3>
-            <p>1.1. Services — the website <A href="https://res-expo.com/" />, the platform <A href="https://businessfirst.app/" /> (including subdomains, in particular the exhibitor's personal account), as well as correspondence with the Operator via WhatsApp at +7 775 026 66 88 and by e-mail.<br/>
-              All exclusive rights to the website, the platform and their individual elements (including software and design) belong to the Operator in full. The transfer of exclusive rights to the User is not the subject of this Policy.<br/>
+            <p>1.1. Services — the website <A href="https://res-expo.com/" />, as well as correspondence with the Operator via WhatsApp at +7 775 026 66 88 and by e-mail.<br/>
+              All exclusive rights to the website and its individual elements (including software and design) belong to the Operator in full. The transfer of exclusive rights to the User is not the subject of this Policy.<br/>
               1.2. User — a person using the Services.<br/>
               1.3. Legislation — the current legislation of the Republic of Kazakhstan.<br/>
               1.4. Law — Law of the Republic of Kazakhstan No. 94-V of May 21, 2013 "On Personal Data and Their Protection".<br/>
@@ -55,8 +55,7 @@ const PolicyPage = ({ onOpenModal }) => {
               2.2.4 sending the User advertising materials, information and requests;<br/>
               2.2.5 conducting statistical and other research;<br/>
               2.2.6 preparing commercial proposals, contracts, invoices and other documents related to participation in the exhibition;<br/>
-              2.2.7 responding to enquiries, including via WhatsApp, and sending notifications about bookings, payment deadlines and preparation for the exhibition;<br/>
-              2.2.8 issuing passes and lists for the exhibition venue.<br/>
+              2.2.7 responding to enquiries, including via WhatsApp, and sending notifications about bookings, payment deadlines and preparation for the exhibition.<br/>
               2.3. The Operator processes, among others, the following data:<br/>
               2.3.1 surname, first name and patronymic;<br/>
               2.3.2 e-mail address;<br/>
@@ -64,10 +63,10 @@ const PolicyPage = ({ onOpenModal }) => {
               2.3.4 name, BIN/registration number, address and bank details of the organization the User represents; full name, position and basis of authority of the signatory;<br/>
               2.3.5 data required to prepare contracts, invoices and documents on participation in the exhibition;<br/>
               2.3.6 when corresponding via WhatsApp: phone number, WhatsApp profile name, message content and files sent (documents, photos, voice messages);<br/>
-              2.3.7 data of the exhibitor's employees and representatives provided by the User for badges, passes and build-up lists: full name, position, IIN or identity document number. The User confirms that they have obtained these persons' consent to the transfer of their data to the Operator;<br/>
-              2.3.8 technical data: IP address, browser information, cookies required for the Services to work and for logging in to the personal account.<br/>
-              2.4. The User may not enter personal data of third parties in the Services (except when representing the interests of such persons with documentary evidence of their consent, and except for the case in clause 2.3.7).<br/>
-              2.5. The website res-expo.com uses cookies, including the LinkedIn Insight Tag analytics tool, to measure advertising effectiveness. The User can disable or delete cookies in their browser settings; some features of the Services may then not work correctly.
+              2.3.7 technical data: IP address, browser information, cookies required for the Services to work.<br/>
+              2.4. The User may not enter personal data of third parties in the Services (except when representing the interests of such persons with documentary evidence of their consent).<br/>
+              2.5. The website res-expo.com uses cookies, including the LinkedIn Insight Tag analytics tool, to measure advertising effectiveness. The User can disable or delete cookies in their browser settings; some features of the Services may then not work correctly.<br/>
+              2.6. Data that an exhibitor enters in the personal account and on the exhibition portal on the businessfirst.app platform (application, company details, contracts and invoices, stand staff, build-up workers, transport) is processed in accordance with the platform's Privacy Policy: <A href="https://businessfirst.app/privacy" />.
             </p>
 
             <h3 style={h3Style}>3. WHATSAPP CORRESPONDENCE AND THE AUTOMATED ASSISTANT</h3>
@@ -93,22 +92,21 @@ const PolicyPage = ({ onOpenModal }) => {
               — Bitrix24 (CRM system) — recording applications and working with exhibitors;<br/>
               — Telegram — notifying the Operator's staff of new applications;<br/>
               — LinkedIn — analytics and measuring advertising effectiveness (clause 2.5);<br/>
-              — the exhibition venue administration (IEC "EXPO", Astana) — lists for passes, badges and build-up;<br/>
               — banks and payment institutions — processing payments.<br/>
               4.6. The Operator carries out automated processing of Personal Data and Data.
             </p>
 
             <h3 style={h3Style}>5. RETENTION PERIOD</h3>
             <p>5.1. Personal Data is stored for as long as necessary for the purposes of processing, but no longer than 3 (three) years after the end of the last exhibition in which the User participated (if the User did not participate in an exhibition — after the User's last contact with the Operator), unless a longer period is required by the legislation of the Republic of Kazakhstan (for example, for accounting documents and contracts).<br/>
-              5.2. Data of the exhibitor's employees and representatives (clause 2.3.7) is stored within the general retention period specified in clause 5.1.<br/>
-              5.3. After the retention period expires, Personal Data is destroyed or anonymized.
+              5.2. After the retention period expires, Personal Data is destroyed or anonymized.
             </p>
 
             <h3 id="delete" style={h3Style}>6. USER RIGHTS AND DATA DELETION</h3>
             <p>6.1. The User has the right to request information about their personal data, its correction, blocking or deletion, and to withdraw consent to processing.<br/>
               6.2. To do so, send a request to <A href="mailto:office@res-expo.com">office@res-expo.com</A> with the subject "Personal data", stating the name, phone number and/or e-mail address used when contacting the Operator.<br/>
               6.3. The Operator responds to the request within the time limits established by the Law.<br/>
-              6.4. Upon deletion, WhatsApp correspondence and personal account data are deleted from the Operator's systems, except for information that the Operator is required to keep by law (contracts, invoices, payment documents).
+              6.4. Upon deletion, WhatsApp correspondence and other data are deleted from the Operator's systems, except for information that the Operator is required to keep by law (contracts, invoices, payment documents). Deleted data may remain in backup copies until they are overwritten on schedule.<br/>
+              6.5. The procedure for deleting personal account data on the businessfirst.app platform is described in the platform's Privacy Policy: <A href="https://businessfirst.app/privacy" />.
             </p>
 
             <h3 style={h3Style}>7. PERSONAL DATA PROTECTION</h3>
