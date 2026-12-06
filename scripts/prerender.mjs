@@ -1,6 +1,7 @@
 // После `vite build`: кладёт в dist готовые HTML-страницы политики и оферты на 4 языках
 // (dist/policy.html, dist/en/policy.html, …). Vercel отдаёт их по адресам /policy, /en/policy
-// (cleanUrls в vercel.json) раньше общего правила «всё → index.html». Робот Meta видит текст
+// (8 отдельных rewrites в vercel.json стоят раньше общего правила «всё → index.html»;
+// cleanUrls не использовать — с ним общее правило перестаёт работать и /gallery отдаёт 404). Робот Meta видит текст
 // сразу, без JavaScript; у людей сайт после загрузки работает как обычно.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';

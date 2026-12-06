@@ -18,7 +18,8 @@
   Реквизиты ТОО (Сығанақ 47, н.п. 157) — в оферте, политике и строке `footer.requisites` в подвале: менять везде сразу.
   Для робота Meta: `npm run build` после сборки делает готовые HTML (`src/prerender.jsx` + `scripts/prerender.mjs`
   → `dist/policy.html`, `dist/en/policy.html`, … 8 шт.) с полным текстом и своими title/canonical/hreflang;
-  Vercel отдаёт их по `/policy` и т.д. благодаря `cleanUrls` в `vercel.json` (там же `buildCommand`).
+  Vercel отдаёт их по `/policy` и т.д. через 8 явных rewrites в `vercel.json` (там же `buildCommand`).
+  `cleanUrls` НЕ включать: с ним правило «всё → /index.html» ломается (`/gallery` → 404, проверено на preview).
 - **Формы:** `src/components/ParticipationPage.jsx` (заявка участника/экспонента) и
   `src/components/VisitorRegistrationModal.jsx` (регистрация посетителя). `BookingModal.jsx` не используется.
 - **Бэкенд:** Vercel serverless функции
