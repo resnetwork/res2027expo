@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
   "functions": {
     "api/submit-lead.js": { "maxDuration": 60 },
     "api/bitrix-retry.js": { "maxDuration": 60 }

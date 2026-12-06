@@ -221,7 +221,8 @@ export const translations = {
       oferta: 'Договор оферты',
       up: 'наверх ↑',
       date: '5-7 мая, 2027',
-      location: 'Астана, МВЦ "EXPO"'
+      location: 'Астана, МВЦ "EXPO"',
+      requisites: 'ТОО «BUSINESSFIRST» · БИН 250740000431 · г. Астана, район Есиль, ул. Сығанақ, 47, н.п. 157'
     },
     bookingModal: {
       title: 'Оставьте заявку',
@@ -504,7 +505,8 @@ export const translations = {
       oferta: 'Оферта шарты',
       up: 'Жоғарыға',
       date: '5-7 мамыр, 2027 жыл',
-      location: 'Астана, "EXPO" ХКО'
+      location: 'Астана, "EXPO" ХКО',
+      requisites: '«BUSINESSFIRST» ЖШС · БСН 250740000431 · Астана қ., Есіл ауданы, Сығанақ көшесі, 47-ғимарат, 157 тұрғын емес үй-жай'
     },
     bookingModal: {
       title: 'Өтініш қалдырыңыз',
@@ -787,7 +789,8 @@ export const translations = {
       oferta: 'Offer agreement',
       up: 'Up ↑',
       date: 'May 5-7, 2027',
-      location: 'Astana, IEC "EXPO"'
+      location: 'Astana, IEC "EXPO"',
+      requisites: 'BUSINESSFIRST LLP · BIN 250740000431 · Astana, Yesil district, Syganak St. 47, non-residential premises 157'
     },
     bookingModal: {
       title: 'Leave a Request',
@@ -1070,7 +1073,8 @@ export const translations = {
       oferta: '公开要约合同',
       up: '返回顶部 ↑',
       date: '2027年5月5日至7日',
-      location: '阿斯塔纳，IEC “EXPO” 国际会展中心'
+      location: '阿斯塔纳，IEC “EXPO” 国际会展中心',
+      requisites: 'BUSINESSFIRST LLP · BIN 250740000431 · 阿斯塔纳市叶西尔区瑟格纳克街47号，157号非住宅用房'
     },
     bookingModal: {
       title: '提交参会意向',

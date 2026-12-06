@@ -12,6 +12,13 @@
 - **Фронтенд:** React 19 + Vite 8, SPA без роутера. Навигация через `#hash` и `?query` в `src/App.jsx`
   (`#bookstand{ru|kk|en|zh}`, `#registration…`, `#gallery…`, пути `/policy`, `/oferta`, `/gallery`, `/bookstand`).
   4 языка: `src/contexts/LanguageContext.jsx`, тексты в `src/locales/translations.js` и внутри компонентов.
+  Политика и оферта: `PolicyPage{RU,KK,EN,ZH}.jsx`, `OfertaPage{…}.jsx` (редакция 06.12.2026, задание —
+  `businessfirst/docs/site-policy-oferta-prompt.md`). Адреса `/policy`, `/oferta` + `/{en|kk|zh|ru}/policy|oferta`
+  (язык из адреса). Якорь `/policy#delete` — инструкция по удалению данных для Meta (WhatsApp Business).
+  Реквизиты ТОО (Сығанақ 47, н.п. 157) — в оферте, политике и строке `footer.requisites` в подвале: менять везде сразу.
+  Для робота Meta: `npm run build` после сборки делает готовые HTML (`src/prerender.jsx` + `scripts/prerender.mjs`
+  → `dist/policy.html`, `dist/en/policy.html`, … 8 шт.) с полным текстом и своими title/canonical/hreflang;
+  Vercel отдаёт их по `/policy` и т.д. благодаря `cleanUrls` в `vercel.json` (там же `buildCommand`).
 - **Формы:** `src/components/ParticipationPage.jsx` (заявка участника/экспонента) и
   `src/components/VisitorRegistrationModal.jsx` (регистрация посетителя). `BookingModal.jsx` не используется.
 - **Бэкенд:** Vercel serverless функции

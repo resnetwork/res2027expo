@@ -32,7 +32,18 @@ function App() {
   const [standArea, setStandArea] = useState('');
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
   
-  const currentPath = window.location.pathname;
+  // /en/policy, /kk/oferta … — те же страницы, язык берётся из адреса (см. LanguageContext)
+  const langPageMatch = window.location.pathname.match(/^\/(ru|kk|en|zh)\/(policy|oferta)\/?$/);
+  const currentPath = langPageMatch ? `/${langPageMatch[2]}` : window.location.pathname;
+
+  // Если на /en/policy переключили язык — адрес меняется вместе с ним (ru → /policy)
+  useEffect(() => {
+    const m = window.location.pathname.match(/^\/(ru|kk|en|zh)\/(policy|oferta)\/?$/);
+    if (m && m[1] !== language) {
+      const next = language === 'ru' ? `/${m[2]}` : `/${language}/${m[2]}`;
+      window.history.replaceState(null, '', next + window.location.search + window.location.hash);
+    }
+  }, [language]);
 
   const handleOpenGallery = () => {
     setIsGalleryPage(true);

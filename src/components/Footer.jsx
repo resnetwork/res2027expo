@@ -4,7 +4,8 @@ import './Footer.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const docPrefix = language === 'ru' ? '' : `/${language}`;
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -57,11 +58,12 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
         
         <div className="footer-ws-bottom">
           <div className="footer-ws-links">
-            <a href="/policy">{t('footer.privacy')}</a>
-            <a href="/oferta">{t('footer.oferta')}</a>
+            <a href={`${docPrefix}/policy`}>{t('footer.privacy')}</a>
+            <a href={`${docPrefix}/oferta`}>{t('footer.oferta')}</a>
           </div>
           <button className="footer-ws-up" onClick={scrollToTop}>{t('footer.up')}</button>
         </div>
+        <p className="footer-ws-requisites">{t('footer.requisites')}</p>
       </div>
     </footer>
   );
