@@ -7,7 +7,9 @@ import SOCIAL_LINKS from '../data/socialLinks';
 // Footer (Dec 2026, modelled on gitexcac.com): brand column (logo, date, CTAs, socials) ·
 // quick links · "contact us" pairs (inquiry type → e-mail) · bottom bar with copyright and policies.
 const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  // Policy / offer pages exist per language: /policy (ru), /en/policy, /kk/policy, /zh/policy
+  const docPrefix = language === 'ru' ? '' : `/${language}`;
 
   const openStand = () => {
     if (onOpenStand) onOpenStand();
@@ -109,14 +111,16 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
           <p className="ft-copy">
             © 2027 Regional Ecological Summit+ EXPO. {t('footer.rights')}
             <span className="ft-sep" aria-hidden="true">|</span>
-            <a href="/policy">{t('footer.privacy')}</a>
+            <a href={`${docPrefix}/policy`}>{t('footer.privacy')}</a>
             <span className="ft-sep" aria-hidden="true">|</span>
-            <a href="/oferta">{t('footer.oferta')}</a>
+            <a href={`${docPrefix}/oferta`}>{t('footer.oferta')}</a>
           </p>
           <button type="button" className="ft-up" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t('footer.up')}>
             <ArrowUp size={18} aria-hidden="true" />
           </button>
         </div>
+        {/* Company details (also in the offer and the policy) — change everywhere at once */}
+        <p className="container ft-requisites">{t('footer.requisites')}</p>
       </div>
     </footer>
   );

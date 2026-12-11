@@ -1,5 +1,6 @@
 // Shared hardening helpers for the form endpoints.
 // Files under api/_lib are not exposed as routes by Vercel (underscore prefix).
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 const ALLOWED_ORIGINS = new Set([
   'https://res-expo.com',
@@ -109,14 +110,19 @@ export function escapeHtml(value) {
  * script confirms the write ({ status: 'success' }).
  */
 export async function postToSheet(url, payload) {
+  return (await postToSheetResult(url, payload)).ok;
+}
+
+/** Same as postToSheet, but also returns the script's JSON answer (row number, link). */
+export async function postToSheetResult(url, payload) {
   const secret = process.env.WEBHOOK_SECRET;
   if (!url) {
     console.error('Sheet webhook URL is not configured');
-    return false;
+    return { ok: false, data: null };
   }
   if (!secret) {
     console.error('WEBHOOK_SECRET is not configured');
-    return false;
+    return { ok: false, data: null };
   }
   try {
     const r = await fetch(url, {
@@ -133,13 +139,28 @@ export async function postToSheet(url, payload) {
     } catch {
       // non-JSON (e.g. Google login page) => failure
     }
-    if (r.ok && data && data.status === 'success') return true;
+    if (r.ok && data && data.status === 'success') return { ok: true, data };
     console.error('Sheet webhook rejected the request:', r.status, data ? data.message : text.slice(0, 200));
-    return false;
+    return { ok: false, data };
   } catch (err) {
     console.error('Sheet webhook error:', err);
-    return false;
+    return { ok: false, data: null };
   }
+}
+
+/** Constant-time string comparison (for shared secrets). */
+export function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
+  const ha = createHash('sha256').update(a).digest();
+  const hb = createHash('sha256').update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+/** w***@bioseco.com — for logs. */
+export function maskEmail(email) {
+  const [user, domain] = String(email || '').split('@');
+  if (!domain) return '***';
+  return `${user.slice(0, 1)}***@${domain}`;
 }
 
 function clientIp(req) {

@@ -3,8 +3,13 @@ import { translations } from '../locales/translations';
 
 const LanguageContext = createContext();
 
-export const LanguageProvider = ({ children }) => {
+export const LanguageProvider = ({ children, initialLanguage }) => {
   const [language, setLanguage] = useState(() => {
+    // initialLanguage — только для готовых HTML-копий при сборке (scripts/prerender.mjs)
+    if (initialLanguage) return initialLanguage;
+    // /en/policy, /kk/oferta и т.п. — язык задаёт адрес (ссылки для Meta и партнёров)
+    const pathLang = window.location.pathname.match(/^\/(ru|kk|en|zh)\/(policy|oferta)\/?$/);
+    if (pathLang) return pathLang[1];
     return localStorage.getItem('language') || 'ru';
   });
 

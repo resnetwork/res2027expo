@@ -1,10 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/submit-lead.js": { "maxDuration": 60 },
+    "api/bitrix-retry.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "/api/:path*"
     },
+    { "source": "/policy", "destination": "/policy.html" },
+    { "source": "/oferta", "destination": "/oferta.html" },
+    { "source": "/en/policy", "destination": "/en/policy.html" },
+    { "source": "/en/oferta", "destination": "/en/oferta.html" },
+    { "source": "/kk/policy", "destination": "/kk/policy.html" },
+    { "source": "/kk/oferta", "destination": "/kk/oferta.html" },
+    { "source": "/zh/policy", "destination": "/zh/policy.html" },
+    { "source": "/zh/oferta", "destination": "/zh/oferta.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

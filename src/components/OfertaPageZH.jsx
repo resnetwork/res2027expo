@@ -11,15 +11,18 @@ const OfertaPageZH = ({ onOpenModal }) => {
           <h1 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '2rem', textTransform: 'uppercase' }}>
             公开要约合同
           </h1>
+          <p style={{ marginTop: '-1.25rem', marginBottom: '2rem', fontSize: '0.95rem', color: 'var(--text-muted)' }}>
+            <strong>生效日期：</strong>2026年12月6日（2026年12月6日版本）
+          </p>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', lineHeight: '1.6', fontSize: '0.95rem', color: 'var(--text-muted)' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginTop: '1rem', color: 'var(--text-main)' }}>1. 总则与合同标的</h3>
-            <p>1.1. 本文件构成“BusinessFirst”有限责任合伙（商业识别号 BIN: 250740000431，以下简称“主办方”）根据《哈萨克斯坦共和国民法典》第395条第1款发出的书面要约（公开要约），面向所有意图通过主办方官方网站的门票销售系统购买门票以出席展会活动的参会者。参会者按照规定程序接受要约（《哈萨克斯坦共和国民法典》第396条第3款），即视为达成书面形式的合同（《哈萨克斯坦共和国民法典》第394条第2款）。本要约包含合同的所有实质性条款。</p>
+            <p>1.1. 本文件构成“BUSINESSFIRST”有限责任合伙（商业识别号 BIN: 250740000431，以下简称“主办方”）根据《哈萨克斯坦共和国民法典》第395条第1款发出的书面要约（公开要约），面向所有意图通过主办方官方网站的门票销售系统购买门票以出席展会活动的参会者。参会者按照规定程序接受要约（《哈萨克斯坦共和国民法典》第396条第3款），即视为达成书面形式的合同（《哈萨克斯坦共和国民法典》第394条第2款）。本要约包含合同的所有实质性条款。</p>
             <p>1.2. 本要约规范购买主办方展会门票的条件、出席主办方展会活动的规则，以及主办方与参会者由此产生的各项权利和义务。在通过主办方官方网站门票销售系统购买门票之前，参会者必须详尽阅读本要约条款。如果参会者不同意本要约的任何条款，则不应在网站上购买门票。通过网站门票销售系统购买门票的行为，即表明参会者已充分了解并完全同意本要约的所有条款。</p>
             <p><strong>1.3. 术语与定义</strong></p>
             <p>1.3.1. 在本合同中，除上下文另有明确规定外，下列词语和术语具有如下含义：</p>
             <p>1.3.1.1. 展会/活动 – 由主办方组织举办的“RES+ EXPO 2027”绿色技术与可持续解决方案国际展览会。参会者通过门票销售系统购票以出席该活动。活动日期：2027年5月5日至7日。活动地点：哈萨克斯坦阿斯塔纳，曼吉利克大街 53/1号 (53/1 Mangilik El Avenue, IEC “EXPO”)。</p>
-            <p>1.3.1.2. 主办方 – “BusinessFirst” LLP（BIN: 250740000431），提供展会活动的组织与举办服务。凭票入场需遵守本要约、展会规则及官方网站上公布的日程安排。主办方运营门票销售系统，并依照哈萨克斯坦共和国2013年5月21日第94-V号《关于个人信息及其保护法》处理相关数据库中的数据。</p>
+            <p>1.3.1.2. 主办方 – “BUSINESSFIRST” LLP（BIN: 250740000431），提供展会活动的组织与举办服务。凭票入场需遵守本要约、展会规则及官方网站上公布的日程安排。主办方运营门票销售系统，并依照哈萨克斯坦共和国2013年5月21日第94-V号《关于个人信息及其保护法》处理相关数据库中的数据。</p>
             <p>1.3.1.3. 参会者 – 具备完全民事行为能力的自然人或法人代表，已阅读并接受本要约，通过主办方官方网站门票系统购买门票。</p>
             <p>1.3.1.4. 双方 – 主办方与参会者的统称。</p>
             <p>1.3.1.5. 主办方网站 – 位于互联网域名 <a href="https://res-expo.com/" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>https://res-expo.com/</a> 的官方网站，用于发布展会资讯并提供在线门票购买服务。</p>
@@ -35,7 +38,7 @@ const OfertaPageZH = ({ onOpenModal }) => {
             <p>1.3.1.15. 民法典 – 哈萨克斯坦共和国民法典。</p>
             <p>1.4. 本要约的标的是：主办方通过网站门票销售系统向参会者提供门票订购与销售服务，并依据所购门票条款提供出席展会活动的相关会展服务。</p>
             <p>1.5. 参会者通过系统购买门票仅供个人或企业代表参会使用，严禁出于商业营利目的加价转售或倒卖。</p>
-            <p>1.6. 本要约自发布在主办方官方网站（<a href="https://res-expo.com/" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>https://res-expo.com/</a>）之日起正式生效，并在其刊载期间持续具有法律效力。</p>
+            <p>1.6. 本要约自本页顶部所示生效日期起生效，发布于主办方官方网站（<a href="https://res-expo.com/oferta" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>https://res-expo.com/oferta</a>），并在其刊载期间持续具有法律效力。</p>
             <p>1.7. 根据哈萨克斯坦共和国民法典第395条第5款和第396条第3款，一旦个人或企业完成对要约条件的接受，即成为合同当事人（参会者），等同于签订了书面合同。</p>
             <p>1.8. 参会者通过依次完成以下步骤即构成对本要约的完全承诺：<br/>
               1.8.1. 按照网站指示完成信息注册；<br/>
@@ -55,19 +58,20 @@ const OfertaPageZH = ({ onOpenModal }) => {
             <p>1.11. 个人信息处理规定：<br/>
               1.11.1. 参会者自愿同意主办方处理其在注册和购票时提供的个人数据；<br/>
               1.11.2. 依据哈萨克斯坦共和国《个人信息及其保护法》，同意主办方记录、系统化、存储、更新、提取、合法使用及按规定进行跨境数据传输；<br/>
-              1.11.3. 处理个人信息的目的为履行展会组织义务、提供客户服务以及开展必要的展会宣传和商务对接；<br/>
-              1.11.4. 参会者有权随时通过书面邮件向 <a href="mailto:office@res-expo.com" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>office@res-expo.com</a> 撤回个人信息处理授权。
+              1.11.3. 处理个人信息的目的为履行展会组织义务、提供客户服务、通过电子邮件和 WhatsApp 发送有关订单和展会的通知（门票、提醒、日程变更），以及开展必要的展会宣传和商务对接；参会者可发送“STOP”（或“СТОП”）退订 WhatsApp 通知；<br/>
+              1.11.4. 参会者有权随时通过书面邮件向 <a href="mailto:office@res-expo.com" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>office@res-expo.com</a> 撤回个人信息处理授权；<br/>
+              1.11.5. 个人信息处理的详细规定见主办方《隐私政策》：<a href="https://res-expo.com/policy" style={{color: 'var(--bg-dark-green)', textDecoration: 'underline'}}>https://res-expo.com/policy</a>。
             </p>
 
             <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginTop: '1rem', color: 'var(--text-main)' }}>2. 展会门票购买程序</h3>
             <p>2.1. 参会者应在购票前充分了解活动安排与参会条件，购票行为表明其完全认可这些条件。<br/>
               2.2. 参会者可通过主办方网站支持的非现金在线支付方式按标示价格进行结算。<br/>
-              2.3. 使用银行卡结算时，应使用参会者本人的有效合法银行卡。违反支付规则的交易将被视为无效。<br/>
+              2.3. 使用银行卡结算时，应使用参会者本人的有效合法银行卡。违反支付规则的交易将被视为无效。银行卡信息在银行或支付服务商一侧输入并由其处理，主办方不接收、不存储该等信息。<br/>
               2.4. 主办方收到全额票款后，门票即视为售出，系统将自动生成电子门票并通过网站或电子邮件发送给参会者。<br/>
               2.5. 电子门票是参会者出席展会、领取胸卡及享受相关会务服务的唯一凭证。<br/>
               2.6. 主办方不对展会活动是否符合参会者的主观心理预期承担责任。<br/>
               2.7. 主办方有权根据筹备实际情况对展会日程进行微调或更换部分演讲嘉宾，相关变更经在官方网站公布后即视为已正式通知参会者。<br/>
-              2.8. 如遇不可抗力或公共卫生安全管控需要，主办方有权单方面将线下展会部分调整为线上数字化会议模式，并及时通知参会者。<br/>
+              2.8. 如国家机关的决定禁止或限制举办大型公共活动，主办方有权单方面将线下展会部分调整为线上数字化会议模式，并及时通知参会者。<br/>
               2.9. 主办方保留拒绝不当购票申请的权利；如已被扣款，主办方应及时全额退还参会者所付票款。
             </p>
 
@@ -100,8 +104,8 @@ const OfertaPageZH = ({ onOpenModal }) => {
 
             <div style={{ marginTop: '2rem', padding: '1.5rem', backgroundColor: '#f8f9fa', borderRadius: '8px', lineHeight: '1.8' }}>
               <strong style={{ color: 'var(--bg-dark-green)', fontSize: '1.05rem' }}>主办方官方登记信息：</strong><br/>
-              <strong>企业法人名称：</strong> "BusinessFirst" 有限责任合伙 (LLP)<br/>
-              <strong>法定注册地址：</strong> 哈萨克斯坦共和国，阿斯塔纳市，萨雷阿尔卡区，萨马尔微区12号楼，邮编 010000<br/>
+              <strong>企业法人名称：</strong> "BUSINESSFIRST" 有限责任合伙 (LLP)<br/>
+              <strong>法定注册地址：</strong> 哈萨克斯坦共和国，阿斯塔纳市，叶西尔区，瑟格纳克街47号楼，157号非住宅用房（Astana, Yesil district, Syganak St. 47, non-residential premises 157）<br/>
               <strong>商业识别号 (BIN)：</strong> 250740000431<br/>
               <strong>银行账号 (IBAN)：</strong> KZ288562203150233653<br/>
               <strong>银行识别码 (BIC)：</strong> KCJBKZKX<br/>

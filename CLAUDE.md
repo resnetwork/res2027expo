@@ -12,10 +12,21 @@
 - **Фронтенд:** React 19 + Vite 8, SPA без роутера. Навигация через `#hash` и `?query` в `src/App.jsx`
   (`#bookstand{ru|kk|en|zh}`, `#registration…`, `#gallery…`, пути `/policy`, `/oferta`, `/gallery`, `/bookstand`).
   4 языка: `src/contexts/LanguageContext.jsx`, тексты в `src/locales/translations.js` и внутри компонентов.
+  Политика и оферта: `PolicyPage{RU,KK,EN,ZH}.jsx`, `OfertaPage{…}.jsx` (редакция 06.12.2026, задание —
+  `businessfirst/docs/site-policy-oferta-prompt.md`). Адреса `/policy`, `/oferta` + `/{en|kk|zh|ru}/policy|oferta`
+  (язык из адреса). Якорь `/policy#delete` — инструкция по удалению данных для Meta (WhatsApp Business).
+  Политика сайта = сайт + WhatsApp + почта. Данные кабинета businessfirst.app (сотрудники, ИИН монтажников, транспорт)
+  — в отдельной политике платформы https://businessfirst.app/privacy (п. 2.6 и 6.5 ссылаются на неё). Почта для запросов — office@res-expo.com.
+  Реквизиты ТОО (Сығанақ 47, н.п. 157) — в оферте, политике и строке `footer.requisites` в подвале: менять везде сразу.
+  Для робота Meta: `npm run build` после сборки делает готовые HTML (`src/prerender.jsx` + `scripts/prerender.mjs`
+  → `dist/policy.html`, `dist/en/policy.html`, … 8 шт.) с полным текстом и своими title/canonical/hreflang;
+  Vercel отдаёт их по `/policy` и т.д. через 8 явных rewrites в `vercel.json` (там же `buildCommand`).
+  `cleanUrls` НЕ включать: с ним правило «всё → /index.html» ломается (`/gallery` → 404, проверено на preview).
 - **Формы:** `src/components/ParticipationPage.jsx` (заявка участника/экспонента) и
   `src/components/VisitorRegistrationModal.jsx` (регистрация посетителя). `BookingModal.jsx` не используется.
 - **Бэкенд:** Vercel serverless функции
-  - `api/submit-lead.js` → Telegram-бот + Google Таблица заявок;
+  - `api/submit-lead.js` → Telegram-бот + Google Таблица заявок, затем в фоне Bitrix24 (см. раздел «Bitrix24»);
+  - `api/bitrix-retry.js` → повтор отправки в Bitrix, вызывает только Apps Script заявок (по `WEBHOOK_SECRET`);
   - `api/submit-visitor.js` → Google Таблица посетителей;
   - `api/_lib/security.js` — общие проверки (папка `_lib` не публикуется как маршрут).
 - **Хранилище:** Google Таблицы через веб-приложения Apps Script. Код скриптов лежит в репо:
@@ -31,8 +42,13 @@
   ≤1439px скрыта кнопка «RES Network», ≤1250px — иконки соцсетей (см. `Header.css`); в мобильном меню всё есть.
   Блок после отправки формы (`TelegramCommunityInvite.jsx`, QR `public/telegram-qr.svg`) ведёт на канал
   RES Network Community `t.me/resnetworkorg` — намеренно не менялся.
-- **Главный экран:** дата и место под подзаголовком (`hero.date`, `hero.venue` в переводах), порядок фото
-  галереи «Как это было» — `SHOWCASE_PHOTO_IDS` в `PastEventSection.jsx` (номер = файл `photo-N.webp`).
+- **Главный экран (редизайн v7.0, в стиле gitexcac.com):** шапка прозрачная над видео, при прокрутке — сплошная
+  полоса с выпадающими меню (`navGroups` в `Header.jsx`). Сразу после главного экрана — блок цифр итогов 2026
+  (`StatsSection.jsx`, `id="about"`, тёмная полоса, одна крупная цифра + 4, счётчик при прокрутке; пользователь не любит
+  шаблонные карточки с иконками). Блок с президентами удалён (11.12.2026). Страницы программ `#program2026`,
+  `#program2027` (`ProgramPage.jsx`, пока «Информация появится позже»). «Стать спикером» в меню = форма участника
+  с ролью `speaker`. Порядок фото галереи «Как это было» — `SHOWCASE_PHOTO_IDS` в `PastEventSection.jsx`
+  (номер = файл `photo-N.webp`). Фавикон — знак логотипа белым на #082f27.
 - Утилиты `scratch/`, `scripts/`, `copy_speakers.cjs` — разовые локальные скрипты, на сайт не влияют.
 
 ## Переменные окружения Vercel (Production + Preview)
@@ -43,8 +59,31 @@
 | `VISITOR_GOOGLE_SCRIPT_URL` | URL веб-приложения Apps Script посетителей |
 | `WEBHOOK_SECRET` | Общий секрет. Тот же самый должен быть в Script Properties **обоих** Apps Script (`WEBHOOK_SECRET`) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Уведомления о заявках участников |
+| `BITRIX_WEBHOOK_URL` | Входящий вебхук Bitrix24 (`https://resexpo.bitrix24.kz/rest/<user>/<token>/`, права только crm). Секрет: только здесь и в `.env.local`, нигде больше |
 
 После изменения переменной в Vercel нужен Redeploy. Значение секрета Vercel повторно не показывает.
+
+## Bitrix24 (заявки участников, ТЗ v1.0 от 05.12.2026, утверждено Ботой)
+
+- Только `submit-lead`. Посетители (`submit-visitor`) в Bitrix НЕ отправляются — решение Боты.
+- Порядок: таблица + Telegram → ответ пользователю → в фоне (`waitUntil`) `api/_lib/bitrix.js`:
+  поиск контакта по email, затем по телефону → компания (у контакта / по точному названию / по email /
+  создать) → открытая сделка воронки 5 у контакта, иначе у его компании → **комментарий в таймлайн**
+  (коллега привязывается к сделке) — иначе новая сделка `C5:NEW`. Менеджер не назначается.
+- Без дублей: `ORIGINATOR_ID=res-expo.com` + `ORIGIN_ID=originId` (`lead-<unix>-<hex>`); при повторе
+  проверяется и сделка, и комментарий с этим id.
+- Ответ формы от Bitrix не зависит. Если не дошло ни в таблицу, ни в Telegram — сервер ждёт Bitrix.
+- Повторы (вариант Б): колонки 19–27 таблицы («ID заявки», «Bitrix: статус/результат/попыток/…»).
+  Триггер Apps Script `retryBitrixLeads` (раз в 5 мин, ставится функцией `setupBitrixRetry`) вызывает
+  `/api/bitrix-retry`: до 3 повторов (~1/5/15 мин), потом одно письмо на office@res-expo.com
+  (свойство скрипта `NOTIFY_EMAIL` меняет адрес, `RETRY_URL` — адрес эндпоинта). Постоянные ошибки
+  (права, неверный вебхук, 400/401/403/404) — письмо сразу, без повторов.
+- Тест: имя или компания начинается с `TEST`/`ТЕСТ` → сделка `TEST: …`. В комментарии тестовой заявки
+  `BITRIX_FAIL` — имитация временной ошибки, `BITRIX_FAIL_PERMANENT` — постоянной (для проверки писем).
+  Тестовые сделки/контакты/строки удаляет только Бота.
+- Коды полей — в `api/_lib/bitrix.js`. Сверка с порталом (только чтение): `node scripts/bitrix-check.mjs`
+  (берёт `BITRIX_WEBHOOK_URL` из `.env.local`).
+- Форма шлёт `lang`, `pageUrl`, `utm` (UTM запоминаются на вкладку в `src/utils/utm.js`).
 
 ## Защита (аудит и исправления, ноябрь 2026, коммит `0b80c81`)
 
@@ -56,7 +95,7 @@
   проверка email/телефона (телефон мягко: 5–20 цифр), скрытое поле-ловушка `hpField` (бот получает
   фальшивый «успех»), rate limit 20 запросов / 10 мин на IP (в памяти инстанса), CORS только для
   `res-expo.com`, `www.res-expo.com` и старых `res2027expo.kz`, `www.res2027expo.kz`.
-- `submit-lead` отвечает 200, если заявка дошла хотя бы в Telegram ИЛИ в таблицу; 502 — если никуда.
+- `submit-lead` отвечает 200, если заявка дошла хотя бы в Telegram ИЛИ в таблицу (ИЛИ в Bitrix); 502 — если никуда.
   `submit-visitor` — 200 только при подтверждённой записи в таблицу. Поэтому 200 у заявки участника
   не доказывает запись в таблицу — проверять таблицу глазами.
 - Заголовки: `frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`, `nosniff`, `Referrer-Policy`,
@@ -92,7 +131,8 @@
 
 DNS `res-expo.com`: MX `smtp.google.com` (1), SPF `v=spf1 include:_spf.google.com ~all`,
 DKIM `google._domainkey` (2048, аутентификация включена), DMARC `p=none` с отчётами на tech@res-expo.com.
-На сайте показаны `office@res-expo.com` и `media@res-expo.com`.
+В подвале сайта: «Общие вопросы, партнёрство и спонсорство» → office@, «Бронирование стендов» → sales@,
+«Пресса и медиа» → marketing@res-expo.com; телефон открывает чат WhatsApp (wa.me). partnership@ и media@ на сайте не показаны.
 Нельзя: удалять res2026expo.kz из Workspace, менять его MX, давать домену истечь.
 
 ## Открытые вопросы / возможные следующие шаги
@@ -107,7 +147,7 @@ DKIM `google._domainkey` (2048, аутентификация включена), 
 
 ## Соглашения
 
-- Коммиты: `fix: website vX.Y (кратко)` / `feat: website vX.Y (кратко)`, последняя версия — **v6.1**.
+- Коммиты: `fix: website vX.Y (кратко)` / `feat: website vX.Y (кратко)`, последняя на сайте — **v7.0** (редизайн из ветки `design-gitex` + всё из v6.3–v6.5: Bitrix24, политика/оферта, готовые HTML для Meta; выложен 11.12.2026). Ветка `design-a` устарела.
 - Коммитить и пушить только по просьбе пользователя; push в `main` = выкладка на боевой сайт.
 - Проверять API на боевом сайте только запросами, которые ничего не пишут (GET → 405, OPTIONS → 204,
   `hpField` → фальшивый 200). Тестовые заявки — только с согласия пользователя и с пометкой «ТЕСТ — удалить».

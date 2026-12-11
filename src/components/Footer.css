@@ -244,6 +244,14 @@
   color: #3ddc97;
 }
 
+.ft-requisites {
+  margin: 0 auto;
+  padding-bottom: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 .ft-sep {
   margin: 0 0.6rem;
   opacity: 0.4;

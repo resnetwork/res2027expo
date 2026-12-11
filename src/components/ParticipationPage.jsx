@@ -3,6 +3,7 @@ import { ArrowLeft, Send } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import FormPageShell from './FormPageShell';
 import TelegramCommunityInvite from './TelegramCommunityInvite';
+import { getUtm } from '../utils/utm';
 
 const PAGE_TRANSLATIONS = {
   ru: {
@@ -504,7 +505,11 @@ const ParticipationPage = ({ onBackToHome, initialArea = '', initialRole = 'stan
       sideEvents: sideEventsCompiled,
       comment: formData.comment,
       agreementNewsletter: formData.agreementNewsletter,
-      hpField: formData.hpField
+      hpField: formData.hpField,
+      // For the CRM (Bitrix24): form language, page and campaign tags
+      lang: currentLang,
+      pageUrl: window.location.href,
+      utm: getUtm()
     };
 
     try {
