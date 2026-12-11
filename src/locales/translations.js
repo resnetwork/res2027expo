@@ -33,7 +33,7 @@ export const translations = {
     },
     hero: {
       title: 'Крупнейшая международная выставка зелёных технологий и устойчивых решений в Центральной Азии',
-      subtitle: 'От видения к реализации: будущее устойчивого развития начинается здесь',
+      subtitle: 'Решения в сфере водных ресурсов, зелёных технологий и переработки',
       date: '5–7 мая 2027',
       dateDays: '5–7',
       dateMonth: 'мая',
@@ -396,7 +396,7 @@ export const translations = {
     },
     hero: {
       title: 'Орталық Азиядағы жасыл технологиялар мен тұрақты шешімдердің ең ірі халықаралық көрмесі',
-      subtitle: 'Көзқарастан – жүзеге асыруға: тұрақты дамудың болашағы осы жерден басталады',
+      subtitle: 'Су ресурстары, жасыл технологиялар және қайта өңдеу саласындағы шешімдер',
       date: '5–7 мамыр 2027',
       dateDays: '5–7',
       dateMonth: 'мамыр',
@@ -759,7 +759,7 @@ export const translations = {
     },
     hero: {
       title: 'Central Asia’s Largest International Exhibition of Green Technologies and Sustainable Solutions',
-      subtitle: 'From vision to reality: the future of sustainable development starts here',
+      subtitle: 'Solutions in water resources, green technologies and recycling',
       date: 'May 5–7, 2027',
       dateDays: '5–7',
       dateMonth: 'May',
@@ -1122,7 +1122,7 @@ export const translations = {
     },
     hero: {
       title: '中亚最大的<br/>绿色技术与可持续解决方案<br/>国际展览会',
-      subtitle: '从愿景到实践：可持续发展的未来从这里启航',
+      subtitle: '水资源、绿色技术与回收利用领域的解决方案',
       date: '2027年5月5日至7日',
       dateDays: '5–7',
       dateMonth: '5月',

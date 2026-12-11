@@ -109,7 +109,7 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
       <div className="ft-bottom">
         <div className="container ft-bottom-row">
           <p className="ft-copy">
-            © 2027 Regional Ecological Summit+ EXPO. {t('footer.rights')}
+            © 2027 RES+ EXPO. {t('footer.rights')}
             <span className="ft-sep" aria-hidden="true">|</span>
             <a href={`${docPrefix}/policy`}>{t('footer.privacy')}</a>
             <span className="ft-sep" aria-hidden="true">|</span>
