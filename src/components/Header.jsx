@@ -45,6 +45,15 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
     }
   };
 
+  // "Become a speaker" opens the same participation form as "Book a stand", with the speaker role preselected
+  const handleSpeakerClick = () => {
+    if (onOpenStand) {
+      onOpenStand('', 'speaker');
+    } else {
+      window.location.assign('#bookstand');
+    }
+  };
+
   const handleVisitorClick = () => {
     if (onOpenVisitor) {
       onOpenVisitor();
@@ -68,6 +77,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
       label: t('nav.exhibitors'),
       items: [
         { label: t('nav.bookStand'), action: 'stand' },
+        { label: t('nav.becomeSpeaker'), action: 'speaker' },
         { label: t('nav.startup'), href: '/#startup-competition' },
         { label: t('nav.partnersList'), href: '/#logos' },
         { label: t('nav.reviews'), href: '/#reviews' },
@@ -77,6 +87,8 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
       label: t('nav.visitors'),
       items: [
         { label: t('nav.register'), action: 'visitor' },
+        { label: t('nav.program2026'), href: '/#program2026' },
+        { label: t('nav.program2027'), href: '/#program2027' },
       ],
     },
   ];
@@ -127,7 +139,11 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
                         type="button"
                         key={item.label}
                         className="nav-dropdown-item"
-                        onClick={() => (item.action === 'stand' ? handleStandClick() : handleVisitorClick())}
+                        onClick={() => {
+                          if (item.action === 'stand') handleStandClick();
+                          else if (item.action === 'speaker') handleSpeakerClick();
+                          else handleVisitorClick();
+                        }}
                       >
                         {item.label}
                       </button>
@@ -237,6 +253,8 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
             {/* Navigation Links */}
             <nav className="mobile-nav-links">
               <a href="/#about" onClick={() => setMobileMenuOpen(false)}>{t('nav.about')}</a>
+              <a href="/#program2026" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2026')}</a>
+              <a href="/#program2027" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2027')}</a>
               <a href="/#reviews" onClick={() => setMobileMenuOpen(false)}>{t('nav.partners')}</a>
               <a href="/#footer" onClick={() => setMobileMenuOpen(false)}>{t('nav.contacts')}</a>
             </nav>

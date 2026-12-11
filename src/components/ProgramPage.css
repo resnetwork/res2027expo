@@ -1,0 +1,52 @@
+/* Programme pages (ProgramPage.jsx): dark title band like the gallery page, then a short "coming later" note. */
+.program-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.program-main {
+  flex: 1;
+}
+
+.program-banner {
+  background: #082f27;
+  color: #ffffff;
+  padding: clamp(8rem, 14vw, 10rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.program-title {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-align: left;
+  max-width: 22ch;
+  margin: 0;
+}
+
+.program-body {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem);
+}
+
+.program-soon {
+  color: var(--accent-primary, #0f4a3e);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 2rem;
+}
+
+.program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .program-actions .deals-btn {
+    width: 100%;
+  }
+}

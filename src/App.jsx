@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import BadgeSection from './components/BadgeSection';
-import QuoteSection from './components/QuoteSection';
 import StatsSection from './components/StatsSection';
 import DealsSection from './components/DealsSection';
 import ThematicZones from './components/ThematicZones';
@@ -21,6 +20,7 @@ import VisitorRegistrationModal from './components/VisitorRegistrationModal';
 import PolicyPage from './components/PolicyPage';
 import OfertaPage from './components/OfertaPage';
 import GalleryPage from './components/GalleryPage';
+import ProgramPage from './components/ProgramPage';
 import { useLanguage } from './contexts/LanguageContext';
 
 function App() {
@@ -30,6 +30,8 @@ function App() {
   const [standArea, setStandArea] = useState('');
   const [participationRole, setParticipationRole] = useState('stand');
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
+  // Programme pages from the header "Visitors" menu: '2026' (#program2026), '2027' (#program2027) or null
+  const [programYear, setProgramYear] = useState(null);
   
   const currentPath = window.location.pathname;
 
@@ -47,6 +49,12 @@ function App() {
     const cleanUrl = window.location.pathname === '/gallery' ? '/' : window.location.pathname + window.location.search;
     window.history.pushState(null, '', cleanUrl);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCloseProgram = () => {
+    setProgramYear(null);
+    window.history.pushState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0 });
   };
 
   const handleOpenStand = (area = '', role = 'stand') => {
@@ -126,6 +134,14 @@ function App() {
         hash.startsWith('#registration') ||
         hash === '#visitor' ||
         hash === '#preregistration';
+
+      const programMatch = hash.match(/^#program-?(2026|2027)/);
+      if (programMatch && !isStandHash && !isGalleryHash && !isVisitorHash) {
+        setProgramYear(programMatch[1]);
+        window.scrollTo({ top: 0 });
+      } else {
+        setProgramYear(null);
+      }
 
       if (isStandHash) {
         if (hash.includes('bookstandru')) {
@@ -227,6 +243,19 @@ function App() {
     );
   }
 
+  // Programme pages (#program2026, #program2027) — "information will come later" for now
+  if (programYear) {
+    return (
+      <ProgramPage
+        year={programYear}
+        onBackToHome={handleCloseProgram}
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
+    );
+  }
+
   // Dedicated Participation / Stand Booking Full Page (#bookstand or /bookstand)
   if (isStandPage) {
     return (
@@ -253,7 +282,6 @@ function App() {
           onOpenStand={handleOpenStand}
           onOpenVisitor={handleOpenVisitor}
         />
-        <QuoteSection />
         <StatsSection />
         <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />

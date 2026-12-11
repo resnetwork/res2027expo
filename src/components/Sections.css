@@ -138,126 +138,29 @@
   }
 }
 
-/* "About" block (Dec 2026, from the user's mockup):
-   dark title band → full-bleed Heads of State photo → dark band of key figures. */
-.leaders-section {
-  background-color: #082f27;
-  color: #ffffff;
-  padding: 0;
-  margin: 0;
-}
-
-.leaders-band {
-  background: #082f27;
-  padding: 3rem 0 2.75rem;
-}
-
-.leaders-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-}
-
-.leaders-eyebrow {
-  color: var(--text-yellow, #3ddc97);
-  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0 0 0.9rem;
-}
-
-.leaders-heading {
-  color: #ffffff;
-  font-size: clamp(1.6rem, 3vw, 3.1rem);
-  font-weight: 900;
-  line-height: 1.08;
-  text-transform: uppercase;
-  text-align: left;
-  margin: 0;
-}
-
-.leaders-heading span {
-  display: block;
-}
-
-.leaders-heading-accent {
-  color: var(--text-yellow, #3ddc97);
-}
-
-.leaders-text {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(1rem, 1.35vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Full-bleed photo: wide crop like the mockup (backdrop logo + all the leaders, less floor) */
-.leaders-figure {
-  margin: 0;
-}
-
-.leaders-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.9 / 1;
-  object-fit: cover;
-  object-position: 50% 20%;
-  background: #1f4a42;
-}
-
-@media (max-width: 900px) {
-  .leaders-band {
-    padding: 2.25rem 0 2rem;
-  }
-  .leaders-intro {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 560px) {
-  .leaders-photo {
-    aspect-ratio: 16 / 10;
-  }
-  .leaders-text {
-    font-size: 0.98rem;
-  }
-}
-
-/* Key figures of RES 2026 EXPO (StatsSection.jsx) — in the site's own style:
-   .section-title / .section-subtitle like the other sections, white rounded cards with the same
-   soft shadow as the "Thematic zones" cards, icon on top, centred text. */
-/* white → mint at the bottom, so it flows into the "$2.1 bn" band below without a hard edge */
+/* Key figures of RES 2026 EXPO (StatsSection.jsx) — first block after the hero, meant to catch the eye:
+   dark band continuing the hero, one huge lead figure + four smaller ones in a 2×2 grid.
+   No cards, no icons: grouping by space only. Labels in sentence case. */
 .stats-section {
-  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #eaf6ef 100%);
+  background: #082f27;
+  color: #ffffff;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-.stats-section.section-padding {
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-
-
-
-/* Left-aligned two-tone heading (same idea as the Heads-of-State band above) */
 .stats-head {
-  margin-bottom: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .stats-eyebrow {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #1d9e75;
+  color: #3ddc97;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin: 0 0 0.85rem;
+  margin: 0 0 1rem;
 }
 
 .stats-eyebrow::before {
@@ -269,135 +172,95 @@
 }
 
 .stats-heading {
-  color: var(--accent-primary, #0f4a3e);
-  font-size: clamp(1.35rem, 2.25vw, 2.1rem);
+  color: #ffffff;
+  font-size: clamp(1.35rem, 2vw, 2rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
   text-transform: uppercase;
   text-align: left;
   margin: 0;
 }
 
-/* two clean lines: statement / accent */
 .stats-heading span {
   display: block;
 }
 
 .stats-heading-accent {
-  color: #1d9e75;
+  color: #3ddc97;
 }
 
-.stats-row {
+/* lead figure on the left spanning both rows, the other four in a 2×2 grid */
+.stats-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(2rem, 3.5vw, 3rem);
+  align-items: start; /* numbers of one row share a top line even when a label wraps */
   margin: 0;
 }
 
-.stats-card {
+.stats-item {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  padding: 1.1rem 0.75rem 1rem;
-  transition: transform 0.2s ease;
+  flex-direction: column-reverse; /* dt first in the markup, number shown on top */
+  justify-content: flex-end; /* column-reverse: keeps the number at the top of the cell */
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.stats-card:hover {
-  transform: translateY(-5px);
-}
-
-.stats-icon {
-  width: 28px;
-  height: 28px;
-  color: var(--accent-primary, #0f4a3e);
-  margin-bottom: 0.5rem;
-}
-
-/* label is first in the markup (dt), shown under the number */
-.stats-label {
-  order: 3;
-  color: #4b5563;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin-top: 0.3rem;
+.stats-item--lead {
+  grid-row: span 2;
+  align-self: center;
 }
 
 .stats-number {
-  order: 2;
   margin: 0;
-  color: var(--accent-primary, #0f4a3e);
-  font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+  color: #ffffff;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
   font-weight: 900;
-  line-height: 1.05;
+  line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.stats-icon {
-  order: 1;
+.stats-item--lead .stats-number {
+  color: #3ddc97;
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 
-@media (max-width: 1000px) {
-  .stats-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .stats-card {
-    grid-column: span 2;
-  }
-  .stats-card:nth-child(4),
-  .stats-card:nth-child(5) {
-    grid-column: span 3;
-  }
+.stats-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-@media (max-width: 600px) {
-  .stats-head {
-    margin-bottom: 1.5rem;
+.stats-item--lead .stats-label {
+  color: #ffffff;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats-item--lead {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
   .stats-eyebrow {
     font-size: 0.75rem;
-  }
-  .stats-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .stats-card,
-  .stats-card:nth-child(4) {
-    grid-column: span 1;
-  }
-  .stats-card:nth-child(5) {
-    grid-column: span 2;
-  }
-  .stats-card {
-    padding: 1.2rem 0.75rem 1.1rem;
-  }
-  .stats-icon {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 0.6rem;
-  }
-  .stats-number {
-    font-size: 1.75rem;
-  }
-  .stats-label {
-    font-size: 0.72rem;
   }
 }
 
 /* "$2.1 bn in agreements" feature card (DealsSection.jsx), modelled on gitexcac.com:
    light mint band, white rounded card, text + CTAs left, photo right. */
-/* continues the mint from the stats block above and fades back to white for "How it was" below */
+/* mint band after the dark figures block, fades back to white for "How it was" below */
 .deals-section {
   background: linear-gradient(180deg, #eaf6ef 0%, #e2f3e9 45%, #eef8f2 80%, #ffffff 100%);
-  padding: 1rem 0 4rem;
+  padding: 4rem 0 4rem;
 }
 
 .deals-card {
@@ -528,7 +391,7 @@
 
 @media (max-width: 900px) {
   .deals-section {
-    padding: 0.5rem 0 2.5rem;
+    padding: 2.5rem 0 2.5rem;
   }
   .deals-card {
     grid-template-columns: 1fr;

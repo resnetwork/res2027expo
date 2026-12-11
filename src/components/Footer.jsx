@@ -34,8 +34,7 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
   const contacts = [
     { label: t('footer.inqGeneral'), email: 'office@res-expo.com' },
     { label: t('footer.inqSales'), email: 'sales@res-expo.com' },
-    { label: t('footer.inqPartner'), email: 'partnership@res-expo.com' },
-    { label: t('footer.inqMedia'), email: 'media@res-expo.com' },
+    { label: t('footer.inqMedia'), email: 'marketing@res-expo.com' },
   ];
 
   return (
@@ -98,7 +97,8 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
             ))}
             <div>
               <dt>{t('footer.inqPhone')}</dt>
-              <dd><a href="tel:+77750266688">+7 775 026 66 88</a></dd>
+              {/* Opens a WhatsApp chat with this number instead of a phone call */}
+              <dd><a href="https://wa.me/77750266688" target="_blank" rel="noreferrer">+7 775 026 66 88</a></dd>
             </div>
           </dl>
         </div>
