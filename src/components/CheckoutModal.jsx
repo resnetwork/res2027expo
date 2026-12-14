@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Minus, Plus, Lock, ArrowRight } from 'lucide-react';
 import './CheckoutModal.css';
 import { useLanguage } from '../contexts/LanguageContext';
-import { MAX_QTY, orderAmounts } from '../data/pricing';
+import { MAX_QTY, orderAmounts, withVat } from '../data/pricing';
 import { getUtm } from '../utils/utm';
 
 // Short checkout form for a delegate package / gala dinner ticket (Dec 2026).
@@ -14,7 +14,7 @@ const TEXTS = {
     title: 'Оформление покупки',
     qty: 'Количество',
     qtyHint: 'участников',
-    unit: 'Цена за 1',
+    unit: 'Цена за 1, с НДС',
     net: 'Сумма без НДС',
     vat: 'НДС 16%',
     total: 'К оплате',
@@ -45,7 +45,7 @@ const TEXTS = {
     title: 'Сатып алуды рәсімдеу',
     qty: 'Саны',
     qtyHint: 'қатысушы',
-    unit: '1 бірлік бағасы',
+    unit: '1 бірлік бағасы, ҚҚС-пен',
     net: 'ҚҚС-сыз сома',
     vat: 'ҚҚС 16%',
     total: 'Төлеуге',
@@ -77,7 +77,7 @@ const TEXTS = {
     title: 'Checkout',
     qty: 'Quantity',
     qtyHint: 'participants',
-    unit: 'Price per item',
+    unit: 'Price per item, incl. VAT',
     net: 'Subtotal excl. VAT',
     vat: 'VAT 16%',
     total: 'Total to pay',
@@ -108,7 +108,7 @@ const TEXTS = {
     title: '确认购买',
     qty: '数量',
     qtyHint: '位参会者',
-    unit: '单价',
+    unit: '单价（含增值税）',
     net: '不含增值税金额',
     vat: '增值税 16%',
     total: '应付金额',
@@ -256,7 +256,7 @@ const CheckoutModal = ({ productId, productTitle, onClose }) => {
               </div>
             </div>
             <dl className="co-lines">
-              <div><dt>{tx.unit}</dt><dd>{formatKzt(amounts.unit)}</dd></div>
+              <div><dt>{tx.unit}</dt><dd>{formatKzt(withVat(amounts.unit))}</dd></div>
               <div><dt>{tx.net}</dt><dd>{formatKzt(amounts.net)}</dd></div>
               <div><dt>{tx.vat}</dt><dd>{formatKzt(amounts.vat)}</dd></div>
               <div className="co-total"><dt>{tx.total}</dt><dd>{formatKzt(amounts.total)}</dd></div>

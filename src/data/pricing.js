@@ -46,9 +46,14 @@ export function unitPrice(productId, now = Date.now()) {
   return isEarlyBird(now) ? p.early : p.regular;
 }
 
+/** Amount with 16% VAT, whole tenge (the price shown on the site and charged by Robokassa). */
+export function withVat(amount) {
+  return Math.round(amount * (1 + VAT_RATE));
+}
+
 /** Order amounts in whole tenge: net (without VAT), vat and total to pay. */
 export function orderAmounts(productId, qty, now = Date.now()) {
   const net = unitPrice(productId, now) * qty;
-  const total = Math.round(net * (1 + VAT_RATE));
+  const total = withVat(net);
   return { unit: unitPrice(productId, now), net, vat: total - net, total };
 }

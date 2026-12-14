@@ -3,19 +3,19 @@ import { Check, Minus, ArrowRight } from 'lucide-react';
 import './DelegatesSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import CheckoutModal from './CheckoutModal';
-import { PRODUCTS, PACKAGE_IDS, isEarlyBird } from '../data/pricing';
+import { PRODUCTS, PACKAGE_IDS, isEarlyBird, withVat } from '../data/pricing';
 
 // Delegate packages + RES Networking Gala Dinner ticket (Dec 2026).
 // Content: "Comparison of delegate packages" (RES+ EXPO 2027); the "industry roundtable seat" row was dropped
-// on purpose. Prices (src/data/pricing.js) are per participant for 3 days, in tenge, WITHOUT 16% VAT (only the
-// net price is shown here; the checkout form shows VAT and the total).
+// on purpose. Prices in src/data/pricing.js are per participant for 3 days, in tenge, WITHOUT VAT; the cards show
+// them WITH 16% VAT (user's decision 14.12.2026: people see the amount they pay), the checkout form shows the split.
 // Early-bird prices run until 19.02.2027 inclusive (Astana time) and switch to the regular ones automatically.
 // "Buy" opens the checkout form → Robokassa payment page.
 
 // Checked once per page load: the prices switch on 20.02.2027 for anyone who opens the site after that.
 const IS_EARLY_BIRD = isEarlyBird();
 const PACKAGES = PACKAGE_IDS.map((id) => ({ id, ...PRODUCTS[id] }));
-const GALA_PRICE = PRODUCTS.gala.regular;
+const GALA_PRICE = withVat(PRODUCTS.gala.regular); // shown with VAT
 
 // Dollar prices are for reference only (payment is in tenge): official National Bank of Kazakhstan rate
 // on 14.12.2026, rounded to the nearest $10. Update USD_RATE when the rate moves noticeably.
@@ -33,7 +33,7 @@ const TEXTS = {
     subtitle: '5–7 мая 2027 · Астана, МВЦ «EXPO» · цена за одного участника на 3 дня',
     early: 'Ранняя цена −10% до 19 февраля 2027 включительно',
     recommended: 'Рекомендуем',
-    exclVat: 'без НДС',
+    inclVat: 'с НДС',
     regularFrom: (p) => `С 20 февраля — ${p}`,
     meetings: { 3: '3 гарантированные B2B-встречи', 5: '5 гарантированных B2B-встреч', 10: '10 гарантированных B2B-встреч' },
     meetingsNote: 'организует оргкомитет RES+ EXPO',
@@ -69,9 +69,9 @@ const TEXTS = {
     },
     galaEyebrow: 'Отдельный билет',
     galaText: 'Билет на одного гостя. В пакет «Премиум» один билет уже входит. Участие в ужине нужно подтвердить.',
-    galaPer: 'за гостя, без НДС',
+    galaPer: 'за гостя, с НДС',
     galaBuy: 'Купить билет',
-    footnoteBefore: 'Цены указаны в тенге без НДС 16%. Оплата производится в тенге с НДС 16%; цены в долларах — ориентировочные: при оплате картой в другой валюте сумма списания зависит от курса вашего банка. Покупка означает согласие с условиями ',
+    footnoteBefore: 'Цены указаны в тенге с НДС 16%, оплата производится в тенге. Цены в долларах — ориентировочные: при оплате картой в другой валюте сумма списания зависит от курса вашего банка. Покупка означает согласие с условиями ',
     footnoteLink: 'публичной оферты',
     footnoteAfter: ', включая порядок возврата (раздел 3).',
   },
@@ -80,7 +80,7 @@ const TEXTS = {
     subtitle: '2027 жылғы 5–7 мамыр · Астана, «EXPO» ХКО · бір қатысушыға 3 күнге арналған баға',
     early: 'Ерте баға −10% — 2027 жылғы 19 ақпанды қоса алғанда',
     recommended: 'Ұсынамыз',
-    exclVat: 'ҚҚС-сыз',
+    inclVat: 'ҚҚС-пен',
     regularFrom: (p) => `20 ақпаннан бастап — ${p}`,
     meetings: { 3: '3 кепілдендірілген B2B кездесу', 5: '5 кепілдендірілген B2B кездесу', 10: '10 кепілдендірілген B2B кездесу' },
     meetingsNote: 'RES+ EXPO ұйымдастыру комитеті ұйымдастырады',
@@ -116,9 +116,9 @@ const TEXTS = {
     },
     galaEyebrow: 'Жеке билет',
     galaText: 'Бір қонаққа арналған билет. «Премиум» пакетіне бір билет кіреді. Кешкі асқа қатысуды растау қажет.',
-    galaPer: 'бір қонаққа, ҚҚС-сыз',
+    galaPer: 'бір қонаққа, ҚҚС-пен',
     galaBuy: 'Билет сатып алу',
-    footnoteBefore: 'Бағалар теңгемен, ҚҚС 16%-сыз көрсетілген. Төлем теңгемен, ҚҚС 16%-бен жүргізіледі; доллардағы бағалар — шамамен алынған: басқа валютадағы картамен төлегенде есептен шығарылатын сома банкіңіздің бағамына байланысты. Сатып алу ',
+    footnoteBefore: 'Бағалар теңгемен, ҚҚС 16%-бен көрсетілген, төлем теңгемен жүргізіледі. Доллардағы бағалар — шамамен алынған: басқа валютадағы картамен төлегенде есептен шығарылатын сома банкіңіздің бағамына байланысты. Сатып алу ',
     footnoteLink: 'жария оферта',
     footnoteAfter: ' талаптарымен, соның ішінде қайтару тәртібімен (3-бөлім) келісуді білдіреді.',
   },
@@ -127,7 +127,7 @@ const TEXTS = {
     subtitle: 'May 5–7, 2027 · Astana, EXPO IEC · price per participant for 3 days',
     early: 'Early bird −10% until February 19, 2027 inclusive',
     recommended: 'Recommended',
-    exclVat: 'excl. VAT',
+    inclVat: 'incl. VAT',
     regularFrom: (p) => `From February 20 — ${p}`,
     meetings: { 3: '3 guaranteed B2B meetings', 5: '5 guaranteed B2B meetings', 10: '10 guaranteed B2B meetings' },
     meetingsNote: 'arranged by the RES+ EXPO organising committee',
@@ -163,9 +163,9 @@ const TEXTS = {
     },
     galaEyebrow: 'Separate ticket',
     galaText: 'Ticket for one guest. One ticket is already included in the Premium package. Attendance must be confirmed.',
-    galaPer: 'per guest, excl. VAT',
+    galaPer: 'per guest, incl. VAT',
     galaBuy: 'Buy ticket',
-    footnoteBefore: 'Prices are in tenge excluding 16% VAT. Payment is made in tenge including 16% VAT; dollar prices are approximate: if you pay with a card in another currency, the amount charged depends on your bank’s exchange rate. By purchasing you accept the terms of the ',
+    footnoteBefore: 'Prices are in tenge including 16% VAT; payment is made in tenge. Dollar prices are approximate: if you pay with a card in another currency, the amount charged depends on your bank’s exchange rate. By purchasing you accept the terms of the ',
     footnoteLink: 'public offer',
     footnoteAfter: ', including the refund procedure (section 3).',
   },
@@ -174,7 +174,7 @@ const TEXTS = {
     subtitle: '2027年5月5日至7日 · 阿斯塔纳EXPO国际展览中心 · 每位参会者3天价格',
     early: '早鸟价优惠10%，截至2027年2月19日（含）',
     recommended: '推荐',
-    exclVat: '不含增值税',
+    inclVat: '含增值税',
     regularFrom: (p) => `2月20日起 — ${p}`,
     meetings: { 3: '3场保证安排的B2B会议', 5: '5场保证安排的B2B会议', 10: '10场保证安排的B2B会议' },
     meetingsNote: '由RES+ EXPO组委会安排',
@@ -210,9 +210,9 @@ const TEXTS = {
     },
     galaEyebrow: '单独门票',
     galaText: '单人门票。高级版套餐已含1张门票。出席晚宴需提前确认。',
-    galaPer: '每位嘉宾，不含增值税',
+    galaPer: '每位嘉宾，含增值税',
     galaBuy: '购买门票',
-    footnoteBefore: '价格以坚戈计，不含16%增值税。付款以坚戈进行，含16%增值税；美元价格仅供参考：使用其他币种的银行卡付款时，实际扣款金额取决于您的发卡银行汇率。购买即表示您同意',
+    footnoteBefore: '价格以坚戈计，含16%增值税，以坚戈付款。美元价格仅供参考：使用其他币种的银行卡付款时，实际扣款金额取决于您的发卡银行汇率。购买即表示您同意',
     footnoteLink: '公开要约',
     footnoteAfter: '的条款，包括退款程序（第3节）。',
   },
@@ -239,7 +239,7 @@ const DelegatesSection = () => {
 
         <div className="dlg-grid">
           {PACKAGES.map((pkg) => {
-            const price = isEarly ? pkg.early : pkg.regular;
+            const price = withVat(isEarly ? pkg.early : pkg.regular);
             const name = tx.names[pkg.id];
             return (
               <article key={pkg.id} className={`dlg-card${pkg.featured ? ' dlg-card--featured' : ''}`}>
@@ -250,10 +250,10 @@ const DelegatesSection = () => {
 
                 <p className="dlg-price">
                   <span className="dlg-price-num">{formatKzt(price)}</span>
-                  <span className="dlg-price-vat">{tx.exclVat}</span>
+                  <span className="dlg-price-vat">{tx.inclVat}</span>
                 </p>
                 <p className="dlg-price-usd">{formatUsd(price, language)}</p>
-                {isEarly && <p className="dlg-price-later">{tx.regularFrom(formatKzt(pkg.regular))}</p>}
+                {isEarly && <p className="dlg-price-later">{tx.regularFrom(formatKzt(withVat(pkg.regular)))}</p>}
 
                 <div className="dlg-highlight">
                   <p className="dlg-highlight-main">{tx.meetings[pkg.meetings]}</p>
