@@ -75,9 +75,10 @@ export default async function handler(req, res) {
   const url = paymentUrl(cfg, {
     outSum: `${amounts.total}.00`,
     invId,
-    description: `RES+ EXPO 2027: ${productName} × ${qty}`.slice(0, 100),
+    description: `${productName}, RES EXPO 2027, ${qty} ${english ? 'pcs' : 'шт'}`,
     culture: english ? 'en' : 'ru',
     shp: { Shp_lang: context.lang || 'ru', Shp_token: token },
+    receiptItem: { name: `${productName} RES EXPO 2027`, quantity: qty, sum: amounts.total },
   });
 
   return res.status(200).json({ url, invId });

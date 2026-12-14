@@ -24,8 +24,9 @@ export default async function handler(req, res) {
   }
 
   const p = readParams(req);
-  const isTest = p.IsTest === '1';
-  if (isTest && !cfg.test) {
+  // Robokassa KZ does not document IsTest in ResultURL: while ROBOKASSA_TEST=1 every payment is a test one.
+  const isTest = p.IsTest === '1' || cfg.test;
+  if (p.IsTest === '1' && !cfg.test) {
     console.error('Test payment notification while ROBOKASSA_TEST is off', { invId: p.InvId });
     return res.status(400).send('test payments are disabled');
   }
@@ -42,7 +43,7 @@ export default async function handler(req, res) {
     outSum: p.OutSum,
     fee: p.Fee || '',
     method: p.PaymentMethod || p.IncCurrLabel || '',
-    payerEmail: p.EMail || '',
+    payerEmail: p.Email || p.EMail || '',
     isTest,
   });
   const order = sheet.ok && sheet.data ? sheet.data.order : null;

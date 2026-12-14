@@ -1,6 +1,6 @@
 // Robokassa: settings from Vercel environment variables, signatures, payment link.
-// Docs: https://docs.robokassa.ru/pay-interface/ (Kazakhstan shops: confirm the payment URL and the
-// hash algorithm with Robokassa and set ROBOKASSA_PAY_URL / ROBOKASSA_HASH accordingly).
+// Docs (Robokassa Kazakhstan): https://docs.robokassa.kz/pay-interface , /notifications-and-redirects ,
+// /testing-mode , /fiscalization (checked 14.12.2026).
 //
 // Variables (Vercel → Settings → Environment Variables, Production + Preview):
 //   ROBOKASSA_MERCHANT_LOGIN            shop id ("Идентификатор магазина")
@@ -8,12 +8,15 @@
 //   ROBOKASSA_TEST_PASSWORD1 / _2       test passwords (used only while ROBOKASSA_TEST=1)
 //   ROBOKASSA_TEST                      "1" = test payments (IsTest=1), anything else = real payments
 //   ROBOKASSA_HASH                      md5 (Robokassa default) | sha1 | sha256 | sha384 | sha512
-//   ROBOKASSA_PAY_URL                   optional, default https://auth.robokassa.ru/Merchant/Index.aspx
-//   ROBOKASSA_OUT_SUM_CURRENCY          optional (e.g. KZT) — only if Robokassa says it is needed
+//   ROBOKASSA_PAY_URL                   optional, default https://auth.robokassa.kz/Merchant/Index.aspx
+//   ROBOKASSA_RECEIPT                   "1" = send the fiscal receipt (Receipt) — only after fiscalization
+//                                       is connected in the Robokassa account (1 450 ₸/month)
+//   ROBOKASSA_TAX                       VAT code for the receipt, default vat16 (none | vat0 | vat5 | vat12 | vat16)
 import { createHash } from 'node:crypto';
 import { safeEqual } from './security.js';
 
-const DEFAULT_PAY_URL = 'https://auth.robokassa.ru/Merchant/Index.aspx';
+const DEFAULT_PAY_URL = 'https://auth.robokassa.kz/Merchant/Index.aspx';
+const TAXES = new Set(['none', 'vat0', 'vat5', 'vat12', 'vat16']);
 const HASHES = new Set(['md5', 'sha1', 'sha256', 'sha384', 'sha512']);
 
 export function robokassaConfig() {
@@ -27,7 +30,8 @@ export function robokassaConfig() {
     test,
     hash: HASHES.has(hash) ? hash : 'md5',
     payUrl: env.ROBOKASSA_PAY_URL || DEFAULT_PAY_URL,
-    currency: env.ROBOKASSA_OUT_SUM_CURRENCY || '',
+    receipt: env.ROBOKASSA_RECEIPT === '1',
+    tax: TAXES.has(env.ROBOKASSA_TAX) ? env.ROBOKASSA_TAX : 'vat16',
   };
   cfg.ok = Boolean(cfg.login && cfg.password1 && cfg.password2);
   return cfg;
@@ -51,21 +55,41 @@ function withShp(base, params) {
   return shp ? `${base}:${shp}` : base;
 }
 
-/** Link to the Robokassa payment page (GET; the site's CSP forbids posting forms to other sites). */
-export function paymentUrl(cfg, { outSum, invId, description, culture, shp }) {
-  const base = cfg.currency
-    ? `${cfg.login}:${outSum}:${invId}:${cfg.currency}:${cfg.password1}`
-    : `${cfg.login}:${outSum}:${invId}:${cfg.password1}`;
+/** Text for Description / receipt item names: Robokassa asks for no special characters. */
+export function plainText(text, maxLen) {
+  return String(text)
+    .replace(/[^\p{L}\p{N} .,-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/ ,/g, ',')
+    .trim()
+    .slice(0, maxLen);
+}
+
+/**
+ * Link to the Robokassa payment page (GET; the site's CSP forbids posting forms to other sites).
+ * Signature: MerchantLogin:OutSum:InvId[:Receipt]:Password#1[:Shp_* sorted]. Receipt (one item for the whole
+ * order) is URL-encoded once for the signature and sent as that encoded string, as in the Robokassa examples.
+ */
+export function paymentUrl(cfg, { outSum, invId, description, culture, shp, receiptItem }) {
+  const receipt =
+    cfg.receipt && receiptItem
+      ? encodeURIComponent(
+          JSON.stringify({
+            items: [{ name: plainText(receiptItem.name, 128), quantity: receiptItem.quantity, sum: receiptItem.sum, tax: cfg.tax }],
+          })
+        )
+      : '';
+  const base = `${cfg.login}:${outSum}:${invId}${receipt ? `:${receipt}` : ''}:${cfg.password1}`;
   const params = new URLSearchParams({
     MerchantLogin: cfg.login,
     OutSum: outSum,
     InvId: String(invId),
-    Description: description,
+    Description: plainText(description, 100),
     SignatureValue: digest(cfg, withShp(base, shp)),
     Culture: culture,
     Encoding: 'utf-8',
   });
-  if (cfg.currency) params.set('OutSumCurrency', cfg.currency);
+  if (receipt) params.set('Receipt', receipt);
   if (cfg.test) params.set('IsTest', '1');
   for (const [k, v] of Object.entries(shp)) params.set(k, v);
   return `${cfg.payUrl}?${params.toString()}`;
