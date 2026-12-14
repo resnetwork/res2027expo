@@ -4,7 +4,9 @@
   "outputDirectory": "dist",
   "functions": {
     "api/submit-lead.js": { "maxDuration": 60 },
-    "api/bitrix-retry.js": { "maxDuration": 60 }
+    "api/bitrix-retry.js": { "maxDuration": 60 },
+    "api/payment-create.js": { "maxDuration": 30 },
+    "api/payment-result.js": { "maxDuration": 60 }
   },
   "rewrites": [
     {

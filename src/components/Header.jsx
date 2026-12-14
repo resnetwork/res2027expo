@@ -87,6 +87,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
       label: t('nav.visitors'),
       items: [
         { label: t('nav.register'), action: 'visitor' },
+        { label: t('nav.delegates'), href: '/#delegates' },
         { label: t('nav.program2026'), href: '/#program2026' },
         { label: t('nav.program2027'), href: '/#program2027' },
       ],
@@ -253,6 +254,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
             {/* Navigation Links */}
             <nav className="mobile-nav-links">
               <a href="/#about" onClick={() => setMobileMenuOpen(false)}>{t('nav.about')}</a>
+              <a href="/#delegates" onClick={() => setMobileMenuOpen(false)}>{t('nav.delegates')}</a>
               <a href="/#program2026" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2026')}</a>
               <a href="/#program2027" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2027')}</a>
               <a href="/#reviews" onClick={() => setMobileMenuOpen(false)}>{t('nav.partners')}</a>

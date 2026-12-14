@@ -61,7 +61,31 @@
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Уведомления о заявках участников |
 | `BITRIX_WEBHOOK_URL` | Входящий вебхук Bitrix24 (`https://resexpo.bitrix24.kz/rest/<user>/<token>/`, права только crm). Секрет: только здесь и в `.env.local`, нигде больше |
 
+| `ROBOKASSA_MERCHANT_LOGIN` | Идентификатор магазина в Робокассе |
+| `ROBOKASSA_PASSWORD1`, `ROBOKASSA_PASSWORD2` | Боевые пароли №1 и №2 Робокассы |
+| `ROBOKASSA_TEST_PASSWORD1`, `ROBOKASSA_TEST_PASSWORD2` | Тестовые пароли (работают только при `ROBOKASSA_TEST=1`) |
+| `ROBOKASSA_TEST` | `1` — тестовые платежи (IsTest=1), иначе настоящие |
+| `ROBOKASSA_HASH` | Алгоритм подписи из кабинета Робокассы: `md5` (по умолчанию), `sha256`… |
+| `ROBOKASSA_PAY_URL`, `ROBOKASSA_OUT_SUM_CURRENCY` | Необязательные: адрес страницы оплаты (по умолчанию `auth.robokassa.ru`), валюта суммы |
+
 После изменения переменной в Vercel нужен Redeploy. Значение секрета Vercel повторно не показывает.
+
+## Онлайн-оплата: делегатские пакеты и гала-ужин (Робокасса, декабрь 2026)
+
+- Блок `src/components/DelegatesSection.jsx` (`#delegates`, после «Тематических зон»): 3 пакета + гала-ужин.
+  Цены — ОДНА таблица `src/data/pricing.js` (сайт и сервер), без НДС; ранние цены до 19.02.2027 включительно,
+  20.02 переключаются сами. Доллары «≈ $» — по курсу Нацбанка 14.12.2026 (`USD_RATE` в DelegatesSection).
+- «Купить» → `CheckoutModal.jsx` (ФИО, компания, email, телефон, кол-во 1–10, согласие с офертой) →
+  `api/payment-create.js`: сумма с НДС считается на сервере, строка «Ожидает оплаты» в лист «Оплаты» таблицы
+  заявок (номер заказа = InvId, счётчик `ORDER_SEQ` в свойствах Apps Script, с 1001) → ссылка на Робокассу (GET:
+  в CSP стоит `form-action 'self'`; личных данных в ссылке нет, только `Shp_lang`, `Shp_token`).
+- `api/payment-result.js` (Result URL, пароль №2) → Apps Script помечает «Оплачено» и шлёт письмо покупателю →
+  Telegram → ответ `OK<InvId>` → Bitrix в фоне (сделка «Оплата с сайта», OPPORTUNITY = сумма). Повтор
+  уведомления не дублирует. Тестовые уведомления отклоняются, если `ROBOKASSA_TEST` не `1`.
+- `api/payment-success.js` / `api/payment-fail.js` → `/#payment-success|pending|fail-<lang>-<№>` (`PaymentResultPage.jsx`).
+- В кабинете Робокассы: Result URL `https://res-expo.com/api/payment-result` (POST), Success URL
+  `https://res-expo.com/api/payment-success`, Fail URL `https://res-expo.com/api/payment-fail`.
+- Без переменных Робокассы форма отвечает «Онлайн-оплата временно недоступна» (ничего не пишет).
 
 ## Bitrix24 (заявки участников, ТЗ v1.0 от 05.12.2026, утверждено Ботой)
 
@@ -147,7 +171,7 @@ DKIM `google._domainkey` (2048, аутентификация включена), 
 
 ## Соглашения
 
-- Коммиты: `fix: website vX.Y (кратко)` / `feat: website vX.Y (кратко)`, последняя на сайте — **v7.1** (подзаголовок главной про водные ресурсы, «© 2027 RES+ EXPO» в подвале; v7.0 — редизайн из ветки `design-gitex` + всё из v6.3–v6.5: Bitrix24, политика/оферта, готовые HTML для Meta; выложен 11.12.2026). Ветка `design-a` устарела.
+- Коммиты: `fix: website vX.Y (кратко)` / `feat: website vX.Y (кратко)`, последняя на сайте — **v7.2** (делегатские пакеты + гала-ужин, оплата через Робокассу — ждёт подключения магазина; v7.1 — подзаголовок главной про водные ресурсы, «© 2027 RES+ EXPO» в подвале; v7.0 — редизайн из ветки `design-gitex` + всё из v6.3–v6.5: Bitrix24, политика/оферта, готовые HTML для Meta; выложен 11.12.2026). Ветка `design-a` устарела.
 - Коммитить и пушить только по просьбе пользователя; push в `main` = выкладка на боевой сайт.
 - Проверять API на боевом сайте только запросами, которые ничего не пишут (GET → 405, OPTIONS → 204,
   `hpField` → фальшивый 200). Тестовые заявки — только с согласия пользователя и с пометкой «ТЕСТ — удалить».

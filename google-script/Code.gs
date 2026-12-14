@@ -30,6 +30,14 @@
  * - Необязательные свойства скрипта: NOTIFY_EMAIL (куда слать письмо вместо office@,
  *   например на время теста), RETRY_URL (по умолчанию https://res-expo.com/api/bitrix-retry).
  * - Ссылки вебхука Bitrix здесь НЕТ и не должно быть: она только в Vercel.
+ *
+ * ОНЛАЙН-ОПЛАТА (Робокасса, делегатские пакеты и гала-ужин):
+ * - Лист «Оплаты» создаётся сам при первом заказе. Номер заказа = InvId в Робокассе,
+ *   счётчик в свойстве скрипта ORDER_SEQ (первый заказ — №1001; свойство не менять вручную).
+ * - Статусы: «Ожидает оплаты» (человек ушёл на страницу оплаты) → «Оплачено» / «Оплачено (тест)».
+ * - После оплаты скрипт отправляет покупателю письмо-подтверждение (от аккаунта владельца скрипта,
+ *   «Ответить» — на office@res-expo.com; адрес меняет свойство ORDER_REPLY_TO).
+ * - Если оплаченный заказ не дошёл в Bitrix — письмо на NOTIFY_EMAIL / office@res-expo.com.
  */
 
 // Название листа для заявок на участие
@@ -114,6 +122,12 @@ function doPost(e) {
 
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Онлайн-оплата (Робокасса): лист «Оплаты», см. раздел в конце файла
+    if (data.action === 'order_create') return jsonOutput(handleOrderCreate(ss, data));
+    if (data.action === 'order_paid') return jsonOutput(handleOrderPaid(ss, data));
+    if (data.action === 'order_bitrix') return jsonOutput(handleOrderBitrix(ss, data));
+
     var sheet = getTargetSheet(ss);
 
     // 1. Проверяем наличие строки заголовков. Если таблица пуста — создаем шапку
@@ -562,4 +576,266 @@ function setupBitrixRetry() {
 
   Logger.log('Готово: триггер retryBitrixLeads (каждые 5 минут) создан. Осталось писем на сегодня: ' +
     MailApp.getRemainingDailyQuota());
+}
+
+
+// =========================================================================
+// Онлайн-оплата (Робокасса): лист «Оплаты», номера заказов, письмо покупателю
+// Вызывается из doPost под блокировкой (action = order_create / order_paid / order_bitrix).
+// =========================================================================
+
+var ORDERS_SHEET_NAME = 'Оплаты';
+var ORDER_HEADERS = [
+  'Дата заказа',
+  '№ заказа',
+  'Статус',
+  'Товар',
+  'Кол-во',
+  'Цена за 1, ₸ без НДС',
+  'Сумма без НДС, ₸',
+  'НДС 16%, ₸',
+  'К оплате, ₸',
+  'ФИО',
+  'Компания',
+  'Email',
+  'Телефон / WhatsApp',
+  'Язык',
+  'Страница',
+  'UTM',
+  'Дата оплаты',
+  'Оплачено (Робокасса), ₸',
+  'Способ оплаты',
+  'Комиссия Робокассы',
+  'Тест',
+  'Письмо покупателю',
+  'Bitrix',
+  'Код товара (служебное)',
+  'Токен (служебное, не менять)'
+];
+var ORDER_WIDTHS = [140, 90, 150, 260, 60, 110, 120, 100, 120, 200, 200, 200, 150, 60, 220, 180, 140, 120, 140, 110, 60, 170, 260, 100, 120];
+var OC = {
+  date: 1, invId: 2, status: 3, product: 4, qty: 5, unit: 6, net: 7, vat: 8, total: 9,
+  name: 10, company: 11, email: 12, phone: 13, lang: 14, page: 15, utm: 16,
+  paidAt: 17, paid: 18, method: 19, fee: 20, test: 21, mail: 22, bitrix: 23, code: 24, token: 25
+};
+var ORDER_STATUS_WAIT = 'Ожидает оплаты';
+var ORDER_STATUS_PAID = 'Оплачено';
+var ORDER_FIRST_NUMBER = 1000; // первый заказ получит №1001
+var DEFAULT_ORDER_REPLY_TO = 'office@res-expo.com';
+
+var ORDER_NAMES_EN = {
+  basic: 'Basic delegate package',
+  standard: 'Standard delegate package',
+  premium: 'Premium delegate package',
+  gala: 'RES Networking Gala Dinner ticket'
+};
+
+function getOrdersSheet(ss) {
+  var sheet = ss.getSheetByName(ORDERS_SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(ORDERS_SHEET_NAME);
+  var first = sheet.getRange(1, 1).getValue();
+  if (!first || String(first).trim() === '') {
+    sheet.getRange(1, 1, 1, ORDER_HEADERS.length).setValues([ORDER_HEADERS])
+      .setBackground('#0f4a3e')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold')
+      .setFontSize(10)
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle')
+      .setWrap(true);
+    sheet.setFrozenRows(1);
+    for (var i = 0; i < ORDER_WIDTHS.length; i++) sheet.setColumnWidth(i + 1, ORDER_WIDTHS[i]);
+  }
+  return sheet;
+}
+
+function findOrderRow(sheet, invId) {
+  var lastRow = sheet.getLastRow();
+  if (!invId || lastRow < 2) return 0;
+  var cell = sheet.getRange(2, OC.invId, lastRow - 1, 1)
+    .createTextFinder(String(invId))
+    .matchEntireCell(true)
+    .findNext();
+  return cell ? cell.getRow() : 0;
+}
+
+function nextOrderNumber() {
+  var props = PropertiesService.getScriptProperties();
+  var n = Number(props.getProperty('ORDER_SEQ')) || ORDER_FIRST_NUMBER;
+  n += 1;
+  props.setProperty('ORDER_SEQ', String(n));
+  return n;
+}
+
+/** Человек нажал «Перейти к оплате»: строка «Ожидает оплаты» и номер заказа для Робокассы */
+function handleOrderCreate(ss, data) {
+  var sheet = getOrdersSheet(ss);
+  var invId = nextOrderNumber();
+  var row = [
+    String(data.date || Utilities.formatDate(new Date(), 'Asia/Almaty', 'dd.MM.yyyy, HH:mm:ss')),
+    invId,
+    ORDER_STATUS_WAIT + (data.isTest ? ' (тест)' : ''),
+    String(data.productName || ''),
+    Number(data.qty) || 0,
+    Number(data.unit) || 0,
+    Number(data.net) || 0,
+    Number(data.vat) || 0,
+    Number(data.total) || 0,
+    String(data.name || ''),
+    String(data.company || ''),
+    String(data.email || ''),
+    String(data.phone || ''),
+    String(data.lang || ''),
+    String(data.pageUrl || ''),
+    String(data.utm || ''),
+    '', '', '', '',
+    data.isTest ? 'да' : 'нет',
+    '', '',
+    String(data.product || ''),
+    String(data.token || '')
+  ].map(escapeCell);
+  var target = sheet.getLastRow() + 1;
+  sheet.getRange(target, 1, 1, row.length).setValues([row]);
+  sheet.getRange(target, OC.phone).setNumberFormat('@');
+  sheet.getRange(target, OC.unit, 1, 4).setNumberFormat('#,##0');
+  return { status: 'success', invId: invId, row: target };
+}
+
+/** Робокасса подтвердила оплату (подпись уже проверена сайтом) */
+function handleOrderPaid(ss, data) {
+  var sheet = getOrdersSheet(ss);
+  var row = findOrderRow(sheet, data.invId);
+  if (!row) return { status: 'error', message: 'Order not found' };
+  var v = sheet.getRange(row, 1, 1, ORDER_HEADERS.length).getValues()[0];
+  if (v[OC.token - 1] && String(data.token || '') !== String(v[OC.token - 1])) {
+    return { status: 'error', message: 'Token mismatch' };
+  }
+
+  var order = orderFromRow(ss, sheet, row, v);
+  if (String(v[OC.status - 1]).indexOf(ORDER_STATUS_PAID) === 0) {
+    return { status: 'success', alreadyPaid: true, order: order };
+  }
+
+  var paid = Math.round(Number(String(data.outSum || '0').replace(',', '.')) || 0);
+  order.mismatch = paid !== Math.round(Number(v[OC.total - 1]) || 0);
+  var status = ORDER_STATUS_PAID + (data.isTest ? ' (тест)' : '') + (order.mismatch ? ' — СУММА НЕ СОВПАДАЕТ' : '');
+  sheet.getRange(row, OC.status).setValue(status).setBackground(order.mismatch ? '#f8d7da' : '#d4edda');
+  sheet.getRange(row, OC.paidAt).setValue(Utilities.formatDate(new Date(), 'Asia/Almaty', 'dd.MM.yyyy, HH:mm:ss'));
+  sheet.getRange(row, OC.paid).setValue(paid).setNumberFormat('#,##0');
+  sheet.getRange(row, OC.method).setValue(escapeCell(String(data.method || '')));
+  sheet.getRange(row, OC.fee).setValue(escapeCell(String(data.fee || '')));
+  sheet.getRange(row, OC.test).setValue(data.isTest ? 'да' : 'нет');
+
+  var mail = sendOrderEmail(order, !!data.isTest);
+  order.emailSent = mail.ok;
+  sheet.getRange(row, OC.mail).setValue(mail.ok
+    ? 'отправлено ' + Utilities.formatDate(new Date(), 'Asia/Almaty', 'dd.MM HH:mm')
+    : 'ОШИБКА: ' + mail.message);
+  return { status: 'success', alreadyPaid: false, order: order };
+}
+
+/** Итог отправки оплаченного заказа в Bitrix24 */
+function handleOrderBitrix(ss, data) {
+  var sheet = getOrdersSheet(ss);
+  var row = findOrderRow(sheet, data.invId);
+  if (!row) return { status: 'error', message: 'Order not found' };
+  if (data.ok === true) {
+    sheet.getRange(row, OC.bitrix).setValue(escapeCell('отправлено: ' + String(data.dealUrl || '')));
+  } else {
+    var message = String(data.message || 'ошибка');
+    sheet.getRange(row, OC.bitrix).setValue(escapeCell('ОШИБКА: ' + message)).setBackground('#f8d7da');
+    try {
+      var to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || DEFAULT_NOTIFY_EMAIL;
+      MailApp.sendEmail(to, 'RES+ EXPO: оплаченный заказ №' + data.invId + ' не дошёл в Bitrix',
+        'Оплата получена и записана в лист «Оплаты», но сделку в Bitrix24 создать не удалось — внесите её вручную.\n\n' +
+        'Заказ №' + data.invId + '\nСтрока: ' + rowLink(ss, sheet, row) + '\nОшибка: ' + message);
+    } catch (err) {
+      Logger.log('Order Bitrix failure email error: ' + err);
+    }
+  }
+  return { status: 'success' };
+}
+
+function orderFromRow(ss, sheet, row, v) {
+  return {
+    invId: v[OC.invId - 1],
+    productName: String(v[OC.product - 1]),
+    productCode: String(v[OC.code - 1]),
+    qty: Number(v[OC.qty - 1]) || 0,
+    unit: Number(v[OC.unit - 1]) || 0,
+    net: Number(v[OC.net - 1]) || 0,
+    vat: Number(v[OC.vat - 1]) || 0,
+    total: Number(v[OC.total - 1]) || 0,
+    name: String(v[OC.name - 1]),
+    company: String(v[OC.company - 1]),
+    email: String(v[OC.email - 1]),
+    phone: String(v[OC.phone - 1]),
+    lang: String(v[OC.lang - 1]),
+    pageUrl: String(v[OC.page - 1]),
+    rowUrl: rowLink(ss, sheet, row)
+  };
+}
+
+function formatKzt(n) {
+  return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+}
+
+/** Письмо-подтверждение покупателю: русский (ru, kk) или английский (en, zh) */
+function sendOrderEmail(order, isTest) {
+  try {
+    if (!order.email) return { ok: false, message: 'нет email' };
+    var english = order.lang === 'en' || order.lang === 'zh';
+    var product = english ? (ORDER_NAMES_EN[order.productCode] || order.productName) : order.productName;
+    var replyTo = PropertiesService.getScriptProperties().getProperty('ORDER_REPLY_TO') || DEFAULT_ORDER_REPLY_TO;
+    var testMark = isTest ? (english ? '[TEST] ' : '[ТЕСТ] ') : '';
+    var subject, body;
+    if (english) {
+      subject = testMark + 'RES+ EXPO 2027: payment received, order No. ' + order.invId;
+      body = [
+        'Dear ' + order.name + ',',
+        '',
+        'Thank you for your purchase. We have received your payment. This e-mail confirms your order.',
+        '',
+        'Order No. ' + order.invId,
+        product + ' × ' + order.qty,
+        'Paid: ' + formatKzt(order.total) + ' (incl. 16% VAT: ' + formatKzt(order.vat) + ')',
+        '',
+        'RES+ EXPO 2027 — May 5–7, 2027, Astana, EXPO International Exhibition Centre.',
+        '',
+        'Our manager will contact you to confirm the participants\' details for the badges.',
+        'Questions: ' + replyTo + ', WhatsApp +7 775 026 66 88.',
+        'Terms of purchase and refunds: https://res-expo.com/en/oferta',
+        '',
+        'Best regards,',
+        'RES+ EXPO team',
+        'https://res-expo.com'
+      ].join('\n');
+    } else {
+      subject = testMark + 'RES+ EXPO 2027: оплата получена, заказ №' + order.invId;
+      body = [
+        'Здравствуйте, ' + order.name + '!',
+        '',
+        'Спасибо за покупку. Мы получили оплату — это письмо подтверждает ваш заказ.',
+        '',
+        'Заказ №' + order.invId,
+        product + ' × ' + order.qty,
+        'Оплачено: ' + formatKzt(order.total) + ' (в том числе НДС 16%: ' + formatKzt(order.vat) + ')',
+        '',
+        'RES+ EXPO 2027 — 5–7 мая 2027, Астана, МВЦ «EXPO».',
+        '',
+        'Менеджер свяжется с вами, чтобы уточнить данные участников для бейджей.',
+        'Вопросы: ' + replyTo + ', WhatsApp +7 775 026 66 88.',
+        'Условия покупки и возврата: https://res-expo.com/oferta',
+        '',
+        'С уважением,',
+        'команда RES+ EXPO',
+        'https://res-expo.com'
+      ].join('\n');
+    }
+    MailApp.sendEmail({ to: order.email, subject: subject, body: body, name: 'RES+ EXPO', replyTo: replyTo });
+    return { ok: true };
+  } catch (err) {
+    Logger.log('Order email error: ' + err);
+    return { ok: false, message: String(err).slice(0, 200) };
+  }
 }

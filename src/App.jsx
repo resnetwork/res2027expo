@@ -11,6 +11,7 @@ import ReviewsSection from './components/ReviewsSection';
 import PartnersInvite from './components/PartnersInvite';
 import StartupCompetitionSection from './components/StartupCompetitionSection';
 import LogosSection from './components/LogosSection';
+import DelegatesSection from './components/DelegatesSection';
 import NewsSection from './components/NewsSection';
 import Footer from './components/Footer';
 
@@ -21,6 +22,7 @@ import PolicyPage from './components/PolicyPage';
 import OfertaPage from './components/OfertaPage';
 import GalleryPage from './components/GalleryPage';
 import ProgramPage from './components/ProgramPage';
+import PaymentResultPage from './components/PaymentResultPage';
 import { useLanguage } from './contexts/LanguageContext';
 
 function App() {
@@ -32,6 +34,8 @@ function App() {
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
   // Programme pages from the header "Visitors" menu: '2026' (#program2026), '2027' (#program2027) or null
   const [programYear, setProgramYear] = useState(null);
+  // Return from Robokassa: { status: 'success' | 'fail' | 'pending', orderId } (#payment-success-ru-1001) or null
+  const [paymentResult, setPaymentResult] = useState(null);
   
   // /en/policy, /kk/oferta … — те же страницы, язык берётся из адреса (см. LanguageContext)
   const langPageMatch = window.location.pathname.match(/^\/(ru|kk|en|zh)\/(policy|oferta)\/?$/);
@@ -66,6 +70,19 @@ function App() {
     setProgramYear(null);
     window.history.pushState(null, '', window.location.pathname + window.location.search);
     window.scrollTo({ top: 0 });
+  };
+
+  const handleClosePayment = () => {
+    setPaymentResult(null);
+    window.history.pushState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0 });
+  };
+
+  // "Try again" after a failed payment: back to the delegate packages block
+  const handleRetryPayment = () => {
+    setPaymentResult(null);
+    window.history.pushState(null, '', '/#delegates');
+    setTimeout(() => document.getElementById('delegates')?.scrollIntoView(), 50);
   };
 
   const handleOpenStand = (area = '', role = 'stand') => {
@@ -145,6 +162,15 @@ function App() {
         hash.startsWith('#registration') ||
         hash === '#visitor' ||
         hash === '#preregistration';
+
+      const paymentMatch = hash.match(/^#payment-(success|fail|pending)(?:-(ru|kk|en|zh))?(?:-(\d{1,12}))?$/);
+      if (paymentMatch) {
+        if (paymentMatch[2]) setLanguage(paymentMatch[2]);
+        setPaymentResult({ status: paymentMatch[1], orderId: paymentMatch[3] || '' });
+        window.scrollTo({ top: 0 });
+      } else {
+        setPaymentResult(null);
+      }
 
       const programMatch = hash.match(/^#program-?(2026|2027)/);
       if (programMatch && !isStandHash && !isGalleryHash && !isVisitorHash) {
@@ -254,6 +280,21 @@ function App() {
     );
   }
 
+  // Return from Robokassa (#payment-success-ru-1001 etc.)
+  if (paymentResult) {
+    return (
+      <PaymentResultPage
+        status={paymentResult.status}
+        orderId={paymentResult.orderId}
+        onBackToHome={handleClosePayment}
+        onRetry={handleRetryPayment}
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
+    );
+  }
+
   // Programme pages (#program2026, #program2027) — "information will come later" for now
   if (programYear) {
     return (
@@ -297,6 +338,7 @@ function App() {
         <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />
         <ThematicZones onOpenStand={handleOpenStand} />
+        <DelegatesSection />
         <SpeakersSection onBecomeSpeaker={() => handleOpenStand('', 'speaker')} />
         <ReviewsSection />
         <BadgeSection />

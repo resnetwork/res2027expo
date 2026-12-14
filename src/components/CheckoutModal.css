@@ -1,0 +1,339 @@
+/* Checkout dialog for delegate packages (CheckoutModal.jsx): site colours, white card radius 20px. */
+
+.co-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 47, 39, 0.6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: co-fade 0.18s ease-out;
+}
+
+.co-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  padding: 1.75rem;
+  color: #1f2d29;
+  animation: co-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes co-fade {
+  from { opacity: 0; }
+}
+
+@keyframes co-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+.co-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.co-eyebrow {
+  margin: 0 0 0.3rem;
+  color: #1f8a5e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.co-title {
+  margin: 0;
+  color: var(--bg-dark-green);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.co-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f7f4;
+  color: var(--bg-dark-green);
+  cursor: pointer;
+}
+
+.co-close:hover {
+  background: #e1efe8;
+}
+
+/* ---------- order summary ---------- */
+
+.co-summary {
+  background: #f1f7f4;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.co-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(15, 74, 62, 0.12);
+}
+
+.co-label-inline {
+  font-weight: 700;
+}
+
+.co-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.2rem;
+  box-shadow: inset 0 0 0 1px rgba(15, 74, 62, 0.15);
+}
+
+.co-qty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bg-dark-green);
+  cursor: pointer;
+}
+
+.co-qty button:hover:not(:disabled) {
+  background: #e1efe8;
+}
+
+.co-qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.co-qty output {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.co-lines {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.co-lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.co-lines dt {
+  color: #5d6b67;
+}
+
+.co-lines dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.co-lines .co-total {
+  margin-top: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(15, 74, 62, 0.12);
+}
+
+.co-lines .co-total dt {
+  color: #1f2d29;
+  font-weight: 800;
+}
+
+.co-lines .co-total dd {
+  color: var(--bg-dark-green);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* ---------- fields ---------- */
+
+.co-fields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.co-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.co-field span {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.co-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #c9d6d1;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem; /* 16px: no zoom on iOS */
+  color: #1f2d29;
+  background: #ffffff;
+}
+
+.co-field input:focus {
+  outline: none;
+  border-color: var(--bg-dark-green);
+  box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.35);
+}
+
+.co-field small {
+  color: #6b7975;
+  font-size: 0.8rem;
+}
+
+.co-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.co-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.co-consent input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.1rem;
+  accent-color: var(--bg-dark-green);
+}
+
+.co-consent a {
+  color: var(--bg-dark-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.co-error {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #fdecee;
+  color: #9b1c2c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.co-pay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-dark-green);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.co-pay:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.co-pay:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.co-pay:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.co-pay:focus-visible,
+.co-close:focus-visible,
+.co-qty button:focus-visible {
+  outline: 3px solid #3ddc97;
+  outline-offset: 2px;
+}
+
+.co-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  color: #6b7975;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .co-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .co-card {
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    padding: 1.4rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-overlay,
+  .co-card {
+    animation: none;
+  }
+  .co-pay {
+    transition: none;
+  }
+}

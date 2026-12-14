@@ -11,6 +11,7 @@ const CATEGORY_ID = 5;
 const STAGE_NEW = 'C5:NEW';
 const CLOSED_STAGES = new Set(['C5:WON', 'C5:LOSE']);
 const FORM_NAME = 'submit-lead';
+const PAYMENT_FORM_NAME = 'payment';
 const SOURCE_TEXT = 'Заявка с res-expo.com';
 
 const MIN_GAP_MS = 550; // incoming webhooks allow ~2 requests per second
@@ -253,7 +254,7 @@ function contactFields(lead, meta, { email, phone, companyId }) {
     UF_CRM_693BFD42AB021: lead.company,
     UF_CRM_693BFD42B7186: lead.countryCity,
     UF_CRM_693BFD42C5120: meta.originId,
-    UF_CRM_69C28D7D9F44A: FORM_NAME,
+    UF_CRM_69C28D7D9F44A: meta.payment ? PAYMENT_FORM_NAME : FORM_NAME,
     UF_CRM_CONSENT: lead.agreementNewsletter ? CONSENT_YES : CONSENT_NO,
     ...rolesFields(CONTACT_ROLE_FIELDS, meta.lang, rolesText),
   };
@@ -281,9 +282,11 @@ function companyFields(lead, { email, phone }) {
 export function dealFields(lead, meta, { contactId, companyId }) {
   const city = cityFrom(lead.countryCity);
   const rolesText = lead.roles.join(', ');
-  const test = isTestLead(lead) ? 'TEST: ' : '';
+  // meta.payment: paid order from /api/payment-result (amount in tenge incl. VAT, test = Robokassa test mode)
+  const payment = meta.payment || null;
+  const test = isTestLead(lead) || payment?.test ? 'TEST: ' : '';
   const f = {
-    TITLE: `${test}Заявка с сайта: ${lead.company || lead.name}`,
+    TITLE: `${test}${payment ? 'Оплата с сайта' : 'Заявка с сайта'}: ${lead.company || lead.name}`,
     CATEGORY_ID: CATEGORY_ID,
     STAGE_ID: STAGE_NEW,
     TYPE_ID: 'SALE',
@@ -292,16 +295,17 @@ export function dealFields(lead, meta, { contactId, companyId }) {
     SOURCE_ID: 'WEB',
     SOURCE_DESCRIPTION: sourceDescription(meta),
     CONTACT_ID: contactId,
-    COMMENTS: ['Заявка с сайта res-expo.com', ...leadLines(lead, meta).map(html)].join('<br>'),
+    COMMENTS: [payment ? 'Оплата на сайте res-expo.com (Робокасса)' : 'Заявка с сайта res-expo.com', ...leadLines(lead, meta).map(html)].join('<br>'),
     ORIGINATOR_ID,
     ORIGIN_ID: meta.originId,
     UF_CRM_693BFD42E42A0: lead.company,
     UF_CRM_693BFD42F358E: lead.countryCity,
     UF_CRM_693BFD430B682: meta.originId,
-    UF_CRM_69C28D7E05F99: FORM_NAME,
+    UF_CRM_69C28D7E05F99: payment ? PAYMENT_FORM_NAME : FORM_NAME,
     UF_CRM_1765536454360: DEAL_SOURCE_SITE_ID,
     ...rolesFields(DEAL_ROLE_FIELDS, meta.lang, rolesText),
   };
+  if (payment?.amount) f.OPPORTUNITY = payment.amount;
   if (companyId) f.COMPANY_ID = companyId;
   if (city) f.UF_CRM_1765536365274 = city;
   if (DEAL_LANG_IDS[meta.lang]) f.UF_CRM_1765536324577 = DEAL_LANG_IDS[meta.lang];
@@ -317,7 +321,9 @@ export function dealFields(lead, meta, { contactId, companyId }) {
 
 function repeatComment(lead, meta) {
   return [
-    `Повторная заявка с res-expo.com (${almatyTime(meta.createdAt)}, Asia/Almaty).`,
+    meta.payment
+      ? `${meta.payment.test ? 'ТЕСТ: ' : ''}Оплата на res-expo.com через Робокассу (${almatyTime(meta.createdAt)}, Asia/Almaty).`
+      : `Повторная заявка с res-expo.com (${almatyTime(meta.createdAt)}, Asia/Almaty).`,
     ...leadLines(lead, meta).map(plain),
   ].join('\n');
 }
