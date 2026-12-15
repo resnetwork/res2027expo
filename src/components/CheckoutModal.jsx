@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Minus, Plus, Lock, ArrowRight } from 'lucide-react';
 import './CheckoutModal.css';
 import { useLanguage } from '../contexts/LanguageContext';
+import RobokassaLogo from './RobokassaLogo';
 import { maxQty, orderAmounts, withVat } from '../data/pricing';
 import { getUtm } from '../utils/utm';
 
@@ -30,7 +31,7 @@ const TEXTS = {
     policy: 'обработку персональных данных',
     pay: 'Перейти к оплате',
     paying: 'Переходим к оплате…',
-    secure: 'Оплата картой через Робокассу. Подтверждение придёт на email.',
+    secure: 'Оплата картой Visa или Mastercard на защищённой странице Robokassa. Подтверждение придёт на email.',
     close: 'Закрыть',
     errors: {
       required: 'Заполните ФИО, email и телефон.',
@@ -63,7 +64,7 @@ const TEXTS = {
     consentAfter: ' келісім беремін',
     pay: 'Төлемге өту',
     paying: 'Төлемге өтудеміз…',
-    secure: 'Робокасса арқылы картамен төлеу. Растау email-ге келеді.',
+    secure: 'Robokassa қорғалған бетінде Visa немесе Mastercard картасымен төлеу. Растау email-ге келеді.',
     close: 'Жабу',
     errors: {
       required: 'Аты-жөнін, email мен телефонды толтырыңыз.',
@@ -95,7 +96,7 @@ const TEXTS = {
     policy: 'processing of personal data',
     pay: 'Proceed to payment',
     paying: 'Redirecting to payment…',
-    secure: 'Card payment via Robokassa. A confirmation will be sent to your email.',
+    secure: 'Pay by Visa or Mastercard on the secure Robokassa page. A confirmation will be sent to your email.',
     close: 'Close',
     errors: {
       required: 'Please fill in your name, email and phone.',
@@ -127,7 +128,7 @@ const TEXTS = {
     policy: '个人信息处理',
     pay: '前往付款',
     paying: '正在前往付款…',
-    secure: '通过 Robokassa 银行卡付款。确认信将发送至您的邮箱。',
+    secure: '在 Robokassa 安全页面使用 Visa 或 Mastercard 付款。确认信将发送至您的邮箱。',
     close: '关闭',
     errors: {
       required: '请填写姓名、电子邮箱和电话。',
@@ -323,8 +324,11 @@ const CheckoutModal = ({ productId, productTitle, onClose }) => {
           </button>
           <p className="co-secure">
             <Lock size={14} aria-hidden="true" />
-            {tx.secure}
+            <span>{tx.secure}</span>
           </p>
+          <div className="co-rk">
+            <RobokassaLogo className="co-rk-logo" />
+          </div>
         </form>
       </div>
     </div>

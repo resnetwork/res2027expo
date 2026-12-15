@@ -307,6 +307,7 @@
 
 .co-pay:focus-visible,
 .co-close:focus-visible,
+.co-rk-logo:focus-visible,
 .co-qty button:focus-visible {
   outline: 3px solid #3ddc97;
   outline-offset: 2px;
@@ -318,9 +319,30 @@
   justify-content: center;
   gap: 0.4rem;
   margin: 0.75rem 0 0;
-  color: #6b7975;
+  color: #5d6b67;
   font-size: 0.82rem;
   text-align: center;
+}
+
+.co-secure svg {
+  flex-shrink: 0;
+}
+
+.co-rk {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.co-rk-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 4px;
+}
+
+.co-rk-logo img {
+  display: block;
 }
 
 @media (max-width: 560px) {

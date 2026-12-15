@@ -3,6 +3,7 @@ import { Check, Minus, ArrowRight } from 'lucide-react';
 import './DelegatesSection.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import CheckoutModal from './CheckoutModal';
+import RobokassaLogo from './RobokassaLogo';
 import { PRODUCTS, PACKAGE_IDS, isEarlyBird, withVat } from '../data/pricing';
 
 // Delegate packages + RES Networking Gala Dinner ticket (Dec 2026).
@@ -71,6 +72,7 @@ const TEXTS = {
     galaText: 'Билет на одного гостя. В пакет «Премиум» один билет уже входит. Участие в ужине нужно подтвердить.',
     galaPer: 'за гостя, с НДС',
     galaBuy: 'Купить билет',
+    payNote: 'Оплата картой Visa или Mastercard через Robokassa. Данные карты вводятся на защищённой странице Robokassa, мы их не видим и не храним. Подтверждение придёт на email.',
     footnoteBefore: 'Цены указаны в тенге с НДС 16%, оплата производится в тенге. Цены в долларах — ориентировочные: при оплате картой в другой валюте сумма списания зависит от курса вашего банка. Покупка означает согласие с условиями ',
     footnoteLink: 'публичной оферты',
     footnoteAfter: ', включая порядок возврата (раздел 3).',
@@ -118,6 +120,7 @@ const TEXTS = {
     galaText: 'Бір қонаққа арналған билет. «Премиум» пакетіне бір билет кіреді. Кешкі асқа қатысуды растау қажет.',
     galaPer: 'бір қонаққа, ҚҚС-пен',
     galaBuy: 'Билет сатып алу',
+    payNote: 'Visa немесе Mastercard картасымен Robokassa арқылы төлеу. Карта деректері Robokassa қорғалған бетінде енгізіледі, біз оларды көрмейміз және сақтамаймыз. Растау email-ге келеді.',
     footnoteBefore: 'Бағалар теңгемен, ҚҚС 16%-бен көрсетілген, төлем теңгемен жүргізіледі. Доллардағы бағалар — шамамен алынған: басқа валютадағы картамен төлегенде есептен шығарылатын сома банкіңіздің бағамына байланысты. Сатып алу ',
     footnoteLink: 'жария оферта',
     footnoteAfter: ' талаптарымен, соның ішінде қайтару тәртібімен (3-бөлім) келісуді білдіреді.',
@@ -165,6 +168,7 @@ const TEXTS = {
     galaText: 'Ticket for one guest. One ticket is already included in the Premium package. Attendance must be confirmed.',
     galaPer: 'per guest, incl. VAT',
     galaBuy: 'Buy ticket',
+    payNote: 'Pay by Visa or Mastercard via Robokassa. Card details are entered on the secure Robokassa page; we never see or store them. A confirmation will be sent to your email.',
     footnoteBefore: 'Prices are in tenge including 16% VAT; payment is made in tenge. Dollar prices are approximate: if you pay with a card in another currency, the amount charged depends on your bank’s exchange rate. By purchasing you accept the terms of the ',
     footnoteLink: 'public offer',
     footnoteAfter: ', including the refund procedure (section 3).',
@@ -212,6 +216,7 @@ const TEXTS = {
     galaText: '单人门票。高级版套餐已含1张门票。出席晚宴需提前确认。',
     galaPer: '每位嘉宾，含增值税',
     galaBuy: '购买门票',
+    payNote: '通过 Robokassa 使用 Visa 或 Mastercard 付款。银行卡信息在 Robokassa 的安全页面上输入，我们不会看到或保存。确认信将发送至您的邮箱。',
     footnoteBefore: '价格以坚戈计，含16%增值税，以坚戈付款。美元价格仅供参考：使用其他币种的银行卡付款时，实际扣款金额取决于您的发卡银行汇率。购买即表示您同意',
     footnoteLink: '公开要约',
     footnoteAfter: '的条款，包括退款程序（第3节）。',
@@ -299,6 +304,11 @@ const DelegatesSection = () => {
               <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
+        </div>
+
+        <div className="dlg-pay">
+          <RobokassaLogo className="dlg-pay-logo" />
+          <p>{tx.payNote}</p>
         </div>
 
         <p className="dlg-footnote">
