@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { guardRequest, parseBody, isBot, str, isValidEmail, isValidPhone, postToSheetResult } from './_lib/security.js';
 import { normalizeContext, utmText } from './_lib/lead.js';
 import { robokassaConfig, paymentUrl } from './_lib/robokassa.js';
-import { PRODUCTS, PRODUCT_NAMES, MAX_QTY, orderAmounts } from '../src/data/pricing.js';
+import { PRODUCTS, PRODUCT_NAMES, maxQty, orderAmounts } from '../src/data/pricing.js';
 
 // Error codes; the checkout form shows its own translated text for each.
 const fail = (res, status, error) => res.status(status).json({ error });
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     !Object.prototype.hasOwnProperty.call(PRODUCTS, product) ||
     !Number.isInteger(qty) ||
     qty < 1 ||
-    qty > MAX_QTY ||
+    qty > maxQty(product) ||
     !order.name ||
     !isValidEmail(order.email) ||
     !isValidPhone(order.phone) ||

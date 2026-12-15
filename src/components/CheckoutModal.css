@@ -142,6 +142,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.co-qty-limit {
+  margin: -0.25rem 0 0.75rem;
+  color: #5d6b67;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .co-lines {
   display: grid;
   gap: 0.35rem;

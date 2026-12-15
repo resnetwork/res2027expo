@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Minus, Plus, Lock, ArrowRight } from 'lucide-react';
 import './CheckoutModal.css';
 import { useLanguage } from '../contexts/LanguageContext';
-import { MAX_QTY, orderAmounts, withVat } from '../data/pricing';
+import { maxQty, orderAmounts, withVat } from '../data/pricing';
 import { getUtm } from '../utils/utm';
 
 // Short checkout form for a delegate package / gala dinner ticket (Dec 2026).
@@ -14,6 +14,7 @@ const TEXTS = {
     title: 'Оформление покупки',
     qty: 'Количество',
     qtyHint: 'участников',
+    qtyLimit: 'Это максимум для одной оплаты картой. Для оплаты по счёту напишите на office@res-expo.com',
     unit: 'Цена за 1, с НДС',
     net: 'Сумма без НДС',
     vat: 'НДС 16%',
@@ -45,6 +46,7 @@ const TEXTS = {
     title: 'Сатып алуды рәсімдеу',
     qty: 'Саны',
     qtyHint: 'қатысушы',
+    qtyLimit: 'Бір рет картамен төлеуге бұл ең көп сан. Шот бойынша төлеу үшін office@res-expo.com мекенжайына жазыңыз',
     unit: '1 бірлік бағасы, ҚҚС-пен',
     net: 'ҚҚС-сыз сома',
     vat: 'ҚҚС 16%',
@@ -77,6 +79,7 @@ const TEXTS = {
     title: 'Checkout',
     qty: 'Quantity',
     qtyHint: 'participants',
+    qtyLimit: 'This is the maximum for one card payment. To pay by invoice, write to office@res-expo.com',
     unit: 'Price per item, incl. VAT',
     net: 'Subtotal excl. VAT',
     vat: 'VAT 16%',
@@ -108,6 +111,7 @@ const TEXTS = {
     title: '确认购买',
     qty: '数量',
     qtyHint: '位参会者',
+    qtyLimit: '单笔银行卡付款已达上限。如需凭发票转账付款，请发送邮件至 office@res-expo.com',
     unit: '单价（含增值税）',
     net: '不含增值税金额',
     vat: '增值税 16%',
@@ -151,6 +155,8 @@ const CheckoutModal = ({ productId, productTitle, onClose }) => {
   const [sending, setSending] = useState(false);
   const firstFieldRef = useRef(null);
   const amounts = orderAmounts(productId, qty);
+  // Robokassa limit for one payment (see MAX_ORDER_TOTAL in src/data/pricing.js)
+  const qtyMax = maxQty(productId);
 
   // Lock page scroll, focus the first field, close on Escape, return focus on close.
   useEffect(() => {
@@ -247,14 +253,15 @@ const CheckoutModal = ({ productId, productTitle, onClose }) => {
                 <output aria-live="polite">{qty}</output>
                 <button
                   type="button"
-                  onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}
-                  disabled={qty >= MAX_QTY}
+                  onClick={() => setQty((q) => Math.min(qtyMax, q + 1))}
+                  disabled={qty >= qtyMax}
                   aria-label="+1"
                 >
                   <Plus size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
+            {qty >= qtyMax && <p className="co-qty-limit">{tx.qtyLimit}</p>}
             <dl className="co-lines">
               <div><dt>{tx.unit}</dt><dd>{formatKzt(withVat(amounts.unit))}</dd></div>
               <div><dt>{tx.net}</dt><dd>{formatKzt(amounts.net)}</dd></div>
