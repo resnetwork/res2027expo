@@ -27,6 +27,7 @@
   border: 0;
   background: none;
   color: var(--accent-primary, #0f4a3e);
+  font-family: inherit; /* buttons do not inherit the site font by default (Arial drew «Қ» unevenly) */
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -48,6 +49,7 @@
   padding: 0.3rem 0.55rem;
   border-radius: 4px;
   color: #5e706b;
+  font-family: inherit;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.04em;
