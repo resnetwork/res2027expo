@@ -24,25 +24,101 @@
  *   «Версия: Новая версия» (URL останется прежним).
  */
 
-// Название листа для посетителей
-var SHEET_NAME = 'Посетители';
+// =========================================================================
+// ЛИСТЫ (декабрь 2026): сайт присылает поле type — visitor / buyer / media.
+// buyer = «Профессиональный посетитель» на сайте. Каждый тип пишется на свой лист.
+// Запрос без type (старая страница) — посетитель.
+// Лист «Посетители»: первые 13 колонок те же, что и раньше, новые добавлены справа,
+// поэтому старые строки не съезжают.
+// У профессиональных посетителей и медиа вторая колонка «Статус» с выпадающим списком — её заполняют менеджеры.
+// =========================================================================
 
-// Заголовки таблицы
-var HEADERS = [
-  'Дата и время',
-  'ФИО',
-  'Компания',
-  'Должность',
-  'Страна и город',
-  'Email',
-  'Телефон',
-  'Кто вы (Категория)',
-  'Что интересует',
-  'Направления',
-  'Side events',
-  'Откуда узнали о выставке',
-  'Согласие на рассылку'
-];
+function joinList(value, sep) {
+  if (Array.isArray(value)) return value.length ? value.join(sep) : '—';
+  return value || '—';
+}
+
+function yesNo(value) {
+  return value ? 'Да' : 'Нет';
+}
+
+function val(key) {
+  return function (d) { return d[key] || '—'; };
+}
+
+var SHEETS = {
+  visitor: {
+    name: 'Посетители',
+    columns: [
+      ['Дата и время', 160, function (d) { return d.dateStr; }],
+      ['ФИО', 200, val('name')],
+      ['Компания', 200, val('company')],
+      ['Должность', 180, val('jobTitle')],
+      ['Страна и город', 180, val('countryCity')],
+      ['Email', 200, val('email')],
+      ['Телефон', 160, val('phone')],
+      ['Кто вы (Категория)', 220, val('category')],
+      ['Что интересует', 240, function (d) { return joinList(d.interests, ', '); }],
+      ['Направления', 260, function (d) { return joinList(d.thematics, '\n'); }],
+      ['Side events', 240, function (d) { return joinList(d.sideEvents, '\n'); }],
+      ['Откуда узнали о выставке', 180, val('source')],
+      ['Согласие на рассылку', 140, function (d) { return yesNo(d.agreementNewsletter); }],
+      ['Отрасль', 220, val('industry')],
+      ['Был на RES 2026', 120, val('visited2026')],
+      ['Язык формы', 90, val('lang')]
+    ]
+  },
+  buyer: {
+    name: 'Проф. посетители',
+    statuses: ['На проверке', 'Одобрен', 'Посетитель'],
+    columns: [
+      ['Дата и время', 160, function (d) { return d.dateStr; }],
+      ['Статус', 130, function () { return 'На проверке'; }],
+      ['ФИО', 200, val('name')],
+      ['Компания', 200, val('company')],
+      ['Сайт компании', 180, val('website')],
+      ['Должность', 180, val('jobTitle')],
+      ['Уровень в компании', 220, val('level')],
+      ['Роль в закупке', 220, val('purchaseRole')],
+      ['Отрасль', 220, val('industry')],
+      ['Размер компании', 140, val('companySize')],
+      ['Что предлагает', 280, val('offer')],
+      ['Что ищет', 280, val('comment')],
+      ['Разделы выставки', 300, function (d) { return joinList(d.sections, '\n'); }],
+      ['Сроки закупки', 160, val('timeline')],
+      ['B2B-встречи', 110, val('b2b')],
+      ['Страна и город', 180, val('countryCity')],
+      ['Email', 200, val('email')],
+      ['Телефон', 160, val('phone')],
+      ['Откуда узнали о выставке', 180, val('source')],
+      ['Был на RES 2026', 120, val('visited2026')],
+      ['Согласие на рассылку', 140, function (d) { return yesNo(d.agreementNewsletter); }],
+      ['Язык формы', 90, val('lang')]
+    ]
+  },
+  media: {
+    name: 'Медиа',
+    statuses: ['На проверке', 'Аккредитован', 'Отклонён'],
+    columns: [
+      ['Дата и время', 160, function (d) { return d.dateStr; }],
+      ['Статус', 130, function () { return 'На проверке'; }],
+      ['ФИО', 200, val('name')],
+      ['Медиа', 200, val('company')],
+      ['Тип медиа', 160, val('mediaType')],
+      ['Роль', 140, val('mediaRole')],
+      ['Сайт / соцсети', 240, val('link')],
+      ['Аудитория', 160, val('audience')],
+      ['Человек в группе', 120, val('crew')],
+      ['Место для камеры', 120, val('camera')],
+      ['Комментарий', 260, val('comment')],
+      ['Страна и город', 180, val('countryCity')],
+      ['Email', 200, val('email')],
+      ['Телефон', 160, val('phone')],
+      ['Согласие на рассылку', 140, function (d) { return yesNo(d.agreementNewsletter); }],
+      ['Язык формы', 90, val('lang')]
+    ]
+  }
+};
 
 /**
  * Обработка входящих POST-запросов от сайта
@@ -59,72 +135,51 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      status: 'error',
-      message: 'Сервер занят, повторите попытку позже.'
-    })).setMimeType(ContentService.MimeType.JSON);
+    return jsonOutput({ status: 'error', message: 'Сервер занят, повторите попытку позже.' });
   }
 
   try {
+    var type = SHEETS[data.type] ? data.type : 'visitor';
+    var config = SHEETS[type];
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = getTargetSheet(ss);
+    var sheet = getTargetSheet(ss, type);
 
-    // 1. Проверяем наличие строки заголовков. Если таблица пуста — создаем шапку
-    ensureHeaders(sheet);
+    // 1. Шапка: создаём, если лист пустой; дописываем новые колонки справа, если их нет
+    ensureHeaders(sheet, config);
 
-
-    // 3. Форматируем телефон, чтобы Google Таблицы не выдавали #ERROR!
-    var rawPhone = data.phone ? String(data.phone).trim() : '';
-    var safePhone = rawPhone;
-
-    // 4. Текущая дата и время
+    // 2. Дата и время
     var rawDate = data.date ? String(data.date).trim() : Utilities.formatDate(new Date(), 'Asia/Almaty', 'dd.MM.yyyy, HH:mm:ss');
-    var dateStr = rawDate.replace(/\s*\(?Астана\)?/gi, '').trim();
+    data.dateStr = rawDate.replace(/\s*\(?Астана\)?/gi, '').trim();
+    data.phone = data.phone ? String(data.phone).trim() : '';
 
-    // Преобразуем массивы в читаемый текст
-    var interestsStr = Array.isArray(data.interests) ? data.interests.join(', ') : (data.interests || '—');
-    var thematicsStr = Array.isArray(data.thematics) ? data.thematics.join('\n') : (data.thematics || '—');
-    var sideEventsStr = Array.isArray(data.sideEvents) ? data.sideEvents.join('\n') : (data.sideEvents || '—');
+    // 3. Строка в порядке колонок. Защита от formula injection: ячейка, начинающаяся с = + - @, пишется как текст
+    var newRow = config.columns.map(function (col) { return escapeCell(col[2](data)); });
 
-    // 5. Формируем строку для записи
-    var newRow = [
-      dateStr,
-      data.name || '—',
-      data.company || '—',
-      data.jobTitle || '—',
-      data.countryCity || '—',
-      data.email || '—',
-      safePhone || '—',
-      data.category || '—',
-      interestsStr,
-      thematicsStr,
-      sideEventsStr,
-      data.source || '—',
-      data.agreementNewsletter ? 'Да' : 'Нет'
-    ];
-
-    // 6. Находим свободную строку
+    // 4. Находим свободную строку и записываем
     var targetRow = findNextEmptyRow(sheet);
+    var phoneCol = columnIndex(config, 'Телефон');
+    // Текстовый формат телефона ДО записи, чтобы Таблицы не превратили его в число
+    sheet.getRange(targetRow, phoneCol).setNumberFormat('@');
+    sheet.getRange(targetRow, 1, 1, newRow.length).setValues([newRow]);
 
-    // 7. Записываем данные
-    // Защита от formula injection: любая ячейка, начинающаяся с = + - @, пишется как текст
-    newRow = newRow.map(escapeCell);
-
-    var range = sheet.getRange(targetRow, 1, 1, newRow.length);
-    range.setValues([newRow]);
-
-    // Текстовый формат для телефона
-    sheet.getRange(targetRow, 7).setNumberFormat('@');
-
-    // Центрируем дату и рассылку
+    // Дата по центру
     sheet.getRange(targetRow, 1).setHorizontalAlignment('center');
-    sheet.getRange(targetRow, 13).setHorizontalAlignment('center');
 
-    return ContentService.createTextOutput(JSON.stringify({
+    // Статус: выпадающий список
+    if (config.statuses) {
+      var rule = SpreadsheetApp.newDataValidation()
+        .requireValueInList(config.statuses, true)
+        .setAllowInvalid(false)
+        .build();
+      sheet.getRange(targetRow, 2).setDataValidation(rule).setHorizontalAlignment('center');
+    }
+
+    return jsonOutput({
       status: 'success',
       row: targetRow,
-      message: 'Регистрация посетителя успешно записана'
-    })).setMimeType(ContentService.MimeType.JSON);
+      sheet: config.name,
+      message: 'Регистрация успешно записана'
+    });
 
   } catch (error) {
     Logger.log('Error in doPost: ' + error.toString());
@@ -133,6 +188,25 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Запустить один раз вручную из редактора (выбрать setupSheets → «Выполнить»):
+ * создаёт листы «Проф. посетители» и «Медиа» с шапкой и дописывает новые колонки
+ * на лист «Посетители». Данные не трогает. Без запуска листы появятся сами при первой заявке.
+ */
+function setupSheets() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  Object.keys(SHEETS).forEach(function (type) {
+    ensureHeaders(getTargetSheet(ss, type), SHEETS[type]);
+  });
+}
+
+function columnIndex(config, header) {
+  for (var i = 0; i < config.columns.length; i++) {
+    if (config.columns[i][0] === header) return i + 1;
+  }
+  return 1;
 }
 
 /**
@@ -146,64 +220,57 @@ function doGet(e) {
 }
 
 /**
- * Получает целевой лист или настраивает первый лист таблицы
+ * Лист для типа регистрации. Посетители: лист «Посетители» (если его нет — переименовываем
+ * первый лист, как раньше). Проф. посетители и медиа: свой лист, создаётся при первой заявке.
  */
-function getTargetSheet(ss) {
-  var sheet = ss.getSheetByName(SHEET_NAME);
+function getTargetSheet(ss, type) {
+  var name = SHEETS[type].name;
+  var sheet = ss.getSheetByName(name);
   if (sheet) return sheet;
-  var firstSheet = ss.getActiveSheet() || ss.getSheets()[0];
-  try {
-    firstSheet.setName(SHEET_NAME);
-  } catch (e) {}
-  return firstSheet;
+  if (type === 'visitor') {
+    var firstSheet = ss.getSheets()[0];
+    try {
+      firstSheet.setName(name);
+      return firstSheet;
+    } catch (e) {}
+  }
+  return ss.insertSheet(name);
 }
 
 /**
- * Автоматически создает красивую брендированную шапку при первом запуске
+ * Брендированная шапка. Пустой лист — пишем всю шапку; если колонок в шапке меньше,
+ * чем в списке (лист создан старой версией скрипта), — дописываем недостающие справа.
  */
-function ensureHeaders(sheet) {
-  var lastRow = sheet.getLastRow();
-  var needsHeader = false;
+function ensureHeaders(sheet, config) {
+  var headers = config.columns.map(function (c) { return c[0]; });
+  var current = sheet.getLastRow() === 0
+    ? []
+    : sheet.getRange(1, 1, 1, headers.length).getValues()[0];
 
-  if (lastRow === 0) {
-    needsHeader = true;
-  } else {
-    var firstCell = sheet.getRange(1, 1).getValue();
-    if (!firstCell || firstCell.toString().trim() === '') {
-      needsHeader = true;
-    }
+  var from = 0;
+  while (from < headers.length && current[from] && String(current[from]).trim() !== '') from++;
+  if (from >= headers.length) return;
+
+  var range = sheet.getRange(1, from + 1, 1, headers.length - from);
+  range.setValues([headers.slice(from)]);
+
+  // Фирменное изумрудно-зеленое оформление RES+ EXPO 2027
+  range
+    .setBackground('#064e3b')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setFontSize(10)
+    .setHorizontalAlignment('center')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+
+  for (var i = from; i < headers.length; i++) {
+    sheet.setColumnWidth(i + 1, config.columns[i][1]);
   }
 
-  if (needsHeader) {
-    var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
-    headerRange.setValues([HEADERS]);
-
-    // Фирменное изумрудно-зеленое оформление RES+ EXPO 2027
-    headerRange
-      .setBackground('#064e3b')
-      .setFontColor('#ffffff')
-      .setFontWeight('bold')
-      .setFontSize(10)
-      .setHorizontalAlignment('center')
-      .setVerticalAlignment('middle')
-      .setWrap(true);
-
+  if (from === 0) {
     sheet.setFrozenRows(1);
     sheet.setRowHeight(1, 40);
-
-    sheet.setColumnWidth(1, 160); // Дата и время
-    sheet.setColumnWidth(2, 200); // ФИО
-    sheet.setColumnWidth(3, 200); // Компания
-    sheet.setColumnWidth(4, 180); // Должность
-    sheet.setColumnWidth(5, 180); // Страна и город
-    sheet.setColumnWidth(6, 200); // Email
-    sheet.setColumnWidth(7, 160); // Телефон
-    sheet.setColumnWidth(8, 220); // Кто вы
-    sheet.setColumnWidth(9, 240); // Что интересует
-    sheet.setColumnWidth(10, 260); // Направления
-    sheet.setColumnWidth(11, 240); // Side events
-    sheet.setColumnWidth(12, 180); // Откуда узнали
-    sheet.setColumnWidth(13, 140); // Рассылка
   }
 }
 

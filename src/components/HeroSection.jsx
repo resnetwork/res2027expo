@@ -217,7 +217,7 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
                   else window.location.hash = '#registration';
                 }}
               >
-                {t('hero.registerVisitor') || 'РЕГИСТРАЦИЯ ПОСЕТИТЕЛЕЙ'}
+                {t('hero.registerVisitor') || 'РЕГИСТРАЦИЯ'}
               </button>
             </div>
           </div>

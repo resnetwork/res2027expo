@@ -289,7 +289,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
                   handleVisitorClick();
                 }}
               >
-                {t('header.register') || 'РЕГИСТРАЦИЯ ПОСЕТИТЕЛЕЙ'}
+                {t('header.register') || 'РЕГИСТРАЦИЯ'}
               </button>
               <a 
                 href="https://resnetwork.org/" 

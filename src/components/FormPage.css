@@ -325,6 +325,36 @@
   box-shadow: 0 1.5px 0 #1d9e75;
 }
 
+/* dropdowns (visitor form: country, industry) */
+.fp-page .vrm-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.8rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230f4a3e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.2rem center;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.fp-page .vrm-select.is-empty {
+  color: #6b7c77;
+}
+
+.fp-page .vrm-select option {
+  color: #14231f;
+}
+
+/* field errors (visitor form) */
+.fp-page .vrm-input[aria-invalid='true'] {
+  border-bottom-color: #e03131;
+}
+
+.fp-page .vrm-field-error {
+  margin-top: 0.4rem;
+  color: #b42318;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
 /* option lists: simple checkbox rows in two columns (no cards) */
 .fp-page .part-options-grid,
 .fp-page .vrm-checklist,
@@ -704,5 +734,153 @@
   .fp-page .part-summary-item {
     flex-direction: column;
     gap: 0.2rem;
+  }
+}
+
+/* =========================================================
+   Registration (Dec 2026): choice page with three cards (rc-*)
+   and small additions to the visitor / buyer / media forms.
+   ========================================================= */
+.fp-page .rc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 0 1rem;
+}
+
+.fp-page .rc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem 1.6rem 1.6rem;
+  border: 1px solid #d6e4de;
+  border-top: 4px solid var(--accent-primary, #0f4a3e);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fp-page .rc-card:hover {
+  border-color: #1d9e75;
+  box-shadow: 0 16px 36px rgba(11, 59, 50, 0.1);
+  transform: translateY(-3px);
+}
+
+.fp-page .rc-num {
+  color: #1d9e75;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.fp-page .rc-title {
+  margin: 0.5rem 0 0.8rem;
+  color: var(--accent-primary, #0f4a3e);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+}
+
+.fp-page .rc-text {
+  flex: 1;
+  margin: 0 0 1.6rem;
+  color: #2f4a43;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.fp-page .rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent-primary, #0f4a3e);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fp-page .rc-btn svg {
+  flex-shrink: 0;
+}
+
+/* the whole card is the click target */
+.fp-page .rc-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.fp-page .rc-card:hover .rc-btn,
+.fp-page .rc-btn:focus-visible {
+  background: #1d9e75;
+}
+
+.fp-page .rc-card.is-closed {
+  border-top-color: #a9b8b3;
+}
+
+.fp-page .rc-card.is-closed .rc-btn {
+  background: #6b7c77;
+}
+
+/* "buying equipment? register as a buyer" line above the visitor form */
+.fp-page .vrm-switch {
+  margin: 1.2rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid #3ddc97;
+  background: #f2f8f5;
+  color: #2f4a43;
+  font-size: 0.95rem;
+}
+
+.fp-page .vrm-switch-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-primary, #0f4a3e);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fp-page .vrm-switch-link:hover {
+  color: #1d9e75;
+}
+
+.fp-page .vrm-chips-grid--one {
+  grid-template-columns: 1fr;
+}
+
+.fp-page .vrm-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.fp-page .vrm-success-desc a {
+  color: var(--accent-primary, #0f4a3e);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .fp-page .rc-grid {
+    grid-template-columns: 1fr;
+  }
+  .fp-page .rc-title {
+    font-size: 1.35rem;
   }
 }

@@ -24,6 +24,11 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
     else window.location.hash = '#registration';
   };
 
+  const openMediaAccreditation = () => {
+    if (onOpenVisitor) onOpenVisitor('media');
+    else window.location.hash = `#registration-media-${language}`;
+  };
+
   const quickLinks = [
     { label: t('nav.bookStand'), onClick: openStand },
     { label: t('nav.register'), onClick: openVisitor },
@@ -39,7 +44,7 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
   const contacts = [
     { label: t('footer.inqGeneral'), email: 'office@res-expo.com' },
     { label: t('footer.inqSales'), email: 'sales@res-expo.com' },
-    { label: t('footer.inqMedia'), email: 'marketing@res-expo.com' },
+    { label: t('footer.inqMedia'), email: 'marketing@res-expo.com', extra: { label: t('footer.mediaAccreditation'), onClick: openMediaAccreditation } },
   ];
 
   return (
@@ -101,6 +106,13 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
               <div key={c.email}>
                 <dt>{c.label}</dt>
                 <dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
+                {c.extra && (
+                  <dd>
+                    <button type="button" className="ft-contacts-link" onClick={c.extra.onClick}>
+                      {c.extra.label} →
+                    </button>
+                  </dd>
+                )}
               </div>
             ))}
             <div>

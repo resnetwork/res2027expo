@@ -212,6 +212,21 @@
   color: #3ddc97;
 }
 
+.ft-contacts-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #3ddc97;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ft-contacts-link:hover {
+  color: #ffffff;
+}
+
 /* bottom bar */
 .ft-bottom {
   position: relative;

@@ -18,6 +18,8 @@ import Footer from './components/Footer';
 
 import ParticipationPage from './components/ParticipationPage';
 import VisitorRegistrationModal from './components/VisitorRegistrationModal';
+import RegistrationChoice from './components/RegistrationChoice';
+import { REG_TYPES } from './data/registration';
 
 import PolicyPage from './components/PolicyPage';
 import OfertaPage from './components/OfertaPage';
@@ -34,6 +36,8 @@ function App() {
   const [standArea, setStandArea] = useState('');
   const [participationRole, setParticipationRole] = useState('stand');
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
+  // Registration: null = choice page (#registrationru), or 'visitor' | 'buyer' | 'media' (#registration-buyer-ru)
+  const [registrationType, setRegistrationType] = useState(null);
   // Programme pages from the header "Visitors" menu: '2026' (#program2026), '2027' (#program2027) or null
   const [programYear, setProgramYear] = useState(null);
   // Industry direction pages: 'res' | 'bat' | 'wama' | 'forum' (#wama, with a language: #wama-en) or null
@@ -121,12 +125,17 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenVisitor = () => {
+  // type: 'visitor' | 'buyer' | 'media' opens that form; anything else (a click event too) opens the choice page
+  const handleOpenVisitor = (type) => {
+    const regType = typeof type === 'string' && REG_TYPES.includes(type) ? type : null;
     setIsVisitorModalOpen(true);
+    setRegistrationType(regType);
     const langSuffix = language === 'kk' ? 'kk' : language === 'en' ? 'en' : language === 'zh' ? 'zh' : 'ru';
-    window.location.hash = `#registration${langSuffix}`;
+    window.location.hash = regType ? `#registration-${regType}-${langSuffix}` : `#registration${langSuffix}`;
     window.scrollTo({ top: 0 });
   };
+
+  const handleBackToRegistrationChoice = () => handleOpenVisitor(null);
 
   const handleCloseVisitor = () => {
     setIsVisitorModalOpen(false);
@@ -252,6 +261,9 @@ function App() {
         } else if (hash.includes('registrationzh') || hash.includes('registrationcn')) {
           setLanguage('zh');
         }
+        const typeMatch = hash.match(/^#registration-(visitor|buyer|media)(?:-(ru|kk|en|zh))?$/);
+        if (typeMatch?.[2]) setLanguage(typeMatch[2]);
+        setRegistrationType(typeMatch ? typeMatch[1] : null);
         setIsVisitorModalOpen(true);
       } else if (!isStandHash && !isGalleryHash) {
         setIsVisitorModalOpen(false);
@@ -269,7 +281,20 @@ function App() {
 
   // Visitor pre-registration — a separate page now (Dec 2026, GITEX-like), not a modal
   if (isVisitorModalOpen) {
-    return <VisitorRegistrationModal isOpen onClose={handleCloseVisitor} />;
+    if (!registrationType) {
+      return <RegistrationChoice onSelect={handleOpenVisitor} onClose={handleCloseVisitor} />;
+    }
+    return (
+      <VisitorRegistrationModal
+        key={registrationType}
+        isOpen
+        type={registrationType}
+        onClose={handleCloseVisitor}
+        onBackToChoice={handleBackToRegistrationChoice}
+        onSwitchType={handleOpenVisitor}
+        onOpenMediaPartner={() => handleOpenStand('', 'media')}
+      />
+    );
   }
 
   // Policy Page
