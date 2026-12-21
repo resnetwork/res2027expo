@@ -16,7 +16,7 @@ export const JOIN_PHOTO = '/gallery-2026/photo-43.webp';
 export const DIRECTIONS = {
   res: {
     name: 'RES+ EXPO',
-    photo: '/directions/res-cover.webp',
+    photo: '/directions/res-cover-swiss.webp',
     groupPhotos: ['/zones-photo/energy.webp'],
     sectionPhotos: {
       '01': '/directions/res-01.webp', // solar panel stand
@@ -46,7 +46,7 @@ export const DIRECTIONS = {
   },
   wama: {
     name: 'WAMA+ EXPO',
-    photo: '/directions/wama-cover.webp',
+    photo: '/directions/wama-cover-damu.webp',
     groupPhotos: ['/zones-photo/water.webp', '/zones-photo/waste.webp'],
     sectionPhotos: {
       '07': '/directions/wama-07.webp', // Sulzer pumps
@@ -62,7 +62,7 @@ export const DIRECTIONS = {
   },
   forum: {
     name: 'Green Investment Forum',
-    photo: '/directions/forum-cover.webp',
+    photo: '/directions/forum-cover-panel.webp',
     groupPhotos: [],
     stands: [
       { src: '/gallery-2026/photo-80.webp', name: 'Freedom Bank' },
