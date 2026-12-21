@@ -865,4 +865,38 @@
   }
 }
 
+/* Five menu items (with "Industries", Dec 2026) must fit next to the lockup in every language;
+   Kazakh labels are the widest. Re-check kk/ru at 993–1440px after any change to the menu. */
+@media (min-width: 993px) {
+  .header .desktop-nav {
+    gap: clamp(0.7rem, 1.1vw, 1.1rem);
+  }
+  .header .header-right {
+    gap: clamp(0.9rem, 1.3vw, 1.5rem);
+  }
+  .header--top .nav-trigger,
+  .header--top .nav-link {
+    font-size: clamp(0.8rem, 0.4rem + 0.6vw, 0.94rem);
+  }
+}
 
+@media (min-width: 1151px) and (max-width: 1280px) {
+  :root {
+    --hero-lockup-logo: clamp(54px, calc(13vw - 96px), 104px);
+  }
+  /* in the narrow solid bar the menu is more useful than the date */
+  .header--solid .header-lockup-divider,
+  .header--solid .header-lockup-date {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1060px) {
+  .header .desktop-nav {
+    gap: 0.55rem;
+  }
+  .header .nav-trigger,
+  .header .nav-link {
+    font-size: 0.75rem;
+  }
+}

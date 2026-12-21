@@ -30,7 +30,8 @@ const CountUp = ({ value, start }) => {
     let frame;
     const begin = performance.now();
     const tick = (now) => {
-      const progress = Math.min((now - begin) / DURATION_MS, 1);
+      // the first frame's timestamp can be a little earlier than `begin`: clamp at 0, or the figures go negative
+      const progress = Math.min(Math.max((now - begin) / DURATION_MS, 0), 1);
       const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
       setCurrent(Math.round(parsed.target * eased));
       if (progress < 1) frame = requestAnimationFrame(tick);

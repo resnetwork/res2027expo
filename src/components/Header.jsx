@@ -3,18 +3,23 @@ import { Menu, X, Globe, ChevronDown } from 'lucide-react';
 import './Header.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import SOCIAL_LINKS from '../data/socialLinks';
+import SocialLink from './SocialLink';
+import { DIRECTIONS, DIRECTION_IDS, getDirectionTexts } from '../data/directions';
 
 // Social icons: the list itself lives in src/data/socialLinks.js (shared with the footer).
 
 const SocialLinks = ({ className, iconSize, linkClassName = 'social-circle', ariaLabel }) => (
   <div className={className} aria-label={ariaLabel}>
-    {SOCIAL_LINKS.map(({ label, href, path, scale = 1 }) => (
-      <a key={label} href={href} target="_blank" rel="noreferrer" className={linkClassName} aria-label={label} title={label}>
-        <svg width={Math.round(iconSize * scale)} height={Math.round(iconSize * scale)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d={path} />
-        </svg>
-      </a>
-    ))}
+    {SOCIAL_LINKS.map((item) => {
+      const { label, path, scale = 1 } = item;
+      return (
+        <SocialLink key={label} item={item} className={linkClassName}>
+          <svg width={Math.round(iconSize * scale)} height={Math.round(iconSize * scale)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={path} />
+          </svg>
+        </SocialLink>
+      );
+    })}
   </div>
 );
 
@@ -72,6 +77,10 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
         { label: t('nav.speakers'), href: '/#speakers' },
         { label: t('nav.news'), href: '/#news' },
       ],
+    },
+    {
+      label: getDirectionTexts(language).ui.menu,
+      items: DIRECTION_IDS.map((id) => ({ label: DIRECTIONS[id].name, href: `/#${id}` })),
     },
     {
       label: t('nav.exhibitors'),
@@ -254,6 +263,7 @@ const Header = ({ onOpenModal, onOpenStand, onOpenVisitor, transparentAtTop = fa
             {/* Navigation Links */}
             <nav className="mobile-nav-links">
               <a href="/#about" onClick={() => setMobileMenuOpen(false)}>{t('nav.about')}</a>
+              <a href="/#directions" onClick={() => setMobileMenuOpen(false)}>{getDirectionTexts(language).ui.menu}</a>
               <a href="/#delegates" onClick={() => setMobileMenuOpen(false)}>{t('nav.delegates')}</a>
               <a href="/#program2026" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2026')}</a>
               <a href="/#program2027" onClick={() => setMobileMenuOpen(false)}>{t('nav.program2027')}</a>

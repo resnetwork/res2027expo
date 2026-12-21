@@ -1,0 +1,83 @@
+/* QR window of a social link (WeChat): a <dialog> mounted on <body> (see SocialLink.jsx). */
+.qr-dialog {
+  width: min(92vw, 340px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #14231f;
+  font-family: inherit;
+  box-shadow: 0 24px 60px rgba(4, 30, 24, 0.35);
+}
+
+.qr-dialog::backdrop {
+  background: rgba(4, 30, 24, 0.6);
+}
+
+.qr-dialog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1.5rem 1.4rem;
+  text-align: center;
+}
+
+.qr-dialog-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #4a5a55;
+  cursor: pointer;
+}
+
+.qr-dialog-close:hover { background: #eef6f1; color: #0f4a3e; }
+.qr-dialog-close:focus-visible { outline: 2px solid #0f4a3e; outline-offset: 2px; }
+
+.qr-dialog-title {
+  margin: 0 2rem 0.9rem;
+  color: #0f4a3e;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.qr-dialog-img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+}
+
+.qr-dialog-text {
+  margin: 0.9rem 0 1.1rem;
+  color: #4a5a55;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.qr-dialog-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: #0f4a3e;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.qr-dialog-open:hover { background: #082f27; }
+.qr-dialog-open:focus-visible { outline: 2px solid #0f4a3e; outline-offset: 3px; }

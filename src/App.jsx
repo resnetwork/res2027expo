@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import BadgeSection from './components/BadgeSection';
 import StatsSection from './components/StatsSection';
+import DirectionsSection from './components/DirectionsSection';
 import DealsSection from './components/DealsSection';
 import ThematicZones from './components/ThematicZones';
 import PastEventSection from './components/PastEventSection';
@@ -22,6 +23,7 @@ import PolicyPage from './components/PolicyPage';
 import OfertaPage from './components/OfertaPage';
 import GalleryPage from './components/GalleryPage';
 import ProgramPage from './components/ProgramPage';
+import DirectionPage from './components/DirectionPage';
 import PaymentResultPage from './components/PaymentResultPage';
 import { useLanguage } from './contexts/LanguageContext';
 
@@ -34,6 +36,10 @@ function App() {
   const [isVisitorModalOpen, setIsVisitorModalOpen] = useState(false);
   // Programme pages from the header "Visitors" menu: '2026' (#program2026), '2027' (#program2027) or null
   const [programYear, setProgramYear] = useState(null);
+  // Industry direction pages: 'res' | 'bat' | 'wama' | 'forum' (#wama, with a language: #wama-en) or null
+  const [direction, setDirection] = useState(null);
+  const homeScroll = useRef(0); // where the home page was when a direction was opened from it
+  const prevDirection = useRef(null);
   // Return from Robokassa: { status: 'success' | 'fail' | 'pending', orderId } (#payment-success-ru-1001) or null
   const [paymentResult, setPaymentResult] = useState(null);
   
@@ -49,6 +55,17 @@ function App() {
       window.history.replaceState(null, '', next + window.location.search + window.location.hash);
     }
   }, [language]);
+
+  // Leaving a direction page for the home page: go to the anchor from the link (/#zones), or, on "Back", to the same place
+  useEffect(() => {
+    if (prevDirection.current && !direction) {
+      const anchor = window.location.hash.slice(1);
+      const target = anchor && document.getElementById(anchor);
+      if (target) target.scrollIntoView();
+      else if (!anchor) window.scrollTo({ top: homeScroll.current });
+    }
+    prevDirection.current = direction;
+  }, [direction]);
 
   const handleOpenGallery = () => {
     setIsGalleryPage(true);
@@ -180,6 +197,15 @@ function App() {
         setProgramYear(null);
       }
 
+      const directionMatch = hash.match(/^#(res|bat|wama|forum)(?:-(ru|kk|en|zh))?$/);
+      if (directionMatch) {
+        if (directionMatch[2]) setLanguage(directionMatch[2]);
+        setDirection(directionMatch[1]);
+        window.scrollTo({ top: 0 });
+      } else {
+        setDirection(null);
+      }
+
       if (isStandHash) {
         if (hash.includes('bookstandru')) {
           setLanguage('ru');
@@ -308,6 +334,18 @@ function App() {
     );
   }
 
+  // Industry direction pages (#res, #bat, #wama, #forum)
+  if (direction) {
+    return (
+      <DirectionPage
+        id={direction}
+        onOpenModal={handleOpenStand}
+        onOpenStand={handleOpenStand}
+        onOpenVisitor={handleOpenVisitor}
+      />
+    );
+  }
+
   // Dedicated Participation / Stand Booking Full Page (#bookstand or /bookstand)
   if (isStandPage) {
     return (
@@ -335,6 +373,7 @@ function App() {
           onOpenVisitor={handleOpenVisitor}
         />
         <StatsSection />
+        <DirectionsSection onOpen={() => { homeScroll.current = window.scrollY; }} />
         <DealsSection onOpenStand={handleOpenStand} />
         <PastEventSection onOpenGallery={handleOpenGallery} />
         <ThematicZones onOpenStand={handleOpenStand} />

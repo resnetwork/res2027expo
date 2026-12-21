@@ -1,18 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Sections.css';
 import CountUp from './CountUp';
+import { Users, Store, Globe, Handshake, FileSignature } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // Key figures of RES 2026 EXPO — the first block after the hero (Dec 2026), so it has to catch the eye:
 // dark band that continues the hero, one lead figure (visitors) set very large, the other four
-// smaller in a 2×2 grid next to it. No cards and no icons — the numbers themselves are the visual.
+// smaller in a 2×2 grid next to it. No cards: each figure gets only a thin outline icon above it
+// (mint, no coloured circle behind it) so the topic of a number reads at a glance (Dec 2026).
 // Numbers count up every time the figures scroll into view.
-const LEAD = { num: 'about.stat1_num', desc: 'about.stat1_desc' };
+const LEAD = { num: 'about.stat1_num', desc: 'about.stat1_desc', Icon: Users };
 const STATS = [
-  { num: 'about.stat_exhibitors_num', desc: 'about.stat_exhibitors_desc' },
-  { num: 'about.stat_countries_num', desc: 'about.stat_countries_desc' },
-  { num: 'about.stat_b2b_num', desc: 'about.stat_b2b_desc' },
-  { num: 'about.stat_mou_num', desc: 'about.stat_mou_desc' },
+  { num: 'about.stat_exhibitors_num', desc: 'about.stat_exhibitors_desc', Icon: Store },
+  { num: 'about.stat_countries_num', desc: 'about.stat_countries_desc', Icon: Globe },
+  { num: 'about.stat_b2b_num', desc: 'about.stat_b2b_desc', Icon: Handshake },
+  { num: 'about.stat_mou_num', desc: 'about.stat_mou_desc', Icon: FileSignature },
 ];
 
 const StatsSection = () => {
@@ -57,13 +59,15 @@ const StatsSection = () => {
           <div className="stats-item stats-item--lead">
             <dt className="stats-label">{t(LEAD.desc)}</dt>
             <dd className="stats-number">
+              <LEAD.Icon className="stats-icon" size={44} strokeWidth={1.5} aria-hidden="true" />
               <CountUp key={run} value={t(LEAD.num)} start={inView} />
             </dd>
           </div>
-          {STATS.map(({ num, desc }) => (
+          {STATS.map(({ num, desc, Icon }) => (
             <div className="stats-item" key={num}>
               <dt className="stats-label">{t(desc)}</dt>
               <dd className="stats-number">
+                <Icon className="stats-icon" size={30} strokeWidth={1.5} aria-hidden="true" />
                 <CountUp key={run} value={t(num)} start={inView} />
               </dd>
             </div>

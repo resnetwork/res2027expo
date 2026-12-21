@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUp } from 'lucide-react';
 import './Footer.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import SOCIAL_LINKS from '../data/socialLinks';
+import SocialLink from './SocialLink';
+import { getDirectionTexts } from '../data/directions';
 
 // Footer (Dec 2026, modelled on gitexcac.com): brand column (logo, date, CTAs, socials) ·
 // quick links · "contact us" pairs (inquiry type → e-mail) · bottom bar with copyright and policies.
@@ -25,6 +27,7 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
   const quickLinks = [
     { label: t('nav.bookStand'), onClick: openStand },
     { label: t('nav.register'), onClick: openVisitor },
+    { label: getDirectionTexts(language).ui.menu, href: '/#directions' },
     { label: t('nav.zones'), href: '/#zones' },
     { label: t('nav.speakers'), href: '/#speakers' },
     { label: t('nav.startup'), href: '/#startup-competition' },
@@ -63,13 +66,16 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
 
           <p className="ft-follow">{t('footer.follow')}</p>
           <div className="ft-socials">
-            {SOCIAL_LINKS.map(({ label, href, path, scale = 1 }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
-                <svg viewBox="0 0 24 24" width={18 * scale} height={18 * scale} fill="currentColor" aria-hidden="true">
-                  <path d={path} />
-                </svg>
-              </a>
-            ))}
+            {SOCIAL_LINKS.map((item) => {
+              const { label, path, scale = 1 } = item;
+              return (
+                <SocialLink key={label} item={item}>
+                  <svg viewBox="0 0 24 24" width={18 * scale} height={18 * scale} fill="currentColor" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
+                </SocialLink>
+              );
+            })}
           </div>
         </div>
 
