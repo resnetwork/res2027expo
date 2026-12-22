@@ -299,6 +299,7 @@ export const translations = {
       up: 'наверх ↑',
       date: '5-7 мая, 2027',
       location: 'Астана, МВЦ "EXPO"',
+      disclaimer: 'RES+ EXPO 2027 — независимая международная выставка, не связанная с Региональным экологическим саммитом (RES), которая продолжает его экологическую повестку.',
       requisites: 'ТОО «BUSINESSFIRST» · БИН 250740000431 · г. Астана, район Есиль, ул. Сығанақ, 47, н.п. 157'
     },
     bookingModal: {
@@ -664,6 +665,7 @@ export const translations = {
       up: 'Жоғарыға',
       date: '5-7 мамыр, 2027 жыл',
       location: 'Астана, "EXPO" ХКО',
+      disclaimer: 'RES+ EXPO 2027 — Аймақтық экологиялық саммитпен (RES) байланысы жоқ, оның экологиялық күн тәртібін жалғастыратын тәуелсіз халықаралық көрме.',
       requisites: '«BUSINESSFIRST» ЖШС · БСН 250740000431 · Астана қ., Есіл ауданы, Сығанақ көшесі, 47-ғимарат, 157 тұрғын емес үй-жай'
     },
     bookingModal: {
@@ -1029,6 +1031,7 @@ export const translations = {
       up: 'Up ↑',
       date: 'May 5-7, 2027',
       location: 'Astana, IEC "EXPO"',
+      disclaimer: 'RES+ EXPO 2027 is an independent international exhibition, not affiliated with the Regional Ecological Summit (RES), that continues its environmental agenda.',
       requisites: 'BUSINESSFIRST LLP · BIN 250740000431 · Astana, Yesil district, Syganak St. 47, non-residential premises 157'
     },
     bookingModal: {
@@ -1394,6 +1397,7 @@ export const translations = {
       up: '返回顶部 ↑',
       date: '2027年5月5日至7日',
       location: '阿斯塔纳，IEC “EXPO” 国际会展中心',
+      disclaimer: 'RES+ EXPO 2027 是一项独立的国际展会，与区域生态峰会（RES）无隶属关系，并延续其生态议程。',
       requisites: 'BUSINESSFIRST LLP · BIN 250740000431 · 阿斯塔纳市叶西尔区瑟格纳克街47号，157号非住宅用房'
     },
     bookingModal: {

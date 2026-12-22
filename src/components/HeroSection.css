@@ -1064,3 +1064,33 @@
     font-size: clamp(1.75rem, min(3.3vw, 6vh), 3.5rem);
   }
 }
+
+/* Disclaimer under the venue line (22.12.2026): it takes over the venue's gap before the buttons */
+.hero-gx .gx-venue.has-note {
+  margin-bottom: 0.75rem;
+}
+
+.hero-gx .gx-disclaimer {
+  max-width: 640px;
+  margin: 0 0 2.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+  .hero-gx .gx-disclaimer {
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 993px) {
+  .hero-gx .gx-disclaimer {
+    max-width: 760px;
+    font-size: clamp(0.82rem, min(0.95vw, 1.7vh), 0.95rem);
+    margin-bottom: clamp(1.4rem, 6vh, 4rem);
+  }
+}

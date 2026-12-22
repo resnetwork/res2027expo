@@ -137,6 +137,7 @@ const Footer = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
             <ArrowUp size={18} aria-hidden="true" />
           </button>
         </div>
+        <p className="container ft-disclaimer">{t('footer.disclaimer')}</p>
         {/* Company details (also in the offer and the policy) — change everywhere at once */}
         <p className="container ft-requisites">{t('footer.requisites')}</p>
       </div>

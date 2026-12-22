@@ -259,6 +259,14 @@
   color: #3ddc97;
 }
 
+.ft-disclaimer {
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .ft-requisites {
   margin: 0 auto;
   padding-bottom: 1.1rem;

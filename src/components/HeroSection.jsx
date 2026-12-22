@@ -191,10 +191,12 @@ const HeroSection = ({ onOpenModal, onOpenStand, onOpenVisitor }) => {
             </h1>
 
             <p className="gx-subtitle">{t('hero.subtitle')}</p>
-            <p className="gx-venue">
+            <p className="gx-venue has-note">
               <MapPin size={18} aria-hidden="true" />
               {t('hero.venue')}
             </p>
+            {/* Disclaimer requested by Бота (22.12.2026): kept on the first screen and in the footer */}
+            <p className="gx-disclaimer">{t('footer.disclaimer')}</p>
 
             {/* flexible gap: moves the buttons + countdown down on tall screens (capped in CSS) */}
             <span className="gx-spacer" aria-hidden="true" />
